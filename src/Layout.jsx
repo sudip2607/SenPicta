@@ -38,16 +38,18 @@ export default function Layout({ children, currentPageName }) {
           <div className="flex justify-between items-center">
             {/* Logo with Gradient */}
             <Link to={createPageUrl("Home")} className="flex items-center space-x-3 group hover:opacity-80 transition-opacity">
-              <div
-                style={{ backgroundImage: theme.gradientCSS }}
-                className="w-10 h-10 rounded-lg flex items-center justify-center transition-all group-hover:scale-110"
-              >
-                <img
-                  src="/senpicta-logo.png"
-                  alt="SenPicta Logo"
-                  className="w-8 h-8 object-contain"
-                />
-              </div>
+              <img
+                src="/senpicta-logo.png"
+                alt="SenPicta Logo"
+                className="w-10 h-10 object-contain hover:scale-110 transition-transform"
+                style={{
+                  backgroundImage: theme.gradientCSS,
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  backgroundClip: 'text',
+                  filter: 'drop-shadow(0 0 8px rgba(0, 0, 0, 0.3))'
+                }}
+              />
               <span style={{ color: theme.text }} className="font-light text-lg tracking-tight transition-colors duration-500">
                 SenPicta
               </span>
@@ -187,16 +189,18 @@ export default function Layout({ children, currentPageName }) {
             {/* Brand Story */}
             <div className="md:col-span-1">
               <div className="flex items-center space-x-3 mb-6">
-                <div
-                  style={{ backgroundImage: theme.gradientCSS }}
-                  className="w-10 h-10 rounded-lg flex items-center justify-center"
-                >
-                  <img
-                    src="/senpicta-logo.png"
-                    alt="SenPicta Logo"
-                    className="w-8 h-8 object-contain"
-                  />
-                </div>
+                <img
+                  src="/senpicta-logo.png"
+                  alt="SenPicta Logo"
+                  className="w-10 h-10 object-contain"
+                  style={{
+                    backgroundImage: theme.gradientCSS,
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                    backgroundClip: 'text',
+                    filter: 'drop-shadow(0 0 8px rgba(0, 0, 0, 0.2))'
+                  }}
+                />
                 <span style={{ color: theme.text }} className="font-light text-lg tracking-tight">
                   SenPicta
                 </span>
