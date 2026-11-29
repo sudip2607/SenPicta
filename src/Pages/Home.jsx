@@ -37,11 +37,11 @@ export default function Home() {
   useScrollProgress(stackRef, onStackScroll, "enter");
 
   const styles = [
-    { name: "Landscape", icon: "🏔️", description: "Nature's grandeur in golden light" },
-    { name: "Portrait", icon: "👤", description: "Stories written in human eyes" },
-    { name: "Macro", icon: "🔍", description: "Infinite beauty in the smallest details" },
-    { name: "NightScape", icon: "🌌", description: "Dancing with stars and darkness" },
-    { name: "Street", icon: "📸", description: "Unscripted moments of life" }
+    { name: "Landscape", slug: "landscape", icon: "🏔️", description: "Nature's grandeur in golden light" },
+    { name: "Portrait", slug: "portrait", icon: "👤", description: "Stories written in human eyes" },
+    { name: "Macro", slug: "macro", icon: "🔍", description: "Infinite beauty in the smallest details" },
+    { name: "NightScape", slug: "nightscape", icon: "🌌", description: "Dancing with stars and darkness" },
+    { name: "Street", slug: "street", icon: "📸", description: "Unscripted moments of life" }
   ];
 
   return (
@@ -178,7 +178,7 @@ export default function Home() {
                 }}
                 className="h-full w-full pt-24 rounded-t-[2.5rem] border-t shadow-[0_-24px_60px_rgba(0,0,0,0.08)] flex items-center justify-center overflow-hidden will-change-transform"
               >
-                <Link to="/portfolio" className="group text-center px-6 max-w-4xl">
+                <Link to={`/portfolio?style=${style.slug}`} className="group text-center px-6 max-w-4xl">
                   <div
                     style={{ color: theme.textMuted }}
                     className="text-sm tracking-[0.4em] uppercase mb-6"

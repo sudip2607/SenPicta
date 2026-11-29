@@ -1,12 +1,14 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ChevronRight, Sparkles } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useTheme } from "../contexts/ThemeContext";
 import { Reveal } from "../components/ScrollFX";
 
 export default function Portfolio() {
   const { theme } = useTheme();
-  const [activeStyle, setActiveStyle] = useState("landscape");
+  const [searchParams] = useSearchParams();
+  const [activeStyle, setActiveStyle] = useState(searchParams.get("style") || "landscape");
+
 
   const photographyStyles = {
     landscape: {
@@ -51,7 +53,12 @@ export default function Portfolio() {
     }
   };
 
-  const selectedStyle = photographyStyles[activeStyle];
+  useEffect(() => {
+    const requested = searchParams.get("style");
+    if (requested && photographyStyles[requested]) setActiveStyle(requested);
+  }, [searchParams]);
+
+  const selectedStyle = photographyStyles[activeStyle] || photographyStyles.landscape;
   const allStyles = Object.entries(photographyStyles);
 
   return (

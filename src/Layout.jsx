@@ -193,27 +193,27 @@ export default function Layout({ children, currentPageName }) {
               </h3>
               <ul className="space-y-3 text-sm">
                 <li>
-                  <Link to={createPageUrl("Portfolio")} style={{ color: theme.textMuted }} className="hover:opacity-70 transition-opacity">
+                  <Link to={`/portfolio?style=landscape`} style={{ color: theme.textMuted }} className="hover:opacity-70 transition-opacity">
                     Landscape
                   </Link>
                 </li>
                 <li>
-                  <Link to={createPageUrl("Portfolio")} style={{ color: theme.textMuted }} className="hover:opacity-70 transition-opacity">
+                  <Link to={`/portfolio?style=portrait`} style={{ color: theme.textMuted }} className="hover:opacity-70 transition-opacity">
                     Portrait
                   </Link>
                 </li>
                 <li>
-                  <Link to={createPageUrl("Portfolio")} style={{ color: theme.textMuted }} className="hover:opacity-70 transition-opacity">
+                  <Link to={`/portfolio?style=macro`} style={{ color: theme.textMuted }} className="hover:opacity-70 transition-opacity">
                     Macro
                   </Link>
                 </li>
                 <li>
-                  <Link to={createPageUrl("Portfolio")} style={{ color: theme.textMuted }} className="hover:opacity-70 transition-opacity">
+                  <Link to={`/portfolio?style=nightscape`} style={{ color: theme.textMuted }} className="hover:opacity-70 transition-opacity">
                     NightScape
                   </Link>
                 </li>
                 <li>
-                  <Link to={createPageUrl("Portfolio")} style={{ color: theme.textMuted }} className="hover:opacity-70 transition-opacity">
+                  <Link to={`/portfolio?style=street`} style={{ color: theme.textMuted }} className="hover:opacity-70 transition-opacity">
                     Street
                   </Link>
                 </li>
