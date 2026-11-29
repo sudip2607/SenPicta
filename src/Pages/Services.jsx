@@ -1,73 +1,87 @@
 import React from "react";
-import { Heart, Users, Building, Camera, Star } from "lucide-react";
-
-const services = [
-	{
-		icon: <Heart className="w-8 h-8 text-yellow-400 mb-2" />,
-		title: "Prints",
-		desc: "Buy high-quality prints of my best photos.",
-	},
-	{
-		icon: <Camera className="w-8 h-8 text-yellow-400 mb-2" />,
-		title: "Digital Downloads",
-		desc: "Purchase digital versions for personal use.",
-	},
-	{
-		icon: <Star className="w-8 h-8 text-yellow-400 mb-2" />,
-		title: "Collaboration",
-		desc: "Let’s work together on creative projects.",
-	},
-	{
-		icon: <Users className="w-8 h-8 text-yellow-400 mb-2" />,
-		title: "Photo Sharing",
-		desc: "Share my work to help me grow and get recognized.",
-	},
-	{
-		icon: <Building className="w-8 h-8 text-yellow-400 mb-2" />,
-		title: "Custom Requests",
-		desc: "Request custom shoots or edits.",
-	},
-];
 
 export default function Services() {
-	return (
-		<div className="min-h-screen bg-white py-20">
-			<div className="max-w-7xl mx-auto px-6">
-				{/* Header */}
-				<div className="text-center mb-20">
-					<h1
-						className="text-4xl md:text-6xl font-bold mb-6"
-						style={{ color: "#d4af37" }}
-					>
-						Services
-					</h1>
-					<p className="text-xl text-gray-700 max-w-3xl mx-auto">
-						Still in progress, will be up and running soon once legal complications are resolved. 
-						I plan to offer prints, digital downloads, and creative collaborations. Please support my journey by offering me a coffee or sharing my work with your friends and colleagues!
-					</p>
-				</div>
+  const services = [
+    {
+      title: "Event Photography",
+      description: "Capture your special moments with professional quality and artistic vision",
+      items: ["Weddings", "Parties", "Corporate Events", "Celebrations"]
+    },
+    {
+      title: "Portrait Sessions",
+      description: "Professional portraits that showcase your personality and style",
+      items: ["Individual Portraits", "Family Sessions", "Professional Headshots", "Group Photography"]
+    },
+    {
+      title: "Travel & Adventure",
+      description: "Document your journeys with stunning visual storytelling",
+      items: ["Destination Photography", "Travel Guides", "Adventure Shoots", "Landscape Photography"]
+    },
+    {
+      title: "Post-Processing",
+      description: "Professional editing and color grading to bring your vision to life",
+      items: ["Photo Retouching", "Color Grading", "Album Design", "Print Production"]
+    }
+  ];
 
-				{/* Services */}
-				<div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 justify-center">
-					{services.map((service, idx) => (
-						<div
-							key={idx}
-							className="bg-yellow-50 rounded-lg p-6 shadow-lg flex flex-col items-center border border-yellow-100"
-						>
-							{service.icon}
-							<span
-								className="font-semibold mb-1"
-								style={{ color: "#222" }}
-							>
-								{service.title}
-							</span>
-							<span className="text-gray-600 text-sm">
-								{service.desc}
-							</span>
-						</div>
-					))}
-				</div>
-			</div>
-		</div>
-	);
+  return (
+    <div className="min-h-screen bg-brand-dark">
+      {/* Header */}
+      <section className="border-b border-brand-accent/20 py-20">
+        <div className="max-w-4xl mx-auto px-4 md:px-6">
+          <h1 className="text-5xl md:text-6xl font-bold text-brand-primary mb-6">
+            Services
+          </h1>
+          <p className="text-lg text-brand-secondary">
+            Professional photography tailored to your needs
+          </p>
+        </div>
+      </section>
+
+      {/* Services Grid */}
+      <section className="py-20">
+        <div className="max-w-6xl mx-auto px-4 md:px-6">
+          <div className="grid md:grid-cols-2 gap-8">
+            {services.map((service, index) => (
+              <div
+                key={index}
+                className="border border-brand-accent/30 p-8 rounded-sm hover:border-brand-accent/60 hover:bg-brand-secondary/50 transition-all duration-300"
+              >
+                <h3 className="text-2xl font-bold text-brand-primary mb-3">
+                  {service.title}
+                </h3>
+                <p className="text-brand-secondary mb-6">
+                  {service.description}
+                </p>
+                <ul className="space-y-2">
+                  {service.items.map((item, i) => (
+                    <li key={i} className="text-brand-secondary text-sm flex items-center">
+                      <span className="inline-block w-2 h-2 bg-brand-accent rounded-full mr-3"></span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing Note */}
+      <section className="py-16 border-t border-brand-accent/20">
+        <div className="max-w-4xl mx-auto px-4 md:px-6 text-center">
+          <h2 className="text-2xl font-bold text-brand-primary mb-4">Custom Packages</h2>
+          <p className="text-brand-secondary text-lg mb-8">
+            Each project is unique. Let's discuss your specific needs and create a custom package that fits your vision and budget.
+          </p>
+          <a
+            href="/contact"
+            className="inline-block px-8 py-3 bg-brand-accent hover:bg-brand-accent-light text-brand-dark font-semibold rounded-sm transition-all duration-300 hover:shadow-lg hover:shadow-brand-accent/30"
+          >
+            Get a Quote
+          </a>
+        </div>
+      </section>
+    </div>
+  );
 }

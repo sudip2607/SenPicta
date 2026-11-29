@@ -1,90 +1,88 @@
-// SenPicta - Final Version V2.0
-// Released: September 16, 2025
-
 import React from "react";
-import { Camera, Heart, Star, Users } from "lucide-react";
 
 export default function About() {
-  const values = [
-    {
-      icon: Heart,
-      title: "Passion",
-      description: "Photography isn't just my job—it's my passion. I pour my heart into every shot."
-    },
-    {
-      icon: Star,
-      title: "Excellence",
-      description: "I strive for perfection in every detail, ensuring each photo tells a beautiful story."
-    },
-    {
-      icon: Users,
-      title: "Connection",
-      description: "Building genuine connections with my clients creates authentic, meaningful photographs."
-    }
-  ];
-
   return (
-    <div className="min-h-screen bg-white">
-      {/* About SenPicta Hero Section */}
-      <section className="relative py-20 min-h-[500px] flex items-center justify-center bg-cover bg-center">
-        <picture>
-          <source srcSet="/my-family-photo.avif" type="image/avif" />
-          <source srcSet="/my-family-photo.webp" type="image/webp" />
-          <img
-            src="/my-family-photo.jpg"
-            alt="Sudip Sen - Photographer"
-            className="absolute inset-0 w-full h-full object-cover object-center z-0"
-            style={{ minHeight: '500px' }}
-            aria-hidden="true"
-            loading="eager"
-          />
-        </picture>
-        <div className="absolute inset-0 bg-black/15" aria-hidden="true"></div>
-        <div className="relative z-10 flex justify-end w-full px-6">
-          <div className="bg-white/60 rounded-2xl shadow-2xl p-8 md:p-12 text-left backdrop-blur-md max-w-2xl w-full">
-            <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6 text-right">Welcome to SenPicta</h1>
-            <div className="space-y-6 text-lg text-gray-700 leading-relaxed">
-              <p className="text-justify">
-                Hi, I’m <span className="font-semibold">Sudip Sen</span> — a husband, proud father, and the storyteller behind <span className="font-semibold">SenPicta</span>. While family grounds me, photography fuels my soul.<br/>
+    <div className="min-h-screen bg-brand-dark">
+      {/* Header */}
+      <section className="border-b border-brand-accent/20 py-20">
+        <div className="max-w-4xl mx-auto px-4 md:px-6">
+          <h1 className="text-5xl md:text-6xl font-bold text-brand-primary mb-6">
+            About SenPicta
+          </h1>
+          <p className="text-lg text-brand-secondary leading-relaxed">
+            Capturing moments that tell stories. Every photograph is a window into emotion, light, and time.
+          </p>
+        </div>
+      </section>
+
+      {/* Story Section */}
+      <section className="py-16">
+        <div className="max-w-4xl mx-auto px-4 md:px-6">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="text-3xl font-bold text-brand-primary mb-6">The Journey</h2>
+              <p className="text-brand-secondary text-lg leading-relaxed mb-4">
+                Photography isn't just about capturing what the eye sees. It's about preserving feelings, moments, and memories that matter most.
               </p>
-              <p className="text-justify">
-                For me, the camera isn’t just a tool — it’s a way to freeze fleeting moments, uncover hidden beauty, and share emotions that words often can’t. Whether I’m capturing the quiet poetry of a landscape, the intimacy of a portrait, the wonder of tiny details in macro, or the energy of the streets at night, each frame is a chapter of my journey.
+              <p className="text-brand-secondary text-lg leading-relaxed mb-4">
+                Each image in this collection represents a moment in time—celebrations, travels, quiet reflections, and everything in between.
               </p>
-              <p className="text-justify">
-                <span className="font-semibold">SenPicta</span> is more than a portfolio — it’s a collection of stories told through light and shadow. My dream is to inspire others, connect with fellow creators, and build a community where art and passion meet.
+              <p className="text-brand-secondary text-lg leading-relaxed">
+                Through the lens, I explore light, composition, and the beauty found in everyday moments.
               </p>
-              <p className="text-justify">
-                Thank you for stopping by and supporting my work. Whether you choose to buy a print, download a digital copy, or simply share a kind word, you become a part of my journey & stories. Together, we can celebrate the beauty of life, one frame at a time.
-              </p>
+            </div>
+            
+            <div className="relative">
+              <div className="aspect-square rounded-sm bg-gradient-to-br from-brand-accent/20 to-brand-accent/5 border border-brand-accent/30"></div>
             </div>
           </div>
         </div>
       </section>
-      {/* Values */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-yellow-700 mb-4">
-              My Values
-            </h2>
-            <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-              The principles that guide my work and define my approach to photography
-            </p>
-          </div>
+
+      {/* Skills Section */}
+      <section className="py-16 border-t border-brand-accent/20">
+        <div className="max-w-4xl mx-auto px-4 md:px-6">
+          <h2 className="text-3xl font-bold text-brand-primary mb-12">Photography Expertise</h2>
+          
           <div className="grid md:grid-cols-3 gap-8">
-            {values.map((value) => (
-              <div
-                key={value.title}
-                className="bg-yellow-50 rounded-2xl p-8 border border-yellow-100 hover:border-yellow-400/30 transition-all duration-500 hover:scale-105 text-center group"
-              >
-                <div className="w-16 h-16 mx-auto mb-6 bg-gradient-to-br from-yellow-400 to-amber-300 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                  <value.icon className="w-8 h-8 text-yellow-700" />
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-4">{value.title}</h3>
-                <p className="text-gray-700 leading-relaxed">{value.description}</p>
+            {[
+              {
+                title: "Composition",
+                description: "Thoughtful framing and visual hierarchy in every shot"
+              },
+              {
+                title: "Lighting",
+                description: "Mastering natural and artificial light conditions"
+              },
+              {
+                title: "Post-Processing",
+                description: "Careful editing to enhance mood and clarity"
+              }
+            ].map((skill, i) => (
+              <div key={i} className="border border-brand-accent/30 p-6 rounded-sm hover:border-brand-accent/60 transition-colors">
+                <h3 className="text-xl font-semibold text-brand-primary mb-3">
+                  {skill.title}
+                </h3>
+                <p className="text-brand-secondary">{skill.description}</p>
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-16 border-t border-brand-accent/20">
+        <div className="max-w-4xl mx-auto px-4 md:px-6 text-center">
+          <h2 className="text-3xl font-bold text-brand-primary mb-6">Get in Touch</h2>
+          <p className="text-brand-secondary text-lg mb-8 max-w-2xl mx-auto">
+            Interested in a shoot or collaboration? Let's create something beautiful together.
+          </p>
+          <a
+            href="/contact"
+            className="inline-block px-8 py-3 bg-brand-accent hover:bg-brand-accent-light text-brand-dark font-semibold rounded-sm transition-all duration-300 hover:shadow-lg hover:shadow-brand-accent/30"
+          >
+            Contact Me
+          </a>
         </div>
       </section>
     </div>
