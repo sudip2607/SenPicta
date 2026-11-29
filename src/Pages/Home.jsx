@@ -1,10 +1,40 @@
-import React from "react";
+import React, { useRef, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Sparkles, Camera, Zap, Eye } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
+import { Reveal, CountUp, useScrollProgress } from "../components/ScrollFX";
 
 export default function Home() {
   const { theme } = useTheme();
+  const heroRef = useRef(null);
+  const heroContentRef = useRef(null);
+  const heroBlobsRef = useRef(null);
+  const stackRef = useRef(null);
+
+  const onHeroScroll = useCallback((p) => {
+    if (heroContentRef.current) {
+      heroContentRef.current.style.transform = `translateY(${p * 90}px) scale(${1 - p * 0.18})`;
+      heroContentRef.current.style.opacity = String(Math.max(0, 1 - p * 1.5));
+    }
+    if (heroBlobsRef.current) {
+      heroBlobsRef.current.style.transform = `translateY(${p * 220}px) scale(${1 + p * 0.4})`;
+    }
+  }, []);
+  useScrollProgress(heroRef, onHeroScroll, "leave");
+
+  // Each panel shrinks and dims as the next one slides over it.
+  const onStackScroll = useCallback(() => {
+    const panels = stackRef.current?.children;
+    if (!panels) return;
+    const vh = window.innerHeight;
+    for (let i = 0; i < panels.length - 1; i++) {
+      const inner = panels[i].firstElementChild;
+      const covered = Math.min(1, Math.max(0, 1 - panels[i + 1].getBoundingClientRect().top / vh));
+      inner.style.transform = `scale(${1 - covered * 0.09})`;
+      inner.style.opacity = String(1 - covered * 0.55);
+    }
+  }, []);
+  useScrollProgress(stackRef, onStackScroll, "enter");
 
   const styles = [
     { name: "Landscape", icon: "🏔️", description: "Nature's grandeur in golden light" },
@@ -20,9 +50,9 @@ export default function Home() {
       className="min-h-screen font-sans transition-colors duration-500"
     >
       {/* Hero Section */}
-      <section className="relative pt-24 pb-20 md:pb-32 px-4 md:px-6 overflow-hidden">
+      <section ref={heroRef} className="relative min-h-screen flex items-center pt-24 pb-20 px-4 md:px-6 overflow-hidden">
         {/* Animated background gradient */}
-        <div className="absolute inset-0 opacity-20">
+        <div ref={heroBlobsRef} className="absolute inset-0 opacity-20 will-change-transform">
           <div
             style={{
               backgroundColor: `${theme.primary}44`
@@ -37,7 +67,8 @@ export default function Home() {
           ></div>
         </div>
 
-        <div className="relative max-w-5xl mx-auto text-center">
+        <div ref={heroContentRef} className="relative max-w-5xl mx-auto text-center will-change-transform">
+          <Reveal delay={0} y={20}>
           <div
             style={{
               backgroundColor: `${theme.primary}11`,
@@ -50,7 +81,9 @@ export default function Home() {
               Welcome to SenPicta
             </span>
           </div>
+          </Reveal>
 
+          <Reveal delay={150} y={50}>
           <h1
             style={{ color: theme.text }}
             className="text-6xl md:text-7xl lg:text-8xl font-light mb-6 leading-tight tracking-tight transition-colors duration-500"
@@ -65,6 +98,8 @@ export default function Home() {
               A Story
             </span>
           </h1>
+          </Reveal>
+          <Reveal delay={350} y={30}>
 
           <p
             style={{ color: theme.textMuted }}
@@ -72,8 +107,10 @@ export default function Home() {
           >
             Professional photography across five distinct styles. From sprawling landscapes to intimate portraits, macro mysteries to cosmic nightscapes, and the decisive moments of street life.
           </p>
+          </Reveal>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
+          <Reveal delay={500} y={30}>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link to="/portfolio" className="inline-flex">
               <button
                 style={{
@@ -98,59 +135,81 @@ export default function Home() {
               </button>
             </Link>
           </div>
+          </Reveal>
+        </div>
+
+        <div
+          style={{ color: theme.textMuted }}
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center text-xs tracking-[0.3em] uppercase"
+        >
+          <span>Scroll</span>
+          <span
+            style={{ backgroundImage: theme.gradientH }}
+            className="mt-3 block w-px h-10 animate-pulse"
+          ></span>
         </div>
       </section>
 
-      {/* Photography Styles Showcase */}
-      <section className="py-20 md:py-32 px-4 md:px-6" style={{ backgroundColor: theme.light }}>
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <h2
-              style={{ color: theme.text }}
-              className="text-4xl md:text-5xl font-light mb-6 transition-colors duration-500"
-            >
-              Five Perspectives, Infinite Stories
-            </h2>
-            <p
-              style={{ color: theme.textMuted }}
-              className="text-xl max-w-2xl mx-auto transition-colors duration-500"
-            >
-              Each photography style captures a unique vision of the world around us.
-            </p>
-          </div>
+      {/* Photography Styles - stacking full-screen panels */}
+      <section style={{ backgroundColor: theme.background }}>
+        <Reveal className="text-center px-4 pt-24 pb-16">
+          <h2
+            style={{ color: theme.text }}
+            className="text-4xl md:text-6xl font-light mb-6 transition-colors duration-500"
+          >
+            Five Perspectives, Infinite Stories
+          </h2>
+          <p
+            style={{ color: theme.textMuted }}
+            className="text-xl max-w-2xl mx-auto transition-colors duration-500"
+          >
+            Each photography style captures a unique vision of the world around us.
+          </p>
+        </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
-            {styles.map((style, index) => (
-              <Link key={index} to="/portfolio" className="group">
-                <div
-                  style={{
-                    backgroundColor: theme.background,
-                    borderColor: theme.border
-                  }}
-                  className="p-8 rounded-2xl border hover:shadow-xl transition-all duration-300 hover:-translate-y-2 cursor-pointer h-full"
-                >
-                  <div className="text-5xl mb-4 group-hover:scale-110 transition-transform">
+        <div ref={stackRef}>
+          {styles.map((style, index) => (
+            <div key={style.name} className="sticky top-0 h-screen">
+              <div
+                style={{
+                  backgroundColor: theme.light,
+                  backgroundImage: `linear-gradient(${150 + index * 35}deg, ${theme.primary}${["18", "26", "1c", "2e", "20"][index]}, ${theme.secondary}${["26", "16", "2c", "1a", "30"][index]})`,
+                  borderColor: theme.border
+                }}
+                className="h-full w-full pt-24 rounded-t-[2.5rem] border-t shadow-[0_-24px_60px_rgba(0,0,0,0.08)] flex items-center justify-center overflow-hidden will-change-transform"
+              >
+                <Link to="/portfolio" className="group text-center px-6 max-w-4xl">
+                  <div
+                    style={{ color: theme.textMuted }}
+                    className="text-sm tracking-[0.4em] uppercase mb-6"
+                  >
+                    {String(index + 1).padStart(2, "0")} / {String(styles.length).padStart(2, "0")}
+                  </div>
+                  <div className="text-7xl md:text-8xl mb-6 group-hover:scale-110 transition-transform duration-500">
                     {style.icon}
                   </div>
-                  <h3 style={{ color: theme.text }} className="text-xl font-semibold mb-2 transition-colors duration-500">
+                  <h3
+                    style={{ backgroundImage: theme.gradientH }}
+                    className="text-6xl md:text-8xl lg:text-9xl font-light tracking-tight bg-clip-text text-transparent mb-6 pb-2"
+                  >
                     {style.name}
                   </h3>
                   <p
                     style={{ color: theme.textMuted }}
-                    className="text-sm leading-relaxed mb-4 transition-colors duration-500"
+                    className="text-xl md:text-2xl mb-8 transition-colors duration-500"
                   >
                     {style.description}
                   </p>
-                  <div
+                  <span
                     style={{ color: theme.primary }}
-                    className="flex items-center font-medium text-sm opacity-0 group-hover:opacity-100 transition-opacity"
+                    className="inline-flex items-center font-medium opacity-70 group-hover:opacity-100 transition-opacity"
                   >
-                    View Collection <ArrowRight className="w-4 h-4 ml-2" />
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
+                    View Collection <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-2 transition-transform" />
+                  </span>
+                </Link>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -161,7 +220,7 @@ export default function Home() {
       >
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
-            <div className="text-center">
+            <Reveal delay={0} className="text-center">
               <div
                 style={{
                   backgroundImage: theme.gradientH,
@@ -171,7 +230,7 @@ export default function Home() {
                 }}
                 className="text-5xl md:text-6xl font-light mb-3"
               >
-                1,153
+                <CountUp to={1153} />
               </div>
               <p style={{ color: theme.textMuted }} className="text-lg transition-colors duration-500">
                 Photographs Captured
@@ -182,13 +241,13 @@ export default function Home() {
                 }}
                 className="mt-4 h-1 rounded-full max-w-xs mx-auto"
               ></div>
-            </div>
-            <div className="text-center">
+            </Reveal>
+            <Reveal delay={150} className="text-center">
               <div
                 style={{ color: theme.text }}
                 className="text-5xl md:text-6xl font-light mb-3 transition-colors duration-500"
               >
-                24
+                <CountUp to={24} duration={1400} />
               </div>
               <p style={{ color: theme.textMuted }} className="text-lg transition-colors duration-500">
                 Months of Dedication
@@ -199,8 +258,8 @@ export default function Home() {
                 }}
                 className="mt-4 h-1 rounded-full max-w-xs mx-auto"
               ></div>
-            </div>
-            <div className="text-center">
+            </Reveal>
+            <Reveal delay={300} className="text-center">
               <div
                 style={{ color: theme.text }}
                 className="text-5xl md:text-6xl font-light mb-3 transition-colors duration-500"
@@ -216,7 +275,7 @@ export default function Home() {
                 }}
                 className="mt-4 h-1 rounded-full max-w-xs mx-auto"
               ></div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -229,7 +288,7 @@ export default function Home() {
         className="py-20 md:py-32 px-4 md:px-6 transition-colors duration-500"
       >
         <div className="max-w-6xl mx-auto">
-          <div className="mb-16 text-center">
+          <Reveal className="mb-16 text-center">
             <h2 style={{ color: theme.text }} className="text-4xl md:text-5xl font-light mb-6 transition-colors duration-500">
               Why SenPicta
             </h2>
@@ -239,15 +298,16 @@ export default function Home() {
             >
               A commitment to artistic excellence and your vision
             </p>
-          </div>
+          </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <Reveal delay={0}>
             <div
               style={{
                 backgroundColor: theme.light,
                 borderColor: theme.border
               }}
-              className="p-8 rounded-xl border hover:border-opacity-100 transition-colors"
+              className="p-8 rounded-xl border h-full hover:-translate-y-2 hover:shadow-xl transition-all duration-300"
             >
               <div
                 style={{
@@ -264,13 +324,15 @@ export default function Home() {
                 Every photograph is carefully composed to tell a compelling visual story with intention and emotion.
               </p>
             </div>
+            </Reveal>
 
+            <Reveal delay={150}>
             <div
               style={{
                 backgroundColor: theme.light,
                 borderColor: theme.border
               }}
-              className="p-8 rounded-xl border hover:border-opacity-100 transition-colors"
+              className="p-8 rounded-xl border h-full hover:-translate-y-2 hover:shadow-xl transition-all duration-300"
             >
               <div
                 style={{
@@ -287,13 +349,15 @@ export default function Home() {
                 Professional-grade equipment combined with years of experience ensures stunning quality in every frame.
               </p>
             </div>
+            </Reveal>
 
+            <Reveal delay={300}>
             <div
               style={{
                 backgroundColor: theme.light,
                 borderColor: theme.border
               }}
-              className="p-8 rounded-xl border hover:border-opacity-100 transition-colors"
+              className="p-8 rounded-xl border h-full hover:-translate-y-2 hover:shadow-xl transition-all duration-300"
             >
               <div
                 style={{
@@ -310,6 +374,7 @@ export default function Home() {
                 A genuine love for photography drives every project, pushing creative boundaries and capturing magic.
               </p>
             </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -319,8 +384,8 @@ export default function Home() {
         style={{ backgroundColor: theme.background }}
         className="py-20 md:py-32 px-4 md:px-6 transition-colors duration-500"
       >
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 style={{ color: theme.text }} className="text-4xl md:text-5xl font-light mb-6 transition-colors duration-500">
+        <Reveal className="max-w-4xl mx-auto text-center">
+          <h2 style={{ color: theme.text }} className="text-4xl md:text-6xl font-light mb-6 transition-colors duration-500">
             Ready to Collaborate?
           </h2>
           <p
@@ -340,7 +405,7 @@ export default function Home() {
               <ArrowRight className="w-5 h-5" />
             </button>
           </Link>
-        </div>
+        </Reveal>
       </section>
     </div>
   );
