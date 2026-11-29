@@ -1,9 +1,10 @@
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
 import { createPageUrl } from "./utils";
-import { Camera, Menu, X, Instagram, Mail, Phone, Facebook, ArrowUpRight } from "lucide-react";
+import { Menu, X, Instagram, Mail, Phone, Facebook, ArrowUpRight } from "lucide-react";
 import { Button } from "./components/ui/button";
 import ThemeSwitcher from "./components/ThemeSwitcher";
+import GradientLogo from "./components/GradientLogo";
 import { useTheme } from "./contexts/ThemeContext";
 
 export default function Layout({ children, currentPageName }) {
@@ -38,15 +39,7 @@ export default function Layout({ children, currentPageName }) {
           <div className="flex justify-between items-center">
             {/* Logo with Gradient */}
             <Link to={createPageUrl("Home")} className="flex items-center space-x-3 group hover:opacity-80 transition-opacity">
-              <img
-                src="/senpicta-logo.png"
-                alt="SenPicta Logo"
-                className="w-10 h-10 object-contain hover:scale-110 transition-transform"
-                style={{
-                  filter: `hue-rotate(${theme.hueRotate || 0}deg) saturate(${theme.saturation || 1}) brightness(${theme.brightness || 1})`,
-                  transition: 'filter 300ms ease-in-out'
-                }}
-              />
+              <GradientLogo className="w-10 h-10" hover={true} />
               <span style={{ color: theme.text }} className="font-light text-lg tracking-tight transition-colors duration-500">
                 SenPicta
               </span>
@@ -186,15 +179,7 @@ export default function Layout({ children, currentPageName }) {
             {/* Brand Story */}
             <div className="md:col-span-1">
               <div className="flex items-center space-x-3 mb-6">
-                <img
-                  src="/senpicta-logo.png"
-                  alt="SenPicta Logo"
-                  className="w-10 h-10 object-contain"
-                  style={{
-                    filter: `hue-rotate(${theme.hueRotate || 0}deg) saturate(${theme.saturation || 1}) brightness(${theme.brightness || 1})`,
-                    transition: 'filter 300ms ease-in-out'
-                  }}
-                />
+                <GradientLogo className="w-10 h-10" hover={false} />
                 <span style={{ color: theme.text }} className="font-light text-lg tracking-tight">
                   SenPicta
                 </span>
