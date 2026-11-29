@@ -43,11 +43,9 @@ export default function Layout({ children, currentPageName }) {
                 alt="SenPicta Logo"
                 className="w-10 h-10 object-contain hover:scale-110 transition-transform"
                 style={{
-                  backgroundImage: theme.gradientCSS,
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  backgroundClip: 'text',
-                  filter: 'drop-shadow(0 0 8px rgba(0, 0, 0, 0.3))'
+                  WebkitMaskImage: theme.gradientCSS,
+                  maskImage: theme.gradientCSS,
+                  filter: `drop-shadow(0 0 8px rgba(0, 0, 0, 0.3))`
                 }}
               />
               <span style={{ color: theme.text }} className="font-light text-lg tracking-tight transition-colors duration-500">
@@ -194,10 +192,8 @@ export default function Layout({ children, currentPageName }) {
                   alt="SenPicta Logo"
                   className="w-10 h-10 object-contain"
                   style={{
-                    backgroundImage: theme.gradientCSS,
-                    WebkitBackgroundClip: 'text',
-                    WebkitTextFillColor: 'transparent',
-                    backgroundClip: 'text',
+                    WebkitMaskImage: theme.gradientCSS,
+                    maskImage: theme.gradientCSS,
                     filter: 'drop-shadow(0 0 8px rgba(0, 0, 0, 0.2))'
                   }}
                 />
