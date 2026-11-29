@@ -22,51 +22,97 @@ export default function GradientLogo({ className = 'w-10 h-10', hover = false })
         </linearGradient>
       </defs>
 
-      {/* Artistic brush stroke outline - irregular wavy edges */}
+      {/* Carefully traced irregular circular outline with organic brush strokes */}
       <path
-        d="M 50,30 Q 55,25 65,22 Q 80,18 100,15 Q 120,18 135,22 Q 145,25 150,30 
-           Q 160,45 165,65 Q 168,85 170,100 Q 168,115 165,135 
-           Q 160,155 150,170 Q 145,175 135,178 Q 120,182 100,185 Q 80,182 65,178 
-           Q 55,175 50,170 Q 40,155 35,135 Q 32,115 30,100 Q 32,85 35,65 Q 40,45 50,30 Z"
+        d="M 65,22 Q 75,19 85,18 Q 100,16 115,18 Q 130,19 140,22 Q 155,26 160,35
+           Q 168,48 170,65 Q 172,80 171,95 Q 170,105 169,115
+           Q 170,125 168,135 Q 165,155 160,165 Q 150,180 140,185
+           Q 125,192 110,194 Q 100,195 90,194 Q 75,192 65,185
+           Q 50,180 42,165 Q 32,150 30,135 Q 28,120 28,105
+           Q 27,90 28,75 Q 30,55 35,40 Q 42,28 55,24 Q 60,22 65,22 Z"
         fill={`url(#logo-grad-${theme.name})`}
         stroke={`url(#logo-grad-${theme.name})`}
-        strokeWidth="1"
+        strokeWidth="0.5"
       />
 
-      {/* Rough brush stroke edges for top-left */}
+      {/* Top-left brush stroke irregularity */}
       <path
-        d="M 55,28 Q 52,32 54,36 Q 56,32 60,30"
+        d="M 68,20 Q 65,24 68,28"
         fill="none"
         stroke={`url(#logo-grad-${theme.name})`}
-        strokeWidth="1.5"
+        strokeWidth="2"
         strokeLinecap="round"
+        opacity="0.8"
       />
 
-      {/* Rough brush stroke edges for top-right */}
+      {/* Top brush stroke detail */}
       <path
-        d="M 145,28 Q 148,32 146,36 Q 144,32 140,30"
+        d="M 100,16 Q 95,18 102,22"
         fill="none"
         stroke={`url(#logo-grad-${theme.name})`}
-        strokeWidth="1.5"
+        strokeWidth="2"
         strokeLinecap="round"
+        opacity="0.7"
       />
 
-      {/* Rough brush stroke edges for bottom-left */}
+      {/* Top-right brush stroke */}
       <path
-        d="M 45,170 Q 42,165 44,160 Q 46,165 50,168"
+        d="M 138,24 Q 142,22 140,30"
         fill="none"
         stroke={`url(#logo-grad-${theme.name})`}
-        strokeWidth="1.5"
+        strokeWidth="2"
         strokeLinecap="round"
+        opacity="0.8"
       />
 
-      {/* Rough brush stroke edges for bottom-right */}
+      {/* Right side brush stroke */}
       <path
-        d="M 155,170 Q 158,165 156,160 Q 154,165 150,168"
+        d="M 172,70 Q 174,80 170,90"
         fill="none"
         stroke={`url(#logo-grad-${theme.name})`}
-        strokeWidth="1.5"
+        strokeWidth="2.5"
         strokeLinecap="round"
+        opacity="0.75"
+      />
+
+      {/* Bottom-right brush stroke */}
+      <path
+        d="M 165,160 Q 162,170 170,175"
+        fill="none"
+        stroke={`url(#logo-grad-${theme.name})`}
+        strokeWidth="2"
+        strokeLinecap="round"
+        opacity="0.8"
+      />
+
+      {/* Bottom brush stroke detail */}
+      <path
+        d="M 100,195 Q 90,192 108,197"
+        fill="none"
+        stroke={`url(#logo-grad-${theme.name})`}
+        strokeWidth="2"
+        strokeLinecap="round"
+        opacity="0.7"
+      />
+
+      {/* Bottom-left brush stroke */}
+      <path
+        d="M 42,165 Q 32,160 38,175"
+        fill="none"
+        stroke={`url(#logo-grad-${theme.name})`}
+        strokeWidth="2"
+        strokeLinecap="round"
+        opacity="0.8"
+      />
+
+      {/* Left side brush stroke */}
+      <path
+        d="M 28,80 Q 26,70 32,90"
+        fill="none"
+        stroke={`url(#logo-grad-${theme.name})`}
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        opacity="0.75"
       />
 
       {/* Camera icon - aperture */}
