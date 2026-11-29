@@ -30,6 +30,6 @@ When you're happy, run `npm run photos:push`.
 ## Notes
 
 - Photo order is alphabetical by file name. Prefix names with `01-`, `02-`... to control the order.
-- HEIC files aren't supported; export them as JPG first.
+- DNG and HEIC files are converted automatically (macOS only).
 - Originals are never touched or uploaded; only resized copies (about 2000px wide) go in `public/photos/`.
 - To use a different drop folder: `SENPICTA_PHOTOS=/path/to/folder npm run photos`.

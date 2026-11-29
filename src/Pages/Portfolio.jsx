@@ -285,12 +285,14 @@ export default function Portfolio() {
           </Reveal>
 
           {/* Gallery */}
-          <Reveal key={`g-${activeStyle}`} className="mb-16">
-            <h3 style={{ color: theme.text }} className="text-2xl font-light mb-8 transition-colors duration-500">
-              Featured Works
-            </h3>
+          <div key={`g-${activeStyle}`} className="mb-16">
+            <Reveal>
+              <h3 style={{ color: theme.text }} className="text-2xl font-light mb-8 transition-colors duration-500">
+                Featured Works
+              </h3>
+            </Reveal>
             {photos.length > 0 ? (
-              <PhotoGallery photos={photos} galleryId={`gallery-${activeStyle}`} />
+              <PhotoGallery photos={photos} />
             ) : (
               <div
                 style={{
@@ -307,7 +309,7 @@ export default function Portfolio() {
                 </p>
               </div>
             )}
-          </Reveal>
+          </div>
 
           {/* Call to Action */}
           <div

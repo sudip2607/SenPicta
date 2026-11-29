@@ -18,7 +18,7 @@ export function Reveal({ children, delay = 0, y = 40, className = '', style = {}
           io.disconnect();
         }
       },
-      { threshold: 0.15, rootMargin: '0px 0px -8% 0px' }
+      { threshold: 0, rootMargin: '0px 0px -8% 0px' }
     );
     io.observe(ref.current);
     return () => io.disconnect();

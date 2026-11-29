@@ -19,7 +19,8 @@ const source = process.env.SENPICTA_PHOTOS || path.join(os.homedir(), "Pictures"
 const outRoot = path.join(root, "public", "photos");
 const dataFile = path.join(root, "src", "data", "gallery.json");
 const STYLES = ["landscape", "portrait", "macro", "nightscape", "street"];
-const EXT = /\.(jpe?g|png|webp|tiff?)$/i;
+const EXT = /\.(jpe?g|png|webp|tiff?|dng|heic|heif)$/i;
+const NEEDS_CONVERT = /\.(dng|heic|heif)$/i;
 const FULL = 2000;
 const THUMB = 700;
 
@@ -70,10 +71,19 @@ for (const style of STYLES) {
         meta = await sharp(fullPath).metadata();
         skipped++;
       } else {
-        const img = sharp(src).rotate();
+        let input = src;
+        let tmp = null;
+        if (NEEDS_CONVERT.test(file)) {
+          // sharp can't read raw/HEIC; macOS sips converts them to a temporary JPEG
+          tmp = path.join(os.tmpdir(), `senpicta-${process.pid}-${name}.jpg`);
+          execSync(`sips -s format jpeg -s formatOptions 92 "${src}" --out "${tmp}"`, { stdio: "ignore" });
+          input = tmp;
+        }
+        const img = sharp(input, { limitInputPixels: false, unlimited: true }).rotate();
         await img.clone().resize({ width: FULL, height: FULL, fit: "inside", withoutEnlargement: true }).webp({ quality: 82 }).toFile(fullPath);
         await img.clone().resize({ width: THUMB, withoutEnlargement: true }).webp({ quality: 75 }).toFile(thumbPath);
         meta = await sharp(fullPath).metadata();
+        if (tmp) fs.unlinkSync(tmp);
         made++;
         console.log(`  + ${style}/${file}`);
       }
