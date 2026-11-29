@@ -38,35 +38,15 @@ export default function Layout({ children, currentPageName }) {
           <div className="flex justify-between items-center">
             {/* Logo with Gradient */}
             <Link to={createPageUrl("Home")} className="flex items-center space-x-3 group hover:opacity-80 transition-opacity">
-              <div className="w-10 h-10 hover:scale-110 transition-transform relative">
-                <svg
-                  viewBox="0 0 40 40"
-                  className="w-10 h-10 absolute inset-0"
-                  style={{
-                    background: theme.gradientCSS,
-                    WebkitBackgroundClip: 'padding-box',
-                    backgroundClip: 'padding-box',
-                    borderRadius: '4px'
-                  }}
-                >
-                  <defs>
-                    <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor={theme.primary} />
-                      <stop offset="100%" stopColor={theme.secondary} />
-                    </linearGradient>
-                  </defs>
-                  <rect width="40" height="40" fill="url(#logoGradient)" />
-                </svg>
-                <img
-                  src="/senpicta-logo.png"
-                  alt="SenPicta Logo"
-                  className="w-10 h-10 object-contain relative z-10"
-                  style={{
-                    mixBlendMode: 'screen',
-                    filter: 'drop-shadow(0 0 2px rgba(0, 0, 0, 0.3))'
-                  }}
-                />
-              </div>
+              <img
+                src="/senpicta-logo.png"
+                alt="SenPicta Logo"
+                className="w-10 h-10 object-contain hover:scale-110 transition-transform"
+                style={{
+                  filter: `hue-rotate(${theme.hueRotate || 0}deg) saturate(${theme.saturation || 1}) brightness(${theme.brightness || 1})`,
+                  transition: 'filter 300ms ease-in-out'
+                }}
+              />
               <span style={{ color: theme.text }} className="font-light text-lg tracking-tight transition-colors duration-500">
                 SenPicta
               </span>
@@ -206,35 +186,15 @@ export default function Layout({ children, currentPageName }) {
             {/* Brand Story */}
             <div className="md:col-span-1">
               <div className="flex items-center space-x-3 mb-6">
-                <div className="w-10 h-10 relative">
-                  <svg
-                    viewBox="0 0 40 40"
-                    className="w-10 h-10 absolute inset-0"
-                    style={{
-                      background: theme.gradientCSS,
-                      WebkitBackgroundClip: 'padding-box',
-                      backgroundClip: 'padding-box',
-                      borderRadius: '4px'
-                    }}
-                  >
-                    <defs>
-                      <linearGradient id="footerLogoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor={theme.primary} />
-                        <stop offset="100%" stopColor={theme.secondary} />
-                      </linearGradient>
-                    </defs>
-                    <rect width="40" height="40" fill="url(#footerLogoGradient)" />
-                  </svg>
-                  <img
-                    src="/senpicta-logo.png"
-                    alt="SenPicta Logo"
-                    className="w-10 h-10 object-contain relative z-10"
-                    style={{
-                      mixBlendMode: 'screen',
-                      filter: 'drop-shadow(0 0 2px rgba(0, 0, 0, 0.2))'
-                    }}
-                  />
-                </div>
+                <img
+                  src="/senpicta-logo.png"
+                  alt="SenPicta Logo"
+                  className="w-10 h-10 object-contain"
+                  style={{
+                    filter: `hue-rotate(${theme.hueRotate || 0}deg) saturate(${theme.saturation || 1}) brightness(${theme.brightness || 1})`,
+                    transition: 'filter 300ms ease-in-out'
+                  }}
+                />
                 <span style={{ color: theme.text }} className="font-light text-lg tracking-tight">
                   SenPicta
                 </span>

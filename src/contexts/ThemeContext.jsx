@@ -18,6 +18,9 @@ export const themes = {
     gradient: 'from-blue-500 to-teal-500',
     gradientHover: 'from-blue-600 to-teal-600',
     gradientCSS: 'linear-gradient(135deg, #0ea5e9 0%, #14b8a6 100%)',
+    hueRotate: 200,
+    saturation: 1.2,
+    brightness: 1,
   },
   horror: {
     name: 'Bold Red',
@@ -34,6 +37,9 @@ export const themes = {
     gradient: 'from-red-500 to-red-600',
     gradientHover: 'from-red-600 to-red-700',
     gradientCSS: 'linear-gradient(135deg, #E7473C 0%, #FF6B54 100%)',
+    hueRotate: 10,
+    saturation: 1.3,
+    brightness: 1,
   },
   luxury: {
     name: 'Luxury Blue',
@@ -50,6 +56,9 @@ export const themes = {
     gradient: 'from-amber-700 to-yellow-600',
     gradientHover: 'from-amber-800 to-yellow-700',
     gradientCSS: 'linear-gradient(135deg, #002349 0%, #957C3D 50%, #D4A574 100%)',
+    hueRotate: 220,
+    saturation: 1.1,
+    brightness: 1.1,
   },
   purple: {
     name: 'Luxury Purple',
@@ -66,6 +75,9 @@ export const themes = {
     gradient: 'from-purple-600 to-purple-800',
     gradientHover: 'from-purple-700 to-purple-900',
     gradientCSS: 'linear-gradient(135deg, #FFFFFF 0%, #4F0341 100%)',
+    hueRotate: 290,
+    saturation: 1.2,
+    brightness: 1,
   },
   vibrant: {
     name: 'Vibrant Modern',
@@ -82,6 +94,9 @@ export const themes = {
     gradient: 'from-orange-500 to-rose-500',
     gradientHover: 'from-orange-600 to-rose-600',
     gradientCSS: 'linear-gradient(135deg, #FF5841 0%, #C53678 100%)',
+    hueRotate: 20,
+    saturation: 1.3,
+    brightness: 1,
   }
 };
 
