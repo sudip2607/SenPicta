@@ -3,9 +3,7 @@ import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
 import { Textarea } from "../components/ui/textarea";
 import { Label } from "../components/ui/label";
-import { Mail, Phone, MapPin, Instagram, Clock, Send, CheckCircle } from "lucide-react";
-
-// Formspree integration for contact form submissions
+import { Mail, CheckCircle } from "lucide-react";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -28,7 +26,6 @@ export default function Contact() {
     setErrorMsg("");
 
     try {
-      // Send to Formspree - Form ID: myewaryw
       const response = await fetch("https://formspree.io/f/myewaryw", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -55,20 +52,15 @@ export default function Contact() {
 
   if (isSubmitted) {
     return (
-      <div className="min-h-screen bg-brand-dark flex items-center justify-center py-20">
+      <div className="min-h-screen bg-brand-bg flex items-center justify-center py-20">
         <div className="max-w-md mx-auto px-6 text-center">
-          <div className="w-20 h-20 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center mx-auto mb-6">
-            <CheckCircle className="w-10 h-10 text-white" />
+          <div className="w-16 h-16 bg-brand-accent rounded-full flex items-center justify-center mx-auto mb-6">
+            <CheckCircle className="w-8 h-8 text-brand-light" />
           </div>
-          <h1 className="text-3xl font-bold text-brand-primary mb-4">Message Sent!</h1>
-          <p className="text-brand-secondary mb-8 leading-relaxed">
-            Thank you for reaching out! I'll get back to you within 
-            three (3) business days to discuss your photography needs.
+          <h1 className="text-3xl font-light text-brand-dark mb-4">Message Sent!</h1>
+          <p className="text-brand-gray mb-8">
+            Thank you for reaching out. I'll get back to you within three (3) business days.
           </p>
-          <div className="bg-brand-dark border border-brand-accent rounded-lg p-4 mb-6 text-left">
-            <div className="mb-2"><span className="font-semibold text-brand-accent">Your message:</span></div>
-            <div className="text-brand-primary whitespace-pre-line">{formData.message}</div>
-          </div>
           <Button
             onClick={() => {
               setIsSubmitted(false);
@@ -79,7 +71,7 @@ export default function Contact() {
                 message: ""
               });
             }}
-            className="bg-brand-accent hover:bg-brand-accent-light text-brand-dark font-semibold px-6 py-3 rounded-lg transition-all duration-300"
+            className="bg-brand-dark text-brand-light hover:bg-brand-dark/90"
           >
             Send Another Message
           </Button>
@@ -89,109 +81,105 @@ export default function Contact() {
   }
 
   return (
-    <section className="min-h-screen bg-brand-dark py-16 px-2 md:px-8 flex flex-col items-center justify-center">
-      <h1 className="text-4xl md:text-6xl font-bold mb-2 md:mb-6 text-brand-accent">Contact</h1>
-      <p className="text-xl text-brand-secondary max-w-2xl mx-auto mb-8 md:mb-12">
-        Ready to capture your special moments? I'd love to hear about your vision and discuss how we can bring it to life together.
-      </p>
-      <div className="w-full max-w-5xl flex flex-col md:flex-row gap-8 md:gap-12 items-stretch justify-center">
-        {/* Contact Form */}
-        <form onSubmit={handleSubmit} className="flex-1 bg-brand-dark rounded-lg p-6 md:p-8 shadow-lg flex flex-col gap-6 border border-brand-accent max-w-lg mx-auto md:mx-0">
-          <div className="text-left">
-            <Label htmlFor="name" className="mb-1 block text-brand-primary font-medium">Name</Label>
-            <Input
-              id="name"
-              required
-              value={formData.name}
-              onChange={(e) => handleInputChange('name', e.target.value)}
-              placeholder="Your Name"
-              className="w-full bg-brand-dark border border-brand-accent text-brand-primary focus:border-brand-accent-light"
-            />
+    <div className="min-h-screen bg-brand-bg">
+      <section className="py-20 px-4 md:px-6">
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-16">
+            <h1 className="text-5xl md:text-6xl font-light text-brand-dark mb-6">Get in Touch</h1>
+            <p className="text-lg text-brand-gray">
+              Let's discuss your project and create something amazing together.
+            </p>
           </div>
-          <div className="text-left">
-            <Label htmlFor="email" className="mb-1 block text-brand-primary font-medium">Email</Label>
-            <Input
-              id="email"
-              type="email"
-              required
-              value={formData.email}
-              onChange={(e) => handleInputChange('email', e.target.value)}
-              placeholder="Your Email"
-              className="w-full bg-brand-dark border border-brand-accent text-brand-primary focus:border-brand-accent-light"
-            />
-          </div>
-          <div className="text-left">
-            <Label htmlFor="phone" className="mb-1 block text-brand-primary font-medium">Phone Number</Label>
-            <Input
-              id="phone"
-              type="tel"
-              value={formData.phone}
-              onChange={(e) => handleInputChange('phone', e.target.value)}
-              placeholder="(555) 123-4567"
-              className="w-full bg-brand-dark border border-brand-accent text-brand-primary focus:border-brand-accent-light"
-            />
-          </div>
-          <div>
-            <Textarea
-              id="message"
-              required
-              value={formData.message}
-              onChange={(e) => handleInputChange('message', e.target.value)}
-              placeholder="Tell me about your vision"
-              className="w-full bg-brand-dark border border-brand-accent text-brand-primary placeholder:text-brand-secondary focus:border-brand-accent-light h-32 resize-none"
-            />
-          </div>
-          <Button
-            type="submit"
-            disabled={isSubmitting}
-            className="w-full flex items-center justify-center gap-2 bg-brand-accent text-brand-dark font-semibold py-4 text-lg rounded-lg transition-all duration-300 hover:scale-[1.02] hover:bg-brand-accent-light"
-          >
-            {isSubmitting ? (
-              <>
-                <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-gray-950 mr-2" />
-                Sending...
-              </>
-            ) : (
-              <>
-                <Send className="w-5 h-5" />
-                Send Message
-              </>
+
+          {/* Contact Form */}
+          <form onSubmit={handleSubmit} className="bg-brand-light border border-brand-border p-8 md:p-12 rounded mb-12">
+            <div className="grid md:grid-cols-2 gap-6 mb-6">
+              <div>
+                <Label htmlFor="name" className="block text-brand-dark font-medium mb-2">Name</Label>
+                <Input
+                  id="name"
+                  type="text"
+                  value={formData.name}
+                  onChange={(e) => handleInputChange("name", e.target.value)}
+                  required
+                  className="w-full px-4 py-2 border border-brand-border rounded focus:outline-none focus:border-brand-accent"
+                  placeholder="Your name"
+                />
+              </div>
+              <div>
+                <Label htmlFor="email" className="block text-brand-dark font-medium mb-2">Email</Label>
+                <Input
+                  id="email"
+                  type="email"
+                  value={formData.email}
+                  onChange={(e) => handleInputChange("email", e.target.value)}
+                  required
+                  className="w-full px-4 py-2 border border-brand-border rounded focus:outline-none focus:border-brand-accent"
+                  placeholder="your.email@example.com"
+                />
+              </div>
+            </div>
+
+            <div className="mb-6">
+              <Label htmlFor="phone" className="block text-brand-dark font-medium mb-2">Phone (Optional)</Label>
+              <Input
+                id="phone"
+                type="tel"
+                value={formData.phone}
+                onChange={(e) => handleInputChange("phone", e.target.value)}
+                className="w-full px-4 py-2 border border-brand-border rounded focus:outline-none focus:border-brand-accent"
+                placeholder="Your phone number"
+              />
+            </div>
+
+            <div className="mb-8">
+              <Label htmlFor="message" className="block text-brand-dark font-medium mb-2">Message</Label>
+              <Textarea
+                id="message"
+                value={formData.message}
+                onChange={(e) => handleInputChange("message", e.target.value)}
+                required
+                className="w-full px-4 py-2 border border-brand-border rounded focus:outline-none focus:border-brand-accent"
+                placeholder="Tell me about your project..."
+                rows={6}
+              />
+            </div>
+
+            {errorMsg && (
+              <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded text-red-800 text-sm">
+                {errorMsg}
+              </div>
             )}
-          </Button>
-          {errorMsg && (
-            <div className="text-red-500 mt-3 text-sm">{errorMsg}</div>
-          )}
-          <div className="flex justify-center space-x-8 mt-8">
-            <a href="mailto:sudip2607@icloud.com" className="text-brand-secondary hover:text-brand-accent transition-colors flex items-center gap-2">
-              <Mail className="w-5 h-5" /> Email
-            </a>
-            <a href="tel:+17322733347" className="text-brand-secondary hover:text-brand-accent transition-colors flex items-center gap-2">
-              <Phone className="w-5 h-5" /> Call
-            </a>
-            <a href="https://www.instagram.com/senpicta.visuals/" className="text-brand-secondary hover:text-brand-accent transition-colors flex items-center gap-2">
-              <Instagram className="w-5 h-5" /> Instagram
-            </a>
+
+            <Button
+              type="submit"
+              disabled={isSubmitting}
+              className="w-full bg-brand-dark text-brand-light hover:bg-brand-dark/90 disabled:opacity-50 py-3 font-medium"
+            >
+              {isSubmitting ? "Sending..." : "Send Message"}
+            </Button>
+          </form>
+
+          {/* Contact Info */}
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="text-center">
+              <Mail className="w-8 h-8 text-brand-accent mx-auto mb-4" />
+              <p className="font-medium text-brand-dark mb-2">Email</p>
+              <a href="mailto:sudip@senpicta.com" className="text-brand-gray hover:text-brand-dark transition">
+                sudip@senpicta.com
+              </a>
+            </div>
+            <div className="text-center">
+              <p className="font-medium text-brand-dark mb-2">Response Time</p>
+              <p className="text-brand-gray">Usually within 24 hours</p>
+            </div>
+            <div className="text-center">
+              <p className="font-medium text-brand-dark mb-2">Location</p>
+              <p className="text-brand-gray">Maryland, USA</p>
+            </div>
           </div>
-        </form>
-        {/* Support My Work Section */}
-        <div className="flex-1 flex flex-col items-center justify-center bg-brand-dark rounded-lg p-6 md:p-8 shadow-lg border border-brand-accent max-w-lg mx-auto md:mx-0">
-          <h2 className="text-2xl font-semibold mb-2 text-brand-primary">Support My Work</h2>
-          <p className="text-brand-secondary mb-4">If you enjoyed my work, you can buy me a coffee or lunch!<br/>Scan the QR code below or click the button.</p>
-          <img src="/paypal-qr.png" alt="PayPal QR Code" className="w-56 h-56 rounded-lg shadow mb-4 border border-brand-accent bg-brand-dark object-contain" />
-          <a
-            href="https://paypal.me/dip2607"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block bg-brand-accent hover:bg-brand-accent-light text-brand-dark font-semibold px-6 py-3 rounded-lg shadow transition-all duration-200 mt-2"
-          >
-            Buy me a coffee or lunch
-          </a>
         </div>
-      </div>
-      <div className="flex justify-center items-center gap-4 mt-8 text-brand-secondary">
-        <MapPin className="w-5 h-5" /> New Jersey, NJ
-        <Clock className="w-5 h-5" /> Mon-Fri 4pm-8pm
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }

@@ -6,23 +6,14 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Custom SenPicta Theme: Modern Professional + Subtle Accent
-        'brand-dark': '#1f1f1f',      // Primary dark background
-        'brand-accent': '#8b6f47',    // Warm muted bronze accent
-        'brand-accent-light': '#c5a572', // Lighter bronze for hover states
-        'brand-text': '#f0f0f0',      // Soft white text
-        'brand-text-secondary': '#b0b0b0', // Gray text for secondary content
-      },
-      backgroundColor: {
-        'brand-primary': '#1f1f1f',
-        'brand-secondary': '#2a2a2a',
-      },
-      textColor: {
-        'brand-primary': '#f0f0f0',
-        'brand-secondary': '#b0b0b0',
-      },
-      borderColor: {
-        'brand-accent': '#8b6f47',
+        // Professional Photography Website Colors
+        // Light, clean, minimalist aesthetic
+        'brand-bg': '#fafaf9',         // Off-white background
+        'brand-dark': '#1a1a1a',       // Deep black for text
+        'brand-light': '#ffffff',      // Pure white
+        'brand-gray': '#6b7280',       // Medium gray
+        'brand-accent': '#0ea5e9',     // Sky blue accent
+        'brand-border': '#e5e7eb',     // Light gray border
       },
     },
   },

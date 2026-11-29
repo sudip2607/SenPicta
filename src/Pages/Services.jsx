@@ -1,38 +1,36 @@
 import React from "react";
+import { Link } from "react-router-dom";
+import { Button } from "../components/ui/button";
 
 export default function Services() {
   const services = [
     {
       title: "Event Photography",
-      description: "Capture your special moments with professional quality and artistic vision",
-      items: ["Weddings", "Parties", "Corporate Events", "Celebrations"]
+      description: "Capture your special moments with professional quality and artistic vision"
     },
     {
       title: "Portrait Sessions",
-      description: "Professional portraits that showcase your personality and style",
-      items: ["Individual Portraits", "Family Sessions", "Professional Headshots", "Group Photography"]
+      description: "Professional portraits that showcase personality and style"
     },
     {
-      title: "Travel & Adventure",
-      description: "Document your journeys with stunning visual storytelling",
-      items: ["Destination Photography", "Travel Guides", "Adventure Shoots", "Landscape Photography"]
+      title: "Travel Photography",
+      description: "Document your journeys with stunning visual storytelling"
     },
     {
       title: "Post-Processing",
-      description: "Professional editing and color grading to bring your vision to life",
-      items: ["Photo Retouching", "Color Grading", "Album Design", "Print Production"]
+      description: "Professional editing and color grading to bring your vision to life"
     }
   ];
 
   return (
-    <div className="min-h-screen bg-brand-dark">
+    <div className="bg-brand-bg min-h-screen">
       {/* Header */}
-      <section className="border-b border-brand-accent/20 py-20">
+      <section className="border-b border-brand-border py-20">
         <div className="max-w-4xl mx-auto px-4 md:px-6">
-          <h1 className="text-5xl md:text-6xl font-bold text-brand-primary mb-6">
+          <h1 className="text-5xl md:text-6xl font-light text-brand-dark mb-6">
             Services
           </h1>
-          <p className="text-lg text-brand-secondary">
+          <p className="text-lg text-brand-gray">
             Professional photography tailored to your needs
           </p>
         </div>
@@ -45,41 +43,34 @@ export default function Services() {
             {services.map((service, index) => (
               <div
                 key={index}
-                className="border border-brand-accent/30 p-8 rounded-sm hover:border-brand-accent/60 hover:bg-brand-secondary/50 transition-all duration-300"
+                className="border border-brand-border p-8 hover:border-brand-dark transition-colors"
               >
-                <h3 className="text-2xl font-bold text-brand-primary mb-3">
+                <h3 className="text-xl font-medium text-brand-dark mb-3">
                   {service.title}
                 </h3>
-                <p className="text-brand-secondary mb-6">
+                <p className="text-brand-gray">
                   {service.description}
                 </p>
-                <ul className="space-y-2">
-                  {service.items.map((item, i) => (
-                    <li key={i} className="text-brand-secondary text-sm flex items-center">
-                      <span className="inline-block w-2 h-2 bg-brand-accent rounded-full mr-3"></span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Pricing Note */}
-      <section className="py-16 border-t border-brand-accent/20">
+      {/* CTA */}
+      <section className="border-t border-brand-border py-20">
         <div className="max-w-4xl mx-auto px-4 md:px-6 text-center">
-          <h2 className="text-2xl font-bold text-brand-primary mb-4">Custom Packages</h2>
-          <p className="text-brand-secondary text-lg mb-8">
-            Each project is unique. Let's discuss your specific needs and create a custom package that fits your vision and budget.
+          <h2 className="text-3xl font-light text-brand-dark mb-6">
+            Let's create something beautiful together
+          </h2>
+          <p className="text-brand-gray mb-8">
+            Every project is unique. Let's discuss your vision and create a custom package.
           </p>
-          <a
-            href="/contact"
-            className="inline-block px-8 py-3 bg-brand-accent hover:bg-brand-accent-light text-brand-dark font-semibold rounded-sm transition-all duration-300 hover:shadow-lg hover:shadow-brand-accent/30"
-          >
-            Get a Quote
-          </a>
+          <Link to="/contact">
+            <Button className="bg-brand-dark text-brand-light hover:bg-brand-dark/90 px-8 py-3">
+              Get in Touch
+            </Button>
+          </Link>
         </div>
       </section>
     </div>
