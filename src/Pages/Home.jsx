@@ -58,7 +58,7 @@ export default function Home() {
             Where Every Moment Becomes
             <span
               style={{
-                backgroundImage: `linear-gradient(to right, ${theme.primary}, ${theme.secondary})`
+                backgroundImage: theme.gradientH
               }}
               className="bg-clip-text text-transparent ml-3"
             >
@@ -77,7 +77,7 @@ export default function Home() {
             <Link to="/portfolio" className="inline-flex">
               <button
                 style={{
-                  backgroundImage: `linear-gradient(to right, ${theme.primary}, ${theme.secondary})`
+                  backgroundImage: theme.gradientH
                 }}
                 className="inline-flex items-center space-x-2 px-8 py-4 text-white rounded-lg font-medium hover:shadow-2xl hover:scale-110 hover:-translate-y-1 transition-all duration-300 cursor-pointer"
               >
@@ -164,7 +164,7 @@ export default function Home() {
             <div className="text-center">
               <div
                 style={{
-                  backgroundImage: `linear-gradient(to right, ${theme.primary}, ${theme.secondary})`,
+                  backgroundImage: theme.gradientH,
                   WebkitBackgroundClip: 'text',
                   WebkitTextFillColor: 'transparent',
                   backgroundClip: 'text'
@@ -178,7 +178,7 @@ export default function Home() {
               </p>
               <div
                 style={{
-                  backgroundImage: `linear-gradient(to right, ${theme.primary}, ${theme.secondary})`
+                  backgroundImage: theme.gradientH
                 }}
                 className="mt-4 h-1 rounded-full max-w-xs mx-auto"
               ></div>
@@ -195,7 +195,7 @@ export default function Home() {
               </p>
               <div
                 style={{
-                  backgroundImage: `linear-gradient(to right, ${theme.primary}, ${theme.secondary})`
+                  backgroundImage: theme.gradientH
                 }}
                 className="mt-4 h-1 rounded-full max-w-xs mx-auto"
               ></div>
@@ -212,7 +212,7 @@ export default function Home() {
               </p>
               <div
                 style={{
-                  backgroundImage: `linear-gradient(to right, ${theme.primary}, ${theme.secondary})`
+                  backgroundImage: theme.gradientH
                 }}
                 className="mt-4 h-1 rounded-full max-w-xs mx-auto"
               ></div>
@@ -251,7 +251,7 @@ export default function Home() {
             >
               <div
                 style={{
-                  backgroundImage: `linear-gradient(to right, ${theme.primary}, ${theme.secondary})`
+                  backgroundImage: theme.gradientH
                 }}
                 className="w-12 h-12 rounded-lg flex items-center justify-center mb-6"
               >
@@ -274,7 +274,7 @@ export default function Home() {
             >
               <div
                 style={{
-                  backgroundImage: `linear-gradient(to right, ${theme.primary}, ${theme.secondary})`
+                  backgroundImage: theme.gradientH
                 }}
                 className="w-12 h-12 rounded-lg flex items-center justify-center mb-6"
               >
@@ -297,7 +297,7 @@ export default function Home() {
             >
               <div
                 style={{
-                  backgroundImage: `linear-gradient(to right, ${theme.primary}, ${theme.secondary})`
+                  backgroundImage: theme.gradientH
                 }}
                 className="w-12 h-12 rounded-lg flex items-center justify-center mb-6"
               >
@@ -332,7 +332,7 @@ export default function Home() {
           <Link to="/contact" className="inline-flex">
             <button
               style={{
-                backgroundImage: `linear-gradient(to right, ${theme.primary}, ${theme.secondary})`
+                backgroundImage: theme.gradientH
               }}
               className="inline-flex items-center space-x-2 px-8 py-4 text-white rounded-lg font-medium hover:shadow-2xl hover:scale-110 hover:-translate-y-1 transition-all duration-300 cursor-pointer"
             >

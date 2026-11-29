@@ -11,6 +11,7 @@
     "photos:scan": "node scripts/generate-photos-manifest.js"
   },
   "dependencies": {
+    "@fontsource/josefin-sans": "^5.3.0",
     "dotenv": "^17.2.2",
     "lucide-react": "^0.542.0",
     "photoswipe": "^5.4.4",

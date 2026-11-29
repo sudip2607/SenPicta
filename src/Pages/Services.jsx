@@ -116,7 +116,7 @@ export default function Services() {
           <Link to="/contact" className="inline-flex">
             <button
               style={{
-                backgroundImage: `linear-gradient(to right, ${theme.primary}, ${theme.secondary})`
+                backgroundImage: theme.gradientH
               }}
               className="inline-flex items-center space-x-2 px-8 py-4 text-white rounded-lg font-medium hover:shadow-2xl hover:scale-110 hover:-translate-y-1 transition-all duration-300 cursor-pointer"
             >

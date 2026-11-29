@@ -5,6 +5,7 @@ import { Menu, X, Instagram, Mail, Phone, Facebook, ArrowUpRight } from "lucide-
 import { Button } from "./components/ui/button";
 import ThemeSwitcher from "./components/ThemeSwitcher";
 import GradientLogo from "./components/GradientLogo";
+import BrandName from "./components/BrandName";
 import { useTheme } from "./contexts/ThemeContext";
 
 export default function Layout({ children, currentPageName }) {
@@ -40,9 +41,7 @@ export default function Layout({ children, currentPageName }) {
             {/* Logo with Gradient */}
             <Link to={createPageUrl("Home")} className="flex items-center space-x-3 group hover:opacity-80 transition-opacity">
               <GradientLogo className="w-14 h-14" hover={true} />
-              <span style={{ color: theme.text }} className="font-light text-lg tracking-tight transition-colors duration-500">
-                SenPicta
-              </span>
+              <BrandName />
             </Link>
 
             {/* Desktop Navigation */}
@@ -59,7 +58,7 @@ export default function Layout({ children, currentPageName }) {
                   {item.name}
                   <span
                     style={{
-                      backgroundImage: `linear-gradient(90deg, ${theme.primary}, ${theme.secondary})`
+                      backgroundImage: theme.gradientH
                     }}
                     className={`absolute bottom-0 left-0 w-full h-0.5 transform transition-transform duration-300 ${
                       isActive(item.path) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
@@ -138,7 +137,7 @@ export default function Layout({ children, currentPageName }) {
                   {item.name}
                 </Link>
               ))}
-              <div className="pt-4" style={{ borderTopColor: theme.border }} className="pt-4 border-t">
+              <div className="pt-4 border-t" style={{ borderTopColor: theme.border }}>
                 <ThemeSwitcher />
                 <div className="flex space-x-4 mt-4">
                   <a href="https://www.instagram.com/senpicta.visuals/" target="_blank" rel="noopener noreferrer" style={{ color: theme.textMuted }} className="hover:opacity-70 transition-opacity">
@@ -180,9 +179,7 @@ export default function Layout({ children, currentPageName }) {
             <div className="md:col-span-1">
               <div className="flex items-center space-x-3 mb-6">
                 <GradientLogo className="w-20 h-20" hover={false} />
-                <span style={{ color: theme.text }} className="font-light text-lg tracking-tight">
-                  SenPicta
-                </span>
+                <BrandName />
               </div>
               <p style={{ color: theme.textMuted }} className="text-sm leading-relaxed">
                 Capturing the essence of moments through the lens of storytelling.

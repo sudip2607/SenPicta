@@ -138,7 +138,7 @@ export default function Portfolio() {
                 style={{
                   backgroundImage:
                     activeStyle === key
-                      ? `linear-gradient(to right, ${theme.primary}, ${theme.secondary})`
+                      ? theme.gradientH
                       : "none",
                   backgroundColor: activeStyle === key ? undefined : theme.background,
                   color: activeStyle === key ? "white" : theme.textMuted,
@@ -167,7 +167,7 @@ export default function Portfolio() {
             <div className="flex items-center space-x-4 mb-6">
               <div
                 style={{
-                  backgroundImage: `linear-gradient(to right, ${theme.primary}, ${theme.secondary})`
+                  backgroundImage: theme.gradientH
                 }}
                 className="w-16 h-16 rounded-xl flex items-center justify-center text-4xl shadow-lg"
               >
@@ -209,7 +209,7 @@ export default function Portfolio() {
                 <div>
                   <div
                     style={{
-                      backgroundImage: `linear-gradient(to right, ${theme.primary}, ${theme.secondary})`,
+                      backgroundImage: theme.gradientH,
                       WebkitBackgroundClip: 'text',
                       WebkitTextFillColor: 'transparent',
                       backgroundClip: 'text'
@@ -258,7 +258,7 @@ export default function Portfolio() {
                       <p style={{ color: theme.text }} className="text-sm font-medium flex items-center transition-colors duration-500">
                         <span
                           style={{
-                            backgroundImage: `linear-gradient(to right, ${theme.primary}, ${theme.secondary})`
+                            backgroundImage: theme.gradientH
                           }}
                           className="w-2 h-2 rounded-full mr-3"
                         ></span>
@@ -325,7 +325,7 @@ export default function Portfolio() {
             <Link to="/contact" className="inline-flex">
               <button
                 style={{
-                  backgroundImage: `linear-gradient(to right, ${theme.primary}, ${theme.secondary})`
+                  backgroundImage: theme.gradientH
                 }}
                 className="inline-flex items-center space-x-2 px-8 py-4 text-white rounded-lg font-medium hover:shadow-lg hover:scale-110 hover:-translate-y-1 transition-all duration-300 cursor-pointer"
               >
@@ -366,7 +366,7 @@ export default function Portfolio() {
                 >
                   <div
                     style={{
-                      backgroundImage: `linear-gradient(to right, ${theme.primary}, ${theme.secondary})`
+                      backgroundImage: theme.gradientH
                     }}
                     className="w-12 h-12 rounded-lg flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform"
                   >

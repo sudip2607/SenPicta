@@ -58,7 +58,7 @@ export default function Contact() {
         <div className="max-w-md mx-auto px-6 text-center">
           <div
             style={{
-              backgroundImage: `linear-gradient(to right, ${theme.primary}, ${theme.secondary})`
+              backgroundImage: theme.gradientH
             }}
             className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6"
           >
@@ -81,7 +81,7 @@ export default function Contact() {
               });
             }}
             style={{
-              backgroundImage: `linear-gradient(to right, ${theme.primary}, ${theme.secondary})`
+              backgroundImage: theme.gradientH
             }}
             className="inline-flex items-center space-x-2 px-8 py-4 text-white rounded-lg font-medium hover:shadow-lg transition-all duration-300"
           >
@@ -210,7 +210,7 @@ export default function Contact() {
               type="submit"
               disabled={isSubmitting}
               style={{
-                backgroundImage: `linear-gradient(to right, ${theme.primary}, ${theme.secondary})`,
+                backgroundImage: theme.gradientH,
                 opacity: isSubmitting ? 0.6 : 1
               }}
               className="w-full text-white hover:shadow-lg disabled:opacity-50 py-3 font-medium rounded-lg transition-all duration-300 cursor-pointer"
