@@ -17,12 +17,13 @@ export const themes = {
     border: '#e2e8f0',
     gradient: 'from-blue-500 to-teal-500',
     gradientHover: 'from-blue-600 to-teal-600',
+    gradientCSS: 'linear-gradient(135deg, #0ea5e9 0%, #14b8a6 100%)',
   },
   horror: {
     name: 'Bold Red',
     description: 'Striking & impactful',
     primary: '#E7473C',
-    secondary: '#E7473C',
+    secondary: '#FF6B54',
     accent: '#E7473C',
     background: '#F0F0F0',
     dark: '#1a1a1a',
@@ -32,12 +33,13 @@ export const themes = {
     border: '#E7473C',
     gradient: 'from-red-500 to-red-600',
     gradientHover: 'from-red-600 to-red-700',
+    gradientCSS: 'linear-gradient(135deg, #E7473C 0%, #FF6B54 100%)',
   },
   luxury: {
     name: 'Luxury Blue',
     description: 'Elegant & prestige',
     primary: '#957C3D',
-    secondary: '#957C3D',
+    secondary: '#D4A574',
     accent: '#957C3D',
     background: '#F5F3F0',
     dark: '#002349',
@@ -47,12 +49,13 @@ export const themes = {
     border: '#957C3D',
     gradient: 'from-amber-700 to-yellow-600',
     gradientHover: 'from-amber-800 to-yellow-700',
+    gradientCSS: 'linear-gradient(135deg, #002349 0%, #957C3D 50%, #D4A574 100%)',
   },
   purple: {
     name: 'Luxury Purple',
     description: 'Refined & luxurious',
     primary: '#4F0341',
-    secondary: '#4F0341',
+    secondary: '#8B4A7A',
     accent: '#4F0341',
     background: '#FAFAFA',
     dark: '#4F0341',
@@ -62,6 +65,7 @@ export const themes = {
     border: '#E8D5E8',
     gradient: 'from-purple-600 to-purple-800',
     gradientHover: 'from-purple-700 to-purple-900',
+    gradientCSS: 'linear-gradient(135deg, #FFFFFF 0%, #4F0341 100%)',
   },
   vibrant: {
     name: 'Vibrant Modern',
@@ -77,6 +81,7 @@ export const themes = {
     border: '#FF5841',
     gradient: 'from-orange-500 to-rose-500',
     gradientHover: 'from-orange-600 to-rose-600',
+    gradientCSS: 'linear-gradient(135deg, #FF5841 0%, #C53678 100%)',
   }
 };
 

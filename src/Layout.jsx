@@ -37,14 +37,16 @@ export default function Layout({ children, currentPageName }) {
         <div className="max-w-7xl mx-auto px-4 md:px-6 py-3">
           <div className="flex justify-between items-center">
             {/* Logo with Gradient */}
-            <Link to={createPageUrl("Home")} className="flex items-center space-x-3 group">
+            <Link to={createPageUrl("Home")} className="flex items-center space-x-3 group hover:opacity-80 transition-opacity">
               <div
-                style={{
-                  backgroundImage: `linear-gradient(135deg, ${theme.primary}, ${theme.secondary})`
-                }}
-                className="w-10 h-10 rounded-lg flex items-center justify-center transition-transform group-hover:scale-110"
+                style={{ backgroundImage: theme.gradientCSS }}
+                className="w-10 h-10 rounded-lg flex items-center justify-center transition-all group-hover:scale-110"
               >
-                <Camera className="w-6 h-6 text-white" />
+                <img
+                  src="/senpicta-logo.png"
+                  alt="SenPicta Logo"
+                  className="w-8 h-8 object-contain"
+                />
               </div>
               <span style={{ color: theme.text }} className="font-light text-lg tracking-tight transition-colors duration-500">
                 SenPicta
@@ -186,12 +188,14 @@ export default function Layout({ children, currentPageName }) {
             <div className="md:col-span-1">
               <div className="flex items-center space-x-3 mb-6">
                 <div
-                  style={{
-                    backgroundImage: `linear-gradient(135deg, ${theme.primary}, ${theme.secondary})`
-                  }}
+                  style={{ backgroundImage: theme.gradientCSS }}
                   className="w-10 h-10 rounded-lg flex items-center justify-center"
                 >
-                  <Camera className="w-6 h-6 text-white" />
+                  <img
+                    src="/senpicta-logo.png"
+                    alt="SenPicta Logo"
+                    className="w-8 h-8 object-contain"
+                  />
                 </div>
                 <span style={{ color: theme.text }} className="font-light text-lg tracking-tight">
                   SenPicta
