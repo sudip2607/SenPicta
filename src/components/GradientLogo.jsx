@@ -6,25 +6,31 @@ export default function GradientLogo({ className = 'w-10 h-10', hover = false })
 
   return (
     <div 
-      className={`relative ${className} ${hover ? 'hover:scale-110 transition-transform' : 'transition-all'} duration-300`}
-      style={{
-        backgroundImage: theme.gradientCSS,
-        borderRadius: '50%',
-        overflow: 'hidden',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.1))'
-      }}
+      className={`relative ${className} ${hover ? 'hover:scale-110 transition-transform' : 'transition-all'} duration-300 inline-flex items-center justify-center`}
     >
-      {/* Light logo on top with blend mode to show gradient */}
+      {/* SVG Gradient Circle Background */}
+      <svg
+        viewBox="0 0 100 100"
+        className="absolute inset-0 w-full h-full"
+        style={{ filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.15))' }}
+      >
+        <defs>
+          <linearGradient id={`logoBg-${theme.name}`} x1="0%" y1="0%" x2="135%" y2="135%">
+            <stop offset="0%" stopColor={theme.primary} />
+            <stop offset="100%" stopColor={theme.secondary} />
+          </linearGradient>
+        </defs>
+        <circle cx="50" cy="50" r="48" fill={`url(#logoBg-${theme.name})`} />
+      </svg>
+
+      {/* Logo Image with Screen Blend Mode */}
       <img
-        src="/senpicta-logo-light.png"
+        src="/senpicta-logo.png"
         alt="SenPicta Logo"
-        className="w-full h-full object-contain"
+        className="relative z-10 w-full h-full object-contain"
         style={{
-          mixBlendMode: 'multiply',
-          filter: 'brightness(1.2)',
+          mixBlendMode: 'screen',
+          filter: 'brightness(1.1) contrast(1.1)',
         }}
       />
     </div>
