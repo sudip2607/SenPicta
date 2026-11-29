@@ -53,9 +53,9 @@ export const themes = {
     border: '#957C3D',
     gradient: 'from-amber-700 to-yellow-600',
     gradientHover: 'from-amber-800 to-yellow-700',
-    gradientCSS: 'linear-gradient(135deg, #0B2A5B 0%, #1F4E96 28%, #6A5FA8 50%, #C98A6A 74%, #E2C275 100%)',
-    gradientH: 'linear-gradient(to right, #0B2A5B 0%, #1F4E96 28%, #6A5FA8 50%, #C98A6A 74%, #E2C275 100%)',
-    logoGradient: ['#0B2A5B', '#6A5FA8', '#D9A55E'],
+    gradientCSS: 'linear-gradient(135deg, #0B2A5B 0%, #1F4E96 40%, #4A66A6 70%, #A8935F 100%)',
+    gradientH: 'linear-gradient(to right, #0B2A5B 0%, #1F4E96 40%, #4A66A6 70%, #A8935F 100%)',
+    logoGradient: ['#0B2A5B', '#2F5597', '#B8975A'],
   },
   purple: {
     name: 'Luxury Purple',
