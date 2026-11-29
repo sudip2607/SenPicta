@@ -39,7 +39,7 @@ export default function Layout({ children, currentPageName }) {
           <div className="flex justify-between items-center">
             {/* Logo with Gradient */}
             <Link to={createPageUrl("Home")} className="flex items-center space-x-3 group hover:opacity-80 transition-opacity">
-              <GradientLogo className="w-10 h-10" hover={true} />
+              <GradientLogo className="w-14 h-14" hover={true} />
               <span style={{ color: theme.text }} className="font-light text-lg tracking-tight transition-colors duration-500">
                 SenPicta
               </span>
@@ -179,7 +179,7 @@ export default function Layout({ children, currentPageName }) {
             {/* Brand Story */}
             <div className="md:col-span-1">
               <div className="flex items-center space-x-3 mb-6">
-                <GradientLogo className="w-10 h-10" hover={false} />
+                <GradientLogo className="w-20 h-20" hover={false} />
                 <span style={{ color: theme.text }} className="font-light text-lg tracking-tight">
                   SenPicta
                 </span>
