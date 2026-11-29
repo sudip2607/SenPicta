@@ -1,163 +1,276 @@
-import React, { useState, useEffect } from "react";
-import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import React, { useState } from "react";
+import { ChevronRight, Sparkles } from "lucide-react";
 
 export default function Portfolio() {
-  const [collections, setCollections] = useState([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [selectedCollection, setSelectedCollection] = useState(null);
-  const [activeCategory, setActiveCategory] = useState("all");
+  const [activeStyle, setActiveStyle] = useState("landscape");
 
-  useEffect(() => {
-    const loadCollections = async () => {
-      try {
-        const response = await fetch("/photos-manifest.json");
-        const manifest = await response.json();
-        
-        const allCollections = [];
-        Object.entries(manifest.categories).forEach(([category, events]) => {
-          events.forEach(event => {
-            allCollections.push({
-              id: `${category}-${event.event}`,
-              name: event.event,
-              category: category,
-              count: event.count,
-            });
-          });
-        });
-        
-        setCollections(allCollections);
-      } catch (error) {
-        console.error("Error loading collections:", error);
-      } finally {
-        setIsLoading(false);
-      }
-    };
+  // Photography styles with stories
+  const photographyStyles = {
+    landscape: {
+      name: "Landscape",
+      description: "Capturing the raw beauty of nature's grandeur",
+      story:
+        "From sprawling valleys to majestic mountain peaks, landscape photography is about finding the soul of a place. It's about waiting for the perfect light, the perfect moment when sky and earth align in harmony.",
+      icon: "🏔️",
+      images: 285,
+      color: "from-emerald-500 to-teal-500",
+      highlights: [
+        "Golden hour magic",
+        "Vast horizons",
+        "Natural textures",
+        "Weather drama"
+      ]
+    },
+    portrait: {
+      name: "Portrait",
+      description: "Stories written in the eyes of people",
+      story:
+        "Every face tells a story, every expression captures a moment of genuine human emotion. Portrait photography is about connection—between the camera, the subject, and the soul. It's intimate, it's honest, it's real.",
+      icon: "👤",
+      images: 340,
+      color: "from-rose-500 to-pink-500",
+      highlights: [
+        "Genuine expressions",
+        "Intimate moments",
+        "Character studies",
+        "Emotional depth"
+      ]
+    },
+    macro: {
+      name: "Macro",
+      description: "Discovering worlds hidden in the smallest details",
+      story:
+        "Macro photography reveals what the naked eye cannot see. Dewdrops become planets, insect wings become stained glass windows. It's about patience, precision, and finding infinite beauty in the miniature.",
+      icon: "🔍",
+      images: 156,
+      color: "from-violet-500 to-purple-500",
+      highlights: [
+        "Minute details",
+        "Extreme focus",
+        "Hidden patterns",
+        "Otherworldly textures"
+      ]
+    },
+    nightscape: {
+      name: "NightScape",
+      description: "Painting with the stars and darkness",
+      story:
+        "When the sun sets, another world awakens. Nightscape photography captures the dance of celestial bodies, the glow of city lights, and the profound silence of the dark. It's about seeing beyond what daylight shows.",
+      icon: "🌌",
+      images: 189,
+      color: "from-indigo-600 to-blue-600",
+      highlights: [
+        "Starry skies",
+        "Long exposures",
+        "Light trails",
+        "Milky way moments"
+      ]
+    },
+    street: {
+      name: "Street Photography",
+      description: "Capturing unscripted moments of everyday life",
+      story:
+        "Street photography is about being present. It's the decisive moment—the intersection of light, shadow, and human presence. It's honest, spontaneous, and unapologetically real. Every frame is a fleeting second preserved forever.",
+      icon: "📸",
+      images: 183,
+      color: "from-amber-500 to-orange-500",
+      highlights: [
+        "Candid moments",
+        "Human stories",
+        "Urban geometry",
+        "Decisive moments"
+      ]
+    }
+  };
 
-    loadCollections();
-  }, []);
-
-  const categories = ["all", "2024", "2023", "2022", "2021", "2020", "2017", "2016"];
-  
-  const filteredCollections =
-    activeCategory === "all"
-      ? collections
-      : collections.filter(col => col.category === activeCategory);
-
-  if (isLoading) {
-    return (
-      <div className="min-h-screen bg-brand-bg flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-brand-accent mx-auto mb-4"></div>
-          <p className="text-brand-gray">Loading collections...</p>
-        </div>
-      </div>
-    );
-  }
+  const selectedStyle = photographyStyles[activeStyle];
+  const allStyles = Object.entries(photographyStyles);
 
   return (
-    <div className="min-h-screen bg-brand-bg">
-      {/* Header */}
-      <section className="border-b border-brand-border py-16 md:py-24">
-        <div className="max-w-6xl mx-auto px-4 md:px-6">
-          <div className="text-center mb-12">
-            <h1 className="text-5xl md:text-6xl font-light text-brand-dark mb-4">
-              Portfolio
+    <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50">
+      {/* Hero Section */}
+      <section className="relative py-16 md:py-24 px-4 md:px-6 overflow-hidden">
+        <div className="max-w-6xl mx-auto">
+          <div className="mb-12">
+            <div className="inline-flex items-center space-x-2 mb-6 px-4 py-2 bg-blue-50 rounded-full">
+              <Sparkles className="w-4 h-4 text-blue-600" />
+              <span className="text-sm font-medium text-blue-600">Our Visual Journey</span>
+            </div>
+            <h1 className="text-5xl md:text-7xl font-light text-slate-900 mb-6 leading-tight">
+              Photography Styles
             </h1>
-            <p className="text-lg text-brand-gray">
-              {filteredCollections.reduce((sum, col) => sum + col.count, 0)} photographs across {filteredCollections.length} collections
+            <p className="text-xl text-slate-600 max-w-2xl leading-relaxed">
+              Each lens tells a different story. Explore five distinct photographic styles, each capturing a unique perspective on the world around us.
             </p>
           </div>
 
-          {/* Category Filter */}
-          <div className="flex flex-wrap gap-2 justify-center">
-            {categories.map((cat) => {
-              const count = collections.filter(c => c.category === cat).length;
-              return (
-                <button
-                  key={cat}
-                  onClick={() => setActiveCategory(cat)}
-                  className={`px-6 py-2 text-sm font-medium transition-all ${
-                    activeCategory === cat
-                      ? "bg-brand-dark text-brand-light"
-                      : "bg-brand-light text-brand-gray border border-brand-border hover:border-brand-dark"
-                  }`}
-                >
-                  {cat === "all" ? "All" : cat} ({count})
-                </button>
-              );
-            })}
+          {/* Total Stats */}
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-6 md:gap-8">
+            <div className="p-6 bg-white rounded-xl border border-slate-200/50 hover:border-slate-200 transition-colors">
+              <div className="text-3xl md:text-4xl font-light text-slate-900 mb-2">1,153</div>
+              <p className="text-sm text-slate-600">Total Photographs</p>
+            </div>
+            <div className="p-6 bg-white rounded-xl border border-slate-200/50 hover:border-slate-200 transition-colors">
+              <div className="text-3xl md:text-4xl font-light text-slate-900 mb-2">5</div>
+              <p className="text-sm text-slate-600">Distinct Styles</p>
+            </div>
+            <div className="p-6 bg-white rounded-xl border border-slate-200/50 hover:border-slate-200 transition-colors col-span-2 md:col-span-1">
+              <div className="text-3xl md:text-4xl font-light text-slate-900 mb-2">2024</div>
+              <p className="text-sm text-slate-600">Year Founded</p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Collections Grid */}
-      <section className="max-w-6xl mx-auto px-4 md:px-6 py-16">
-        {filteredCollections.length === 0 ? (
-          <div className="text-center py-20">
-            <p className="text-brand-gray text-lg">No collections in this category.</p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredCollections.map((collection) => (
-              <div
-                key={collection.id}
-                onClick={() => setSelectedCollection(collection)}
-                className="group relative overflow-hidden bg-gradient-to-br from-brand-border to-brand-bg border border-brand-border cursor-pointer transition-all duration-300 hover:shadow-lg hover:border-brand-dark"
-                style={{ aspectRatio: "1" }}
+      {/* Style Navigation */}
+      <section className="sticky top-16 z-40 bg-white/80 backdrop-blur-xl border-b border-slate-200/50 shadow-sm">
+        <div className="max-w-6xl mx-auto px-4 md:px-6">
+          <div className="flex overflow-x-auto space-x-2 py-4">
+            {allStyles.map(([key, style]) => (
+              <button
+                key={key}
+                onClick={() => setActiveStyle(key)}
+                className={`flex-shrink-0 px-6 py-3 rounded-lg font-medium text-sm transition-all duration-300 whitespace-nowrap ${
+                  activeStyle === key
+                    ? `bg-gradient-to-r ${style.color} text-white shadow-lg`
+                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                }`}
               >
-                <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center">
-                  <div className="text-4xl font-light text-brand-accent mb-4">
-                    📸
-                  </div>
-                  <h3 className="text-lg font-medium text-brand-dark mb-2 line-clamp-2">
-                    {collection.name}
-                  </h3>
-                  <p className="text-sm text-brand-gray">
-                    {collection.count} photos
-                  </p>
-                </div>
-                
-                {/* Hover overlay */}
-                <div className="absolute inset-0 bg-brand-dark/0 group-hover:bg-brand-dark/5 transition-colors duration-300" />
-              </div>
+                <span className="mr-2">{style.icon}</span>
+                {style.name}
+              </button>
             ))}
           </div>
-        )}
+        </div>
       </section>
 
-      {/* Collection Detail Modal */}
-      {selectedCollection && (
-        <div className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4">
-          <button
-            onClick={() => setSelectedCollection(null)}
-            className="absolute top-6 right-6 text-brand-light hover:text-brand-accent transition-colors p-2"
-            aria-label="Close"
-          >
-            <X size={32} />
-          </button>
-
-          <div className="text-center max-w-2xl mx-auto">
-            <div className="text-6xl mb-6">📸</div>
-            <h2 className="text-3xl font-light text-brand-light mb-4">
-              {selectedCollection.name}
-            </h2>
-            <p className="text-brand-light/80 text-lg mb-8">
-              {selectedCollection.count} photographs in this collection
-            </p>
-            <div className="text-brand-light/60 text-sm">
-              <p className="mb-4">Coming soon: Individual photo gallery</p>
-              <p>Upload your photos to Cloudinary to display them here</p>
+      {/* Selected Style Content */}
+      <section className="py-16 md:py-24 px-4 md:px-6">
+        <div className="max-w-6xl mx-auto">
+          {/* Style Header */}
+          <div className="mb-16">
+            <div className="flex items-center space-x-4 mb-6">
+              <div className={`w-16 h-16 bg-gradient-to-br ${selectedStyle.color} rounded-xl flex items-center justify-center text-4xl shadow-lg`}>
+                {selectedStyle.icon}
+              </div>
+              <div>
+                <h2 className="text-4xl md:text-5xl font-light text-slate-900">
+                  {selectedStyle.name}
+                </h2>
+                <p className="text-lg text-slate-600 mt-2">{selectedStyle.description}</p>
+              </div>
             </div>
-            
-            <button
-              onClick={() => setSelectedCollection(null)}
-              className="mt-8 px-6 py-2 bg-brand-light text-brand-dark font-medium hover:bg-brand-light/90 transition-colors"
-            >
-              Close
+
+            {/* Full Story */}
+            <div className="bg-gradient-to-br from-slate-50 to-white rounded-2xl p-8 md:p-12 border border-slate-200/50">
+              <p className="text-lg text-slate-700 leading-relaxed mb-8">
+                {selectedStyle.story}
+              </p>
+
+              {/* Stats Row */}
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-6 mb-8 pb-8 border-b border-slate-200">
+                <div>
+                  <div className={`text-3xl font-light bg-gradient-to-r ${selectedStyle.color} bg-clip-text text-transparent mb-1`}>
+                    {selectedStyle.images}
+                  </div>
+                  <p className="text-sm text-slate-600">Photographs</p>
+                </div>
+                <div>
+                  <div className="text-3xl font-light text-slate-900 mb-1">24</div>
+                  <p className="text-sm text-slate-600">Months of Work</p>
+                </div>
+                <div>
+                  <div className="text-3xl font-light text-slate-900 mb-1">∞</div>
+                  <p className="text-sm text-slate-600">Stories Captured</p>
+                </div>
+              </div>
+
+              {/* Highlights */}
+              <div>
+                <h3 className="text-sm font-semibold text-slate-900 uppercase tracking-wider mb-6">
+                  Signature Elements
+                </h3>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  {selectedStyle.highlights.map((highlight, index) => (
+                    <div
+                      key={index}
+                      className="p-4 bg-white rounded-lg border border-slate-200/50 hover:border-slate-300 transition-colors"
+                    >
+                      <p className="text-sm font-medium text-slate-900 flex items-center">
+                        <span className={`w-2 h-2 rounded-full bg-gradient-to-r ${selectedStyle.color} mr-3`}></span>
+                        {highlight}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Gallery Placeholder (Ready for Photos) */}
+          <div className="mb-16">
+            <h3 className="text-2xl font-light text-slate-900 mb-8">Featured Works</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {/* Placeholder Cards */}
+              {[1, 2, 3, 4, 5, 6].map((i) => (
+                <div
+                  key={i}
+                  className={`aspect-square rounded-xl bg-gradient-to-br ${selectedStyle.color} opacity-10 flex items-center justify-center cursor-pointer hover:opacity-15 transition-opacity`}
+                >
+                  <span className="text-6xl opacity-30">{selectedStyle.icon}</span>
+                </div>
+              ))}
+            </div>
+            <div className="mt-12 text-center p-8 bg-blue-50 rounded-xl border border-blue-200">
+              <p className="text-blue-900 font-medium">📸 Photos Loading Soon</p>
+              <p className="text-blue-700 text-sm mt-2">Your collection of {selectedStyle.images} {selectedStyle.name.toLowerCase()} photographs will appear here.</p>
+            </div>
+          </div>
+
+          {/* Call to Action */}
+          <div className="bg-gradient-to-r from-slate-900 to-slate-800 rounded-2xl p-12 text-center">
+            <h3 className="text-3xl font-light text-white mb-4">Ready to Commission?</h3>
+            <p className="text-slate-300 mb-8 max-w-2xl mx-auto">
+              Whether it's a portrait session, event coverage, or licensing your favorite images, let's create something beautiful together.
+            </p>
+            <button className="inline-flex items-center space-x-2 px-8 py-4 bg-gradient-to-r from-blue-500 to-teal-500 text-white rounded-lg font-medium hover:shadow-lg hover:scale-105 transition-all duration-300">
+              <span>Get in Touch</span>
+              <ChevronRight className="w-5 h-5" />
             </button>
           </div>
         </div>
-      )}
+      </section>
+
+      {/* Other Styles Preview */}
+      <section className="py-16 md:py-24 px-4 md:px-6 bg-white">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl font-light text-slate-900 mb-12 text-center">Explore Other Styles</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {allStyles
+              .filter(([key]) => key !== activeStyle)
+              .map(([key, style]) => (
+                <button
+                  key={key}
+                  onClick={() => setActiveStyle(key)}
+                  className="group relative p-8 rounded-2xl bg-gradient-to-br from-slate-50 to-white border border-slate-200/50 hover:border-slate-300 transition-all duration-300 hover:shadow-xl hover:-translate-y-2"
+                >
+                  <div className={`w-12 h-12 bg-gradient-to-br ${style.color} rounded-lg flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform`}>
+                    {style.icon}
+                  </div>
+                  <h3 className="text-xl font-semibold text-slate-900 mb-2 text-left">
+                    {style.name}
+                  </h3>
+                  <p className="text-sm text-slate-600 text-left mb-4">
+                    {style.description}
+                  </p>
+                  <div className="text-sm font-medium text-slate-700">
+                    {style.images} photos
+                  </div>
+                </button>
+              ))}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
