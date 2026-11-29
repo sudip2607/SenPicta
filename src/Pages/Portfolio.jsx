@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
 import { MapPin, Camera, Eye, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "../components/ui/button";
 
@@ -453,34 +452,23 @@ export default function Portfolio() {
                           </div>
                         </div>
                       )}
-                      {/* PayPal modal is still present but visually blocked by the coming soon modal */}
+                      {/* Digital download coming soon */}
                       {!digitalPaid ? (
-                        <div style={{ filter: showComingSoon ? 'blur(2px)' : 'none', pointerEvents: showComingSoon ? 'none' : 'auto' }}>
-                          <PayPalScriptProvider options={{ "client-id": "AaEctospHQg3QstuFsifp2s9uJQT1PLlHRCipWigQw5Zk27XOz3vYLBBd-rGYNmfECqMWh0QGz7btyi6", currency: "USD" }}>
-                            <h2 className="text-2xl font-bold mb-4 text-yellow-700">Buy Digital Download</h2>
+                        <div>
+                          <div className="bg-blue-50 border-2 border-blue-200 rounded-lg p-6 text-center">
+                            <h2 className="text-2xl font-bold mb-4 text-blue-700">Digital Download</h2>
                             <div className="mb-4">
                               <span className="font-semibold text-lg text-gray-800">Price: </span>
                               <span className="text-green-700 font-bold">$10</span>
                             </div>
                             <div className="mb-6 text-gray-600 text-sm">
-                              After payment, you'll get instant access to download the highest resolution image.<br />
+                              After payment, you'll get instant access to download the highest resolution image.
+                              <br />
                               <span className="text-xs text-gray-400">(No watermark/logo on download)</span>
                             </div>
-                            <PayPalButtons
-                              style={{ layout: "vertical", color: "gold", shape: "rect", label: "pay" }}
-                              createOrder={(data, actions) => {
-                                return actions.order.create({
-                                  purchase_units: [{ amount: { value: "10.00" }, description: `Digital download: ${selectedPhoto.title}` }],
-                                });
-                              }}
-                              onApprove={async (data, actions) => {
-                                await actions.order.capture();
-                                setDigitalPaid(true);
-                              }}
-                              onError={() => alert("Payment failed. Please try again or contact me.")}
-                            />
-                            <div className="text-xs text-gray-400 mt-4 text-center">Payments are processed securely by PayPal.</div>
-                          </PayPalScriptProvider>
+                            <p className="text-gray-700 font-semibold mb-4">🔄 Coming Soon - Secure Payment Processing</p>
+                            <p className="text-gray-600 text-sm">We're setting up secure digital download capabilities. Please check back soon or <a href="mailto:sudip2607@icloud.com" className="text-blue-600 hover:underline">contact us</a> to arrange a purchase.</p>
+                          </div>
                         </div>
                       ) : (
                         (() => {
