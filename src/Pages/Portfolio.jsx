@@ -3,6 +3,8 @@ import { ChevronRight, Sparkles } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useTheme } from "../contexts/ThemeContext";
 import { Reveal } from "../components/ScrollFX";
+import PhotoGallery from "../components/PhotoGallery";
+import gallery from "../data/gallery.json";
 
 export default function Portfolio() {
   const { theme } = useTheme();
@@ -58,6 +60,8 @@ export default function Portfolio() {
     if (requested && photographyStyles[requested]) setActiveStyle(requested);
   }, [searchParams]);
 
+  const photos = gallery[activeStyle] || [];
+  const totalPhotos = Object.values(gallery).reduce((n, a) => n + a.length, 0);
   const selectedStyle = photographyStyles[activeStyle] || photographyStyles.landscape;
   const allStyles = Object.entries(photographyStyles);
 
@@ -105,7 +109,7 @@ export default function Portfolio() {
           {/* Total Stats */}
           <div className="grid grid-cols-2 md:grid-cols-3 gap-6 md:gap-8">
             {[
-              { value: "1,153", label: "Total Photographs" },
+              { value: String(totalPhotos), label: "Total Photographs" },
               { value: "5", label: "Distinct Styles" },
               { value: "2024", label: "Year Founded" }
             ].map((stat, i) => (
@@ -225,7 +229,7 @@ export default function Portfolio() {
                     }}
                     className="text-3xl font-light mb-1"
                   >
-                    {selectedStyle.images}
+                    {photos.length}
                   </div>
                   <p style={{ color: theme.textMuted }} className="text-sm transition-colors duration-500">
                     Photographs
@@ -280,39 +284,29 @@ export default function Portfolio() {
             </div>
           </Reveal>
 
-          {/* Gallery Placeholder */}
+          {/* Gallery */}
           <Reveal key={`g-${activeStyle}`} className="mb-16">
             <h3 style={{ color: theme.text }} className="text-2xl font-light mb-8 transition-colors duration-500">
               Featured Works
             </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {[1, 2, 3, 4, 5, 6].map((i) => (
-                <div
-                  key={i}
-                  style={{
-                    backgroundColor: `${theme.primary}11`,
-                    borderColor: theme.border
-                  }}
-                  className="aspect-square rounded-xl border flex items-center justify-center cursor-pointer hover:opacity-70 transition-opacity"
-                >
-                  <span className="text-6xl opacity-30">{selectedStyle.icon}</span>
-                </div>
-              ))}
-            </div>
-            <div
-              style={{
-                backgroundColor: `${theme.primary}11`,
-                borderColor: theme.primary
-              }}
-              className="mt-12 text-center p-8 rounded-xl border transition-colors duration-500"
-            >
-              <p style={{ color: theme.text }} className="font-medium transition-colors duration-500">
-                📸 Photos Loading Soon
-              </p>
-              <p style={{ color: theme.textMuted }} className="text-sm mt-2 transition-colors duration-500">
-                Your collection of {selectedStyle.images} {selectedStyle.name.toLowerCase()} photographs will appear here.
-              </p>
-            </div>
+            {photos.length > 0 ? (
+              <PhotoGallery photos={photos} galleryId={`gallery-${activeStyle}`} />
+            ) : (
+              <div
+                style={{
+                  backgroundColor: `${theme.primary}11`,
+                  borderColor: theme.primary
+                }}
+                className="text-center p-8 rounded-xl border transition-colors duration-500"
+              >
+                <p style={{ color: theme.text }} className="font-medium transition-colors duration-500">
+                  📸 Photos Coming Soon
+                </p>
+                <p style={{ color: theme.textMuted }} className="text-sm mt-2 transition-colors duration-500">
+                  The {selectedStyle.name.toLowerCase()} collection is being curated.
+                </p>
+              </div>
+            )}
           </Reveal>
 
           {/* Call to Action */}
@@ -399,7 +393,7 @@ export default function Portfolio() {
                     style={{ color: theme.textMuted }}
                     className="text-sm font-medium transition-colors duration-500"
                   >
-                    {style.images} photos
+                    {(gallery[key] || []).length} photos
                   </div>
                 </button>
               ))}
