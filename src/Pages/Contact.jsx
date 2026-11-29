@@ -1,11 +1,9 @@
 import React, { useState } from "react";
-import { Button } from "../components/ui/button";
-import { Input } from "../components/ui/input";
-import { Textarea } from "../components/ui/textarea";
-import { Label } from "../components/ui/label";
-import { Mail, CheckCircle } from "lucide-react";
+import { Mail, CheckCircle, Phone, MapPin, Coffee, QrCode } from "lucide-react";
+import { useTheme } from "../contexts/ThemeContext";
 
 export default function Contact() {
+  const { theme } = useTheme();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -15,6 +13,7 @@ export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+  const [showPayPalQR, setShowPayPalQR] = useState(false);
 
   const handleInputChange = (field, value) => {
     setFormData(prev => ({ ...prev, [field]: value }));
@@ -52,16 +51,26 @@ export default function Contact() {
 
   if (isSubmitted) {
     return (
-      <div className="min-h-screen bg-brand-bg flex items-center justify-center py-20">
+      <div
+        style={{ backgroundColor: theme.background }}
+        className="min-h-screen flex items-center justify-center py-20 transition-colors duration-500"
+      >
         <div className="max-w-md mx-auto px-6 text-center">
-          <div className="w-16 h-16 bg-brand-accent rounded-full flex items-center justify-center mx-auto mb-6">
-            <CheckCircle className="w-8 h-8 text-brand-light" />
+          <div
+            style={{
+              backgroundImage: `linear-gradient(to right, ${theme.primary}, ${theme.secondary})`
+            }}
+            className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6"
+          >
+            <CheckCircle className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-3xl font-light text-brand-dark mb-4">Message Sent!</h1>
-          <p className="text-brand-gray mb-8">
+          <h1 style={{ color: theme.text }} className="text-3xl font-light mb-4 transition-colors duration-500">
+            Message Sent!
+          </h1>
+          <p style={{ color: theme.textMuted }} className="mb-8 transition-colors duration-500">
             Thank you for reaching out. I'll get back to you within three (3) business days.
           </p>
-          <Button
+          <button
             onClick={() => {
               setIsSubmitted(false);
               setFormData({
@@ -71,113 +80,320 @@ export default function Contact() {
                 message: ""
               });
             }}
-            className="bg-brand-dark text-brand-light hover:bg-brand-dark/90"
+            style={{
+              backgroundImage: `linear-gradient(to right, ${theme.primary}, ${theme.secondary})`
+            }}
+            className="inline-flex items-center space-x-2 px-8 py-4 text-white rounded-lg font-medium hover:shadow-lg transition-all duration-300"
           >
             Send Another Message
-          </Button>
+          </button>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-brand-bg">
+    <div
+      style={{ backgroundColor: theme.background }}
+      className="min-h-screen font-sans transition-colors duration-500"
+    >
       <section className="py-20 px-4 md:px-6">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-16">
-            <h1 className="text-5xl md:text-6xl font-light text-brand-dark mb-6">Get in Touch</h1>
-            <p className="text-lg text-brand-gray">
+            <h1 style={{ color: theme.text }} className="text-5xl md:text-6xl font-light mb-6 transition-colors duration-500">
+              Get in Touch
+            </h1>
+            <p style={{ color: theme.textMuted }} className="text-lg transition-colors duration-500">
               Let's discuss your project and create something amazing together.
             </p>
           </div>
 
           {/* Contact Form */}
-          <form onSubmit={handleSubmit} className="bg-brand-light border border-brand-border p-8 md:p-12 rounded mb-12">
+          <form
+            onSubmit={handleSubmit}
+            style={{
+              backgroundColor: theme.light,
+              borderColor: theme.border
+            }}
+            className="border p-8 md:p-12 rounded-xl mb-12 transition-colors duration-500"
+          >
             <div className="grid md:grid-cols-2 gap-6 mb-6">
               <div>
-                <Label htmlFor="name" className="block text-brand-dark font-medium mb-2">Name</Label>
-                <Input
-                  id="name"
+                <label style={{ color: theme.text }} className="block font-medium mb-2 transition-colors duration-500">
+                  Name
+                </label>
+                <input
                   type="text"
                   value={formData.name}
                   onChange={(e) => handleInputChange("name", e.target.value)}
                   required
-                  className="w-full px-4 py-2 border border-brand-border rounded focus:outline-none focus:border-brand-accent"
+                  style={{
+                    borderColor: theme.border,
+                    color: theme.text,
+                    backgroundColor: theme.background
+                  }}
+                  className="w-full px-4 py-2 border rounded focus:outline-none transition-colors duration-500"
                   placeholder="Your name"
                 />
               </div>
               <div>
-                <Label htmlFor="email" className="block text-brand-dark font-medium mb-2">Email</Label>
-                <Input
-                  id="email"
+                <label style={{ color: theme.text }} className="block font-medium mb-2 transition-colors duration-500">
+                  Email
+                </label>
+                <input
                   type="email"
                   value={formData.email}
                   onChange={(e) => handleInputChange("email", e.target.value)}
                   required
-                  className="w-full px-4 py-2 border border-brand-border rounded focus:outline-none focus:border-brand-accent"
+                  style={{
+                    borderColor: theme.border,
+                    color: theme.text,
+                    backgroundColor: theme.background
+                  }}
+                  className="w-full px-4 py-2 border rounded focus:outline-none transition-colors duration-500"
                   placeholder="your.email@example.com"
                 />
               </div>
             </div>
 
             <div className="mb-6">
-              <Label htmlFor="phone" className="block text-brand-dark font-medium mb-2">Phone (Optional)</Label>
-              <Input
-                id="phone"
+              <label style={{ color: theme.text }} className="block font-medium mb-2 transition-colors duration-500">
+                Phone (Optional)
+              </label>
+              <input
                 type="tel"
                 value={formData.phone}
                 onChange={(e) => handleInputChange("phone", e.target.value)}
-                className="w-full px-4 py-2 border border-brand-border rounded focus:outline-none focus:border-brand-accent"
+                style={{
+                  borderColor: theme.border,
+                  color: theme.text,
+                  backgroundColor: theme.background
+                }}
+                className="w-full px-4 py-2 border rounded focus:outline-none transition-colors duration-500"
                 placeholder="Your phone number"
               />
             </div>
 
             <div className="mb-8">
-              <Label htmlFor="message" className="block text-brand-dark font-medium mb-2">Message</Label>
-              <Textarea
-                id="message"
+              <label style={{ color: theme.text }} className="block font-medium mb-2 transition-colors duration-500">
+                Message
+              </label>
+              <textarea
                 value={formData.message}
                 onChange={(e) => handleInputChange("message", e.target.value)}
                 required
-                className="w-full px-4 py-2 border border-brand-border rounded focus:outline-none focus:border-brand-accent"
+                style={{
+                  borderColor: theme.border,
+                  color: theme.text,
+                  backgroundColor: theme.background
+                }}
+                className="w-full px-4 py-2 border rounded focus:outline-none transition-colors duration-500"
                 placeholder="Tell me about your project..."
                 rows={6}
               />
             </div>
 
             {errorMsg && (
-              <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded text-red-800 text-sm">
+              <div
+                style={{
+                  backgroundColor: `${theme.primary}11`,
+                  borderColor: theme.primary,
+                  color: theme.primary
+                }}
+                className="mb-6 p-4 border rounded text-sm transition-colors duration-500"
+              >
                 {errorMsg}
               </div>
             )}
 
-            <Button
+            <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full bg-brand-dark text-brand-light hover:bg-brand-dark/90 disabled:opacity-50 py-3 font-medium"
+              style={{
+                backgroundImage: `linear-gradient(to right, ${theme.primary}, ${theme.secondary})`,
+                opacity: isSubmitting ? 0.6 : 1
+              }}
+              className="w-full text-white hover:shadow-lg disabled:opacity-50 py-3 font-medium rounded-lg transition-all duration-300 cursor-pointer"
             >
               {isSubmitting ? "Sending..." : "Send Message"}
-            </Button>
+            </button>
           </form>
 
-          {/* Contact Info */}
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="text-center">
-              <Mail className="w-8 h-8 text-brand-accent mx-auto mb-4" />
-              <p className="font-medium text-brand-dark mb-2">Email</p>
-              <a href="mailto:sudip@senpicta.com" className="text-brand-gray hover:text-brand-dark transition">
-                sudip@senpicta.com
+          {/* Contact Info + PayPal QR */}
+          <div className="grid md:grid-cols-4 gap-8 mb-12">
+            <div
+              style={{
+                backgroundColor: theme.light,
+                borderColor: theme.border
+              }}
+              className="border p-6 rounded-xl text-center transition-colors duration-500"
+            >
+              <div
+                style={{
+                  color: theme.primary,
+                  backgroundColor: `${theme.primary}11`
+                }}
+                className="w-12 h-12 rounded-lg flex items-center justify-center mx-auto mb-4 transition-colors duration-500"
+              >
+                <Mail className="w-6 h-6" />
+              </div>
+              <p style={{ color: theme.text }} className="font-medium mb-2 transition-colors duration-500">
+                Email
+              </p>
+              <a
+                href="mailto:sudip2607@icloud.com"
+                style={{ color: theme.textMuted }}
+                className="hover:opacity-70 transition-opacity"
+              >
+                sudip2607@icloud.com
               </a>
             </div>
-            <div className="text-center">
-              <p className="font-medium text-brand-dark mb-2">Response Time</p>
-              <p className="text-brand-gray">Usually within 24 hours</p>
+
+            <div
+              style={{
+                backgroundColor: theme.light,
+                borderColor: theme.border
+              }}
+              className="border p-6 rounded-xl text-center transition-colors duration-500"
+            >
+              <div
+                style={{
+                  color: theme.primary,
+                  backgroundColor: `${theme.primary}11`
+                }}
+                className="w-12 h-12 rounded-lg flex items-center justify-center mx-auto mb-4 transition-colors duration-500"
+              >
+                <Phone className="w-6 h-6" />
+              </div>
+              <p style={{ color: theme.text }} className="font-medium mb-2 transition-colors duration-500">
+                Phone
+              </p>
+              <a
+                href="tel:+17322733347"
+                style={{ color: theme.textMuted }}
+                className="hover:opacity-70 transition-opacity"
+              >
+                (732) 273-3347
+              </a>
             </div>
-            <div className="text-center">
-              <p className="font-medium text-brand-dark mb-2">Location</p>
-              <p className="text-brand-gray">Maryland, USA</p>
+
+            <div
+              style={{
+                backgroundColor: theme.light,
+                borderColor: theme.border
+              }}
+              className="border p-6 rounded-xl text-center transition-colors duration-500"
+            >
+              <div
+                style={{
+                  color: theme.primary,
+                  backgroundColor: `${theme.primary}11`
+                }}
+                className="w-12 h-12 rounded-lg flex items-center justify-center mx-auto mb-4 transition-colors duration-500"
+              >
+                <MapPin className="w-6 h-6" />
+              </div>
+              <p style={{ color: theme.text }} className="font-medium mb-2 transition-colors duration-500">
+                Location
+              </p>
+              <p style={{ color: theme.textMuted }} className="transition-colors duration-500">
+                Maryland, USA
+              </p>
             </div>
+
+            <button
+              onClick={() => setShowPayPalQR(!showPayPalQR)}
+              style={{
+                backgroundColor: theme.light,
+                borderColor: theme.border
+              }}
+              className="border p-6 rounded-xl text-center hover:shadow-lg transition-all duration-300"
+            >
+              <div
+                style={{
+                  color: theme.primary,
+                  backgroundColor: `${theme.primary}11`
+                }}
+                className="w-12 h-12 rounded-lg flex items-center justify-center mx-auto mb-4 transition-colors duration-500"
+              >
+                <Coffee className="w-6 h-6" />
+              </div>
+              <p style={{ color: theme.text }} className="font-medium mb-2 transition-colors duration-500">
+                Buy Me Coffee
+              </p>
+              <p style={{ color: theme.textMuted }} className="text-sm transition-colors duration-500">
+                Show appreciation
+              </p>
+            </button>
           </div>
+
+          {/* PayPal QR Code Modal */}
+          {showPayPalQR && (
+            <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+              <div
+                style={{
+                  backgroundColor: theme.background,
+                  borderColor: theme.border
+                }}
+                className="bg-white rounded-2xl border p-8 max-w-sm w-full text-center transition-colors duration-500"
+              >
+                <button
+                  onClick={() => setShowPayPalQR(false)}
+                  style={{ color: theme.textMuted }}
+                  className="absolute top-4 right-4 text-2xl hover:opacity-70 transition-opacity"
+                >
+                  ×
+                </button>
+
+                <div
+                  style={{
+                    color: theme.primary,
+                    backgroundColor: `${theme.primary}11`
+                  }}
+                  className="w-12 h-12 rounded-lg flex items-center justify-center mx-auto mb-6 transition-colors duration-500"
+                >
+                  <QrCode className="w-6 h-6" />
+                </div>
+
+                <h3 style={{ color: theme.text }} className="text-2xl font-semibold mb-4 transition-colors duration-500">
+                  Buy Me a Coffee ☕
+                </h3>
+
+                <p style={{ color: theme.textMuted }} className="mb-6 transition-colors duration-500">
+                  Support my photography work. Any amount is appreciated!
+                </p>
+
+                {/* PayPal QR Placeholder */}
+                <div
+                  style={{
+                    backgroundColor: theme.light,
+                    borderColor: theme.border
+                  }}
+                  className="border-2 border-dashed p-8 rounded-lg mb-6 transition-colors duration-500"
+                >
+                  <div className="text-6xl mb-4">🤖</div>
+                  <p style={{ color: theme.textMuted }} className="text-sm transition-colors duration-500">
+                    PayPal QR Code will be displayed here
+                  </p>
+                  <p style={{ color: theme.textMuted }} className="text-xs mt-2 transition-colors duration-500">
+                    Contact admin to add PayPal details
+                  </p>
+                </div>
+
+                <button
+                  onClick={() => setShowPayPalQR(false)}
+                  style={{
+                    backgroundColor: theme.light,
+                    borderColor: theme.border,
+                    color: theme.text
+                  }}
+                  className="w-full border px-6 py-3 rounded-lg font-medium hover:opacity-70 transition-all duration-300"
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       </section>
     </div>
