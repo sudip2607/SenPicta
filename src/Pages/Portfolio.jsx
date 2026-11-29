@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { ChevronRight, Sparkles } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useTheme } from "../contexts/ThemeContext";
@@ -55,6 +55,16 @@ export default function Portfolio() {
     }
   };
 
+  const contentRef = useRef(null);
+  const firstRender = useRef(true);
+  useEffect(() => {
+    if (firstRender.current) { firstRender.current = false; return; }
+    if (contentRef.current) {
+      const top = contentRef.current.getBoundingClientRect().top + window.scrollY - 150;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    }
+  }, [activeStyle]);
+
   useEffect(() => {
     const requested = searchParams.get("style");
     if (requested && photographyStyles[requested]) setActiveStyle(requested);
@@ -76,10 +86,10 @@ export default function Portfolio() {
           backgroundColor: theme.light,
           borderBottomColor: theme.border
         }}
-        className="relative py-16 md:py-24 px-4 md:px-6 overflow-hidden border-b transition-colors duration-500"
+        className="relative py-10 md:py-14 px-4 md:px-6 overflow-hidden border-b transition-colors duration-500"
       >
         <div className="max-w-6xl mx-auto">
-          <Reveal className="mb-12">
+          <Reveal className="mb-6 md:mb-8">
             <div
               style={{
                 backgroundColor: `${theme.primary}11`,
@@ -171,12 +181,13 @@ export default function Portfolio() {
 
       {/* Selected Style Content */}
       <section
+        ref={contentRef}
         style={{ backgroundColor: theme.background }}
-        className="py-16 md:py-24 px-4 md:px-6 transition-colors duration-500"
+        className="py-10 md:py-14 px-4 md:px-6 transition-colors duration-500"
       >
         <div className="max-w-6xl mx-auto">
           {/* Style Header */}
-          <Reveal key={activeStyle} className="mb-16">
+          <Reveal key={activeStyle} className="mb-8 md:mb-10">
             <div className="flex items-center space-x-4 mb-6">
               <div
                 style={{
@@ -285,7 +296,7 @@ export default function Portfolio() {
           </Reveal>
 
           {/* Gallery */}
-          <div key={`g-${activeStyle}`} className="mb-16">
+          <div key={`g-${activeStyle}`} className="mb-8 md:mb-10">
             <Reveal>
               <h3 style={{ color: theme.text }} className="text-2xl font-light mb-8 transition-colors duration-500">
                 Featured Works
@@ -347,13 +358,13 @@ export default function Portfolio() {
         style={{
           backgroundColor: theme.light
         }}
-        className="py-16 md:py-24 px-4 md:px-6 transition-colors duration-500"
+        className="py-10 md:py-14 px-4 md:px-6 transition-colors duration-500"
       >
         <div className="max-w-6xl mx-auto">
           <Reveal>
           <h2
             style={{ color: theme.text }}
-            className="text-3xl font-light mb-12 text-center transition-colors duration-500"
+            className="text-3xl font-light mb-6 md:mb-8 text-center transition-colors duration-500"
           >
             Explore Other Styles
           </h2>

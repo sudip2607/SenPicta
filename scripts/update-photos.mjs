@@ -44,7 +44,7 @@ for (const style of STYLES) {
   gallery[style] = [];
 
   const files = fs.existsSync(inDir)
-    ? fs.readdirSync(inDir).filter((f) => EXT.test(f) && !f.startsWith(".")).sort()
+    ? fs.readdirSync(inDir).filter((f) => EXT.test(f) && !f.startsWith(".")).sort().reverse()
     : [];
   const wanted = new Set();
   const used = new Set();

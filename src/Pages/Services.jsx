@@ -41,7 +41,7 @@ export default function Services() {
           backgroundColor: theme.light,
           borderBottomColor: theme.border
         }}
-        className="border-b py-20 transition-colors duration-500"
+        className="border-b py-12 md:py-10 md:py-12 transition-colors duration-500"
       >
         <div className="max-w-4xl mx-auto px-4 md:px-6">
           <Reveal>
@@ -63,7 +63,7 @@ export default function Services() {
       {/* Services Grid */}
       <section
         style={{ backgroundColor: theme.background }}
-        className="py-20 transition-colors duration-500"
+        className="py-12 md:py-10 md:py-12 transition-colors duration-500"
       >
         <div className="max-w-6xl mx-auto px-4 md:px-6">
           <div className="grid md:grid-cols-2 gap-8">
@@ -107,7 +107,7 @@ export default function Services() {
           backgroundColor: theme.light,
           borderTopColor: theme.border
         }}
-        className="border-t py-20 transition-colors duration-500"
+        className="border-t py-12 md:py-10 md:py-12 transition-colors duration-500"
       >
         <Reveal className="max-w-4xl mx-auto px-4 md:px-6 text-center">
           <h2

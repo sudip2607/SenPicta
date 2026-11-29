@@ -22,7 +22,7 @@ export default function About() {
       {/* Header */}
       <section
         style={{ backgroundColor: theme.light, borderBottomColor: theme.border }}
-        className="border-b py-20 transition-colors duration-500"
+        className="border-b py-12 md:py-10 md:py-12 transition-colors duration-500"
       >
         <div className="max-w-4xl mx-auto px-4 md:px-6">
           <Reveal>
@@ -42,9 +42,9 @@ export default function About() {
       </section>
 
       {/* Story */}
-      <section className="py-20">
+      <section className="py-12 md:py-10 md:py-12">
         <div className="max-w-5xl mx-auto px-4 md:px-6">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
+          <div className="grid md:grid-cols-2 gap-8 items-center">
             <Reveal>
               <h2 style={{ color: theme.text }} className="text-3xl md:text-4xl font-light mb-6 transition-colors duration-500">
                 My Journey
@@ -71,7 +71,7 @@ export default function About() {
       {/* Stats */}
       <section
         style={{ backgroundColor: theme.light, borderColor: theme.border }}
-        className="border-y py-16 transition-colors duration-500"
+        className="border-y py-10 md:py-12 transition-colors duration-500"
       >
         <div className="max-w-5xl mx-auto px-4 md:px-6 grid grid-cols-3 gap-6 text-center">
           {[
@@ -93,10 +93,10 @@ export default function About() {
       </section>
 
       {/* Skills */}
-      <section className="py-20">
+      <section className="py-12 md:py-10 md:py-12">
         <div className="max-w-5xl mx-auto px-4 md:px-6">
           <Reveal>
-            <h2 style={{ color: theme.text }} className="text-3xl md:text-4xl font-light mb-12 transition-colors duration-500">
+            <h2 style={{ color: theme.text }} className="text-3xl md:text-4xl font-light mb-6 md:mb-8 transition-colors duration-500">
               Skills & Expertise
             </h2>
           </Reveal>
@@ -127,7 +127,7 @@ export default function About() {
       {/* CTA */}
       <section
         style={{ backgroundColor: theme.light, borderTopColor: theme.border }}
-        className="border-t py-20 transition-colors duration-500"
+        className="border-t py-12 md:py-10 md:py-12 transition-colors duration-500"
       >
         <Reveal className="max-w-4xl mx-auto px-4 md:px-6 text-center">
           <h2 style={{ color: theme.text }} className="text-3xl font-light mb-6 transition-colors duration-500">

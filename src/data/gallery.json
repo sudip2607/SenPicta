@@ -1,7 +1,1741 @@
 {
-  "landscape": [],
-  "portrait": [],
-  "macro": [],
-  "nightscape": [],
-  "street": []
+  "landscape": [
+    {
+      "src": "/photos/landscape/2026-06-04-01.webp",
+      "thumb": "/photos/landscape/2026-06-04-01-thumb.webp",
+      "width": 800,
+      "height": 1200,
+      "alt": "2026 06 04 01"
+    },
+    {
+      "src": "/photos/landscape/2026-06-01-02.webp",
+      "thumb": "/photos/landscape/2026-06-01-02-thumb.webp",
+      "width": 1200,
+      "height": 800,
+      "alt": "2026 06 01 02"
+    },
+    {
+      "src": "/photos/landscape/2026-06-01-01.webp",
+      "thumb": "/photos/landscape/2026-06-01-01-thumb.webp",
+      "width": 800,
+      "height": 1200,
+      "alt": "2026 06 01 01"
+    },
+    {
+      "src": "/photos/landscape/2026-04-03-05.webp",
+      "thumb": "/photos/landscape/2026-04-03-05-thumb.webp",
+      "width": 1418,
+      "height": 2000,
+      "alt": "2026 04 03 05"
+    },
+    {
+      "src": "/photos/landscape/2026-04-03-04.webp",
+      "thumb": "/photos/landscape/2026-04-03-04-thumb.webp",
+      "width": 1418,
+      "height": 2000,
+      "alt": "2026 04 03 04"
+    },
+    {
+      "src": "/photos/landscape/2026-04-03-03.webp",
+      "thumb": "/photos/landscape/2026-04-03-03-thumb.webp",
+      "width": 2000,
+      "height": 1333,
+      "alt": "2026 04 03 03"
+    },
+    {
+      "src": "/photos/landscape/2026-04-03-02.webp",
+      "thumb": "/photos/landscape/2026-04-03-02-thumb.webp",
+      "width": 2000,
+      "height": 1599,
+      "alt": "2026 04 03 02"
+    },
+    {
+      "src": "/photos/landscape/2026-04-03-01.webp",
+      "thumb": "/photos/landscape/2026-04-03-01-thumb.webp",
+      "width": 2000,
+      "height": 1600,
+      "alt": "2026 04 03 01"
+    },
+    {
+      "src": "/photos/landscape/2025-08-31-01.webp",
+      "thumb": "/photos/landscape/2025-08-31-01-thumb.webp",
+      "width": 2000,
+      "height": 1333,
+      "alt": "2025 08 31 01"
+    },
+    {
+      "src": "/photos/landscape/2024-06-13-05.webp",
+      "thumb": "/photos/landscape/2024-06-13-05-thumb.webp",
+      "width": 2000,
+      "height": 1335,
+      "alt": "2024 06 13 05"
+    },
+    {
+      "src": "/photos/landscape/2024-06-13-04.webp",
+      "thumb": "/photos/landscape/2024-06-13-04-thumb.webp",
+      "width": 2000,
+      "height": 1107,
+      "alt": "2024 06 13 04"
+    },
+    {
+      "src": "/photos/landscape/2024-06-13-03.webp",
+      "thumb": "/photos/landscape/2024-06-13-03-thumb.webp",
+      "width": 2000,
+      "height": 1177,
+      "alt": "2024 06 13 03"
+    },
+    {
+      "src": "/photos/landscape/2024-06-13-02.webp",
+      "thumb": "/photos/landscape/2024-06-13-02-thumb.webp",
+      "width": 2000,
+      "height": 1335,
+      "alt": "2024 06 13 02"
+    },
+    {
+      "src": "/photos/landscape/2024-06-13-01.webp",
+      "thumb": "/photos/landscape/2024-06-13-01-thumb.webp",
+      "width": 2000,
+      "height": 1251,
+      "alt": "2024 06 13 01"
+    },
+    {
+      "src": "/photos/landscape/2024-06-10-nature-03.webp",
+      "thumb": "/photos/landscape/2024-06-10-nature-03-thumb.webp",
+      "width": 2000,
+      "height": 1421,
+      "alt": "2024 06 10 Nature 03"
+    },
+    {
+      "src": "/photos/landscape/2024-06-10-nature-02.webp",
+      "thumb": "/photos/landscape/2024-06-10-nature-02-thumb.webp",
+      "width": 2000,
+      "height": 1335,
+      "alt": "2024 06 10 Nature 02"
+    },
+    {
+      "src": "/photos/landscape/2024-06-10-nature-01.webp",
+      "thumb": "/photos/landscape/2024-06-10-nature-01-thumb.webp",
+      "width": 2000,
+      "height": 1335,
+      "alt": "2024 06 10 Nature 01"
+    },
+    {
+      "src": "/photos/landscape/2023-07-30-03.webp",
+      "thumb": "/photos/landscape/2023-07-30-03-thumb.webp",
+      "width": 1626,
+      "height": 2000,
+      "alt": "2023 07 30 03"
+    },
+    {
+      "src": "/photos/landscape/2023-07-30-02.webp",
+      "thumb": "/photos/landscape/2023-07-30-02-thumb.webp",
+      "width": 2000,
+      "height": 597,
+      "alt": "2023 07 30 02"
+    },
+    {
+      "src": "/photos/landscape/2023-07-30-01.webp",
+      "thumb": "/photos/landscape/2023-07-30-01-thumb.webp",
+      "width": 2000,
+      "height": 686,
+      "alt": "2023 07 30 01"
+    },
+    {
+      "src": "/photos/landscape/2022-03-25-11.webp",
+      "thumb": "/photos/landscape/2022-03-25-11-thumb.webp",
+      "width": 2000,
+      "height": 1331,
+      "alt": "2022 03 25 11"
+    },
+    {
+      "src": "/photos/landscape/2022-03-25-10.webp",
+      "thumb": "/photos/landscape/2022-03-25-10-thumb.webp",
+      "width": 2000,
+      "height": 1335,
+      "alt": "2022 03 25 10"
+    },
+    {
+      "src": "/photos/landscape/2022-03-25-09.webp",
+      "thumb": "/photos/landscape/2022-03-25-09-thumb.webp",
+      "width": 2000,
+      "height": 1335,
+      "alt": "2022 03 25 09"
+    },
+    {
+      "src": "/photos/landscape/2022-03-25-08.webp",
+      "thumb": "/photos/landscape/2022-03-25-08-thumb.webp",
+      "width": 1627,
+      "height": 2000,
+      "alt": "2022 03 25 08"
+    },
+    {
+      "src": "/photos/landscape/2022-03-25-07.webp",
+      "thumb": "/photos/landscape/2022-03-25-07-thumb.webp",
+      "width": 1393,
+      "height": 2000,
+      "alt": "2022 03 25 07"
+    },
+    {
+      "src": "/photos/landscape/2022-03-25-06.webp",
+      "thumb": "/photos/landscape/2022-03-25-06-thumb.webp",
+      "width": 2000,
+      "height": 1335,
+      "alt": "2022 03 25 06"
+    },
+    {
+      "src": "/photos/landscape/2022-03-25-05.webp",
+      "thumb": "/photos/landscape/2022-03-25-05-thumb.webp",
+      "width": 1390,
+      "height": 2000,
+      "alt": "2022 03 25 05"
+    },
+    {
+      "src": "/photos/landscape/2022-03-25-04.webp",
+      "thumb": "/photos/landscape/2022-03-25-04-thumb.webp",
+      "width": 2000,
+      "height": 1335,
+      "alt": "2022 03 25 04"
+    },
+    {
+      "src": "/photos/landscape/2022-03-25-03.webp",
+      "thumb": "/photos/landscape/2022-03-25-03-thumb.webp",
+      "width": 2000,
+      "height": 1335,
+      "alt": "2022 03 25 03"
+    },
+    {
+      "src": "/photos/landscape/2022-03-25-02.webp",
+      "thumb": "/photos/landscape/2022-03-25-02-thumb.webp",
+      "width": 2000,
+      "height": 1474,
+      "alt": "2022 03 25 02"
+    },
+    {
+      "src": "/photos/landscape/2022-03-25-01.webp",
+      "thumb": "/photos/landscape/2022-03-25-01-thumb.webp",
+      "width": 2000,
+      "height": 1211,
+      "alt": "2022 03 25 01"
+    },
+    {
+      "src": "/photos/landscape/2021-10-23-fall-07.webp",
+      "thumb": "/photos/landscape/2021-10-23-fall-07-thumb.webp",
+      "width": 2000,
+      "height": 1335,
+      "alt": "2021 10 23 Fall 07"
+    },
+    {
+      "src": "/photos/landscape/2021-10-23-fall-06.webp",
+      "thumb": "/photos/landscape/2021-10-23-fall-06-thumb.webp",
+      "width": 2000,
+      "height": 1335,
+      "alt": "2021 10 23 Fall 06"
+    },
+    {
+      "src": "/photos/landscape/2021-10-23-fall-05.webp",
+      "thumb": "/photos/landscape/2021-10-23-fall-05-thumb.webp",
+      "width": 2000,
+      "height": 1335,
+      "alt": "2021 10 23 Fall 05"
+    },
+    {
+      "src": "/photos/landscape/2021-10-23-fall-04.webp",
+      "thumb": "/photos/landscape/2021-10-23-fall-04-thumb.webp",
+      "width": 1335,
+      "height": 2000,
+      "alt": "2021 10 23 Fall 04"
+    },
+    {
+      "src": "/photos/landscape/2021-10-23-fall-03.webp",
+      "thumb": "/photos/landscape/2021-10-23-fall-03-thumb.webp",
+      "width": 2000,
+      "height": 380,
+      "alt": "2021 10 23 Fall 03"
+    },
+    {
+      "src": "/photos/landscape/2021-10-23-fall-02.webp",
+      "thumb": "/photos/landscape/2021-10-23-fall-02-thumb.webp",
+      "width": 2000,
+      "height": 1335,
+      "alt": "2021 10 23 Fall 02"
+    },
+    {
+      "src": "/photos/landscape/2021-10-23-fall-01.webp",
+      "thumb": "/photos/landscape/2021-10-23-fall-01-thumb.webp",
+      "width": 2000,
+      "height": 1335,
+      "alt": "2021 10 23 Fall 01"
+    },
+    {
+      "src": "/photos/landscape/2021-04-04-spring-01.webp",
+      "thumb": "/photos/landscape/2021-04-04-spring-01-thumb.webp",
+      "width": 1335,
+      "height": 2000,
+      "alt": "2021 04 04 Spring 01"
+    },
+    {
+      "src": "/photos/landscape/2020-07-25-falls-04.webp",
+      "thumb": "/photos/landscape/2020-07-25-falls-04-thumb.webp",
+      "width": 1335,
+      "height": 2000,
+      "alt": "2020 07 25 Falls 04"
+    },
+    {
+      "src": "/photos/landscape/2020-07-25-falls-03.webp",
+      "thumb": "/photos/landscape/2020-07-25-falls-03-thumb.webp",
+      "width": 1335,
+      "height": 2000,
+      "alt": "2020 07 25 Falls 03"
+    },
+    {
+      "src": "/photos/landscape/2020-07-25-falls-02.webp",
+      "thumb": "/photos/landscape/2020-07-25-falls-02-thumb.webp",
+      "width": 2000,
+      "height": 1335,
+      "alt": "2020 07 25 Falls 02"
+    },
+    {
+      "src": "/photos/landscape/2020-07-25-falls-01.webp",
+      "thumb": "/photos/landscape/2020-07-25-falls-01-thumb.webp",
+      "width": 1335,
+      "height": 2000,
+      "alt": "2020 07 25 Falls 01"
+    },
+    {
+      "src": "/photos/landscape/2020-02-18-antylope-08.webp",
+      "thumb": "/photos/landscape/2020-02-18-antylope-08-thumb.webp",
+      "width": 2000,
+      "height": 1250,
+      "alt": "2020 02 18 Antylope 08"
+    },
+    {
+      "src": "/photos/landscape/2020-02-18-antylope-07.webp",
+      "thumb": "/photos/landscape/2020-02-18-antylope-07-thumb.webp",
+      "width": 2000,
+      "height": 1335,
+      "alt": "2020 02 18 Antylope 07"
+    },
+    {
+      "src": "/photos/landscape/2020-02-18-antylope-06.webp",
+      "thumb": "/photos/landscape/2020-02-18-antylope-06-thumb.webp",
+      "width": 1335,
+      "height": 2000,
+      "alt": "2020 02 18 Antylope 06"
+    },
+    {
+      "src": "/photos/landscape/2020-02-18-antylope-05.webp",
+      "thumb": "/photos/landscape/2020-02-18-antylope-05-thumb.webp",
+      "width": 1335,
+      "height": 2000,
+      "alt": "2020 02 18 Antylope 05"
+    },
+    {
+      "src": "/photos/landscape/2020-02-18-antylope-04.webp",
+      "thumb": "/photos/landscape/2020-02-18-antylope-04-thumb.webp",
+      "width": 1335,
+      "height": 2000,
+      "alt": "2020 02 18 Antylope 04"
+    },
+    {
+      "src": "/photos/landscape/2020-02-18-antylope-03.webp",
+      "thumb": "/photos/landscape/2020-02-18-antylope-03-thumb.webp",
+      "width": 1335,
+      "height": 2000,
+      "alt": "2020 02 18 Antylope 03"
+    },
+    {
+      "src": "/photos/landscape/2020-02-18-antylope-02.webp",
+      "thumb": "/photos/landscape/2020-02-18-antylope-02-thumb.webp",
+      "width": 1335,
+      "height": 2000,
+      "alt": "2020 02 18 Antylope 02"
+    },
+    {
+      "src": "/photos/landscape/2020-02-18-antylope-01.webp",
+      "thumb": "/photos/landscape/2020-02-18-antylope-01-thumb.webp",
+      "width": 1335,
+      "height": 2000,
+      "alt": "2020 02 18 Antylope 01"
+    },
+    {
+      "src": "/photos/landscape/2020-02-16-02.webp",
+      "thumb": "/photos/landscape/2020-02-16-02-thumb.webp",
+      "width": 1446,
+      "height": 2000,
+      "alt": "2020 02 16 02"
+    },
+    {
+      "src": "/photos/landscape/2020-02-16-01.webp",
+      "thumb": "/photos/landscape/2020-02-16-01-thumb.webp",
+      "width": 2000,
+      "height": 1125,
+      "alt": "2020 02 16 01"
+    },
+    {
+      "src": "/photos/landscape/2020-02-13-nature-03.webp",
+      "thumb": "/photos/landscape/2020-02-13-nature-03-thumb.webp",
+      "width": 2000,
+      "height": 1125,
+      "alt": "2020 02 13 Nature 03"
+    },
+    {
+      "src": "/photos/landscape/2020-02-13-nature-02.webp",
+      "thumb": "/photos/landscape/2020-02-13-nature-02-thumb.webp",
+      "width": 2000,
+      "height": 1333,
+      "alt": "2020 02 13 Nature 02"
+    },
+    {
+      "src": "/photos/landscape/2020-02-13-nature-01.webp",
+      "thumb": "/photos/landscape/2020-02-13-nature-01-thumb.webp",
+      "width": 2000,
+      "height": 1333,
+      "alt": "2020 02 13 Nature 01"
+    },
+    {
+      "src": "/photos/landscape/2017-08-12-spiti-09.webp",
+      "thumb": "/photos/landscape/2017-08-12-spiti-09-thumb.webp",
+      "width": 1333,
+      "height": 2000,
+      "alt": "2017 08 12 Spiti 09"
+    },
+    {
+      "src": "/photos/landscape/2017-08-12-spiti-08.webp",
+      "thumb": "/photos/landscape/2017-08-12-spiti-08-thumb.webp",
+      "width": 2000,
+      "height": 1179,
+      "alt": "2017 08 12 Spiti 08"
+    },
+    {
+      "src": "/photos/landscape/2017-08-12-spiti-07.webp",
+      "thumb": "/photos/landscape/2017-08-12-spiti-07-thumb.webp",
+      "width": 2000,
+      "height": 1269,
+      "alt": "2017 08 12 Spiti 07"
+    },
+    {
+      "src": "/photos/landscape/2017-08-12-spiti-06.webp",
+      "thumb": "/photos/landscape/2017-08-12-spiti-06-thumb.webp",
+      "width": 2000,
+      "height": 1333,
+      "alt": "2017 08 12 Spiti 06"
+    },
+    {
+      "src": "/photos/landscape/2017-08-12-spiti-05.webp",
+      "thumb": "/photos/landscape/2017-08-12-spiti-05-thumb.webp",
+      "width": 2000,
+      "height": 431,
+      "alt": "2017 08 12 Spiti 05"
+    },
+    {
+      "src": "/photos/landscape/2017-08-12-spiti-04.webp",
+      "thumb": "/photos/landscape/2017-08-12-spiti-04-thumb.webp",
+      "width": 2000,
+      "height": 1123,
+      "alt": "2017 08 12 Spiti 04"
+    },
+    {
+      "src": "/photos/landscape/2017-08-12-spiti-03.webp",
+      "thumb": "/photos/landscape/2017-08-12-spiti-03-thumb.webp",
+      "width": 2000,
+      "height": 1333,
+      "alt": "2017 08 12 Spiti 03"
+    },
+    {
+      "src": "/photos/landscape/2017-08-12-spiti-02.webp",
+      "thumb": "/photos/landscape/2017-08-12-spiti-02-thumb.webp",
+      "width": 2000,
+      "height": 1333,
+      "alt": "2017 08 12 Spiti 02"
+    },
+    {
+      "src": "/photos/landscape/2017-08-12-spiti-01.webp",
+      "thumb": "/photos/landscape/2017-08-12-spiti-01-thumb.webp",
+      "width": 2000,
+      "height": 1333,
+      "alt": "2017 08 12 Spiti 01"
+    }
+  ],
+  "portrait": [
+    {
+      "src": "/photos/portrait/2025-02-08-03.webp",
+      "thumb": "/photos/portrait/2025-02-08-03-thumb.webp",
+      "width": 1335,
+      "height": 2000,
+      "alt": "2025 02 08 03"
+    },
+    {
+      "src": "/photos/portrait/2025-02-08-02.webp",
+      "thumb": "/photos/portrait/2025-02-08-02-thumb.webp",
+      "width": 1335,
+      "height": 2000,
+      "alt": "2025 02 08 02"
+    },
+    {
+      "src": "/photos/portrait/2025-02-08-01.webp",
+      "thumb": "/photos/portrait/2025-02-08-01-thumb.webp",
+      "width": 1150,
+      "height": 2000,
+      "alt": "2025 02 08 01"
+    },
+    {
+      "src": "/photos/portrait/2024-06-14-01.webp",
+      "thumb": "/photos/portrait/2024-06-14-01-thumb.webp",
+      "width": 2000,
+      "height": 1335,
+      "alt": "2024 06 14 01"
+    },
+    {
+      "src": "/photos/portrait/2022-04-25-shea-01.webp",
+      "thumb": "/photos/portrait/2022-04-25-shea-01-thumb.webp",
+      "width": 2000,
+      "height": 1335,
+      "alt": "2022 04 25 Shea 01"
+    },
+    {
+      "src": "/photos/portrait/2022-03-25-01.webp",
+      "thumb": "/photos/portrait/2022-03-25-01-thumb.webp",
+      "width": 1003,
+      "height": 2000,
+      "alt": "2022 03 25 01"
+    },
+    {
+      "src": "/photos/portrait/2021-11-02-shea-01.webp",
+      "thumb": "/photos/portrait/2021-11-02-shea-01-thumb.webp",
+      "width": 2000,
+      "height": 1335,
+      "alt": "2021 11 02 Shea 01"
+    },
+    {
+      "src": "/photos/portrait/2021-10-31-couple-01.webp",
+      "thumb": "/photos/portrait/2021-10-31-couple-01-thumb.webp",
+      "width": 2000,
+      "height": 1335,
+      "alt": "2021 10 31 Couple 01"
+    },
+    {
+      "src": "/photos/portrait/2021-10-23-01.webp",
+      "thumb": "/photos/portrait/2021-10-23-01-thumb.webp",
+      "width": 1335,
+      "height": 2000,
+      "alt": "2021 10 23 01"
+    },
+    {
+      "src": "/photos/portrait/2021-10-10-shea-01.webp",
+      "thumb": "/photos/portrait/2021-10-10-shea-01-thumb.webp",
+      "width": 2000,
+      "height": 1499,
+      "alt": "2021 10 10 Shea 01"
+    },
+    {
+      "src": "/photos/portrait/2021-08-01-01.webp",
+      "thumb": "/photos/portrait/2021-08-01-01-thumb.webp",
+      "width": 2000,
+      "height": 1410,
+      "alt": "2021 08 01 01"
+    },
+    {
+      "src": "/photos/portrait/2021-07-30-03.webp",
+      "thumb": "/photos/portrait/2021-07-30-03-thumb.webp",
+      "width": 2000,
+      "height": 1790,
+      "alt": "2021 07 30 03"
+    },
+    {
+      "src": "/photos/portrait/2021-07-30-02.webp",
+      "thumb": "/photos/portrait/2021-07-30-02-thumb.webp",
+      "width": 2000,
+      "height": 1335,
+      "alt": "2021 07 30 02"
+    },
+    {
+      "src": "/photos/portrait/2021-07-30-01.webp",
+      "thumb": "/photos/portrait/2021-07-30-01-thumb.webp",
+      "width": 2000,
+      "height": 1402,
+      "alt": "2021 07 30 01"
+    },
+    {
+      "src": "/photos/portrait/2021-07-15-07.webp",
+      "thumb": "/photos/portrait/2021-07-15-07-thumb.webp",
+      "width": 2000,
+      "height": 1335,
+      "alt": "2021 07 15 07"
+    },
+    {
+      "src": "/photos/portrait/2021-07-15-06.webp",
+      "thumb": "/photos/portrait/2021-07-15-06-thumb.webp",
+      "width": 1335,
+      "height": 2000,
+      "alt": "2021 07 15 06"
+    },
+    {
+      "src": "/photos/portrait/2021-07-15-05.webp",
+      "thumb": "/photos/portrait/2021-07-15-05-thumb.webp",
+      "width": 2000,
+      "height": 1335,
+      "alt": "2021 07 15 05"
+    },
+    {
+      "src": "/photos/portrait/2021-07-15-04.webp",
+      "thumb": "/photos/portrait/2021-07-15-04-thumb.webp",
+      "width": 2000,
+      "height": 1335,
+      "alt": "2021 07 15 04"
+    },
+    {
+      "src": "/photos/portrait/2021-07-15-03.webp",
+      "thumb": "/photos/portrait/2021-07-15-03-thumb.webp",
+      "width": 2000,
+      "height": 1335,
+      "alt": "2021 07 15 03"
+    },
+    {
+      "src": "/photos/portrait/2021-07-15-02.webp",
+      "thumb": "/photos/portrait/2021-07-15-02-thumb.webp",
+      "width": 2000,
+      "height": 1335,
+      "alt": "2021 07 15 02"
+    },
+    {
+      "src": "/photos/portrait/2021-07-15-01.webp",
+      "thumb": "/photos/portrait/2021-07-15-01-thumb.webp",
+      "width": 2000,
+      "height": 1520,
+      "alt": "2021 07 15 01"
+    },
+    {
+      "src": "/photos/portrait/2021-07-06-01.webp",
+      "thumb": "/photos/portrait/2021-07-06-01-thumb.webp",
+      "width": 2000,
+      "height": 1768,
+      "alt": "2021 07 06 01"
+    },
+    {
+      "src": "/photos/portrait/2021-07-02-shea-02.webp",
+      "thumb": "/photos/portrait/2021-07-02-shea-02-thumb.webp",
+      "width": 2000,
+      "height": 1335,
+      "alt": "2021 07 02 Shea 02"
+    },
+    {
+      "src": "/photos/portrait/2021-07-02-shea-01.webp",
+      "thumb": "/photos/portrait/2021-07-02-shea-01-thumb.webp",
+      "width": 2000,
+      "height": 1335,
+      "alt": "2021 07 02 Shea 01"
+    },
+    {
+      "src": "/photos/portrait/2021-04-17-01.webp",
+      "thumb": "/photos/portrait/2021-04-17-01-thumb.webp",
+      "width": 1427,
+      "height": 2000,
+      "alt": "2021 04 17 01"
+    },
+    {
+      "src": "/photos/portrait/2021-04-03-03.webp",
+      "thumb": "/photos/portrait/2021-04-03-03-thumb.webp",
+      "width": 1341,
+      "height": 2000,
+      "alt": "2021 04 03 03"
+    },
+    {
+      "src": "/photos/portrait/2021-04-03-02.webp",
+      "thumb": "/photos/portrait/2021-04-03-02-thumb.webp",
+      "width": 1335,
+      "height": 2000,
+      "alt": "2021 04 03 02"
+    },
+    {
+      "src": "/photos/portrait/2021-04-03-01.webp",
+      "thumb": "/photos/portrait/2021-04-03-01-thumb.webp",
+      "width": 1335,
+      "height": 2000,
+      "alt": "2021 04 03 01"
+    },
+    {
+      "src": "/photos/portrait/2021-03-27-01.webp",
+      "thumb": "/photos/portrait/2021-03-27-01-thumb.webp",
+      "width": 2000,
+      "height": 1335,
+      "alt": "2021 03 27 01"
+    }
+  ],
+  "macro": [
+    {
+      "src": "/photos/macro/2026-03-15-02.webp",
+      "thumb": "/photos/macro/2026-03-15-02-thumb.webp",
+      "width": 2000,
+      "height": 1600,
+      "alt": "2026 03 15 02"
+    },
+    {
+      "src": "/photos/macro/2026-03-15-01.webp",
+      "thumb": "/photos/macro/2026-03-15-01-thumb.webp",
+      "width": 2000,
+      "height": 1632,
+      "alt": "2026 03 15 01"
+    },
+    {
+      "src": "/photos/macro/2026-03-02-02.webp",
+      "thumb": "/photos/macro/2026-03-02-02-thumb.webp",
+      "width": 1227,
+      "height": 2000,
+      "alt": "2026 03 02 02"
+    },
+    {
+      "src": "/photos/macro/2026-03-02-01.webp",
+      "thumb": "/photos/macro/2026-03-02-01-thumb.webp",
+      "width": 1600,
+      "height": 2000,
+      "alt": "2026 03 02 01"
+    },
+    {
+      "src": "/photos/macro/2026-02-22-01.webp",
+      "thumb": "/photos/macro/2026-02-22-01-thumb.webp",
+      "width": 1675,
+      "height": 2000,
+      "alt": "2026 02 22 01"
+    },
+    {
+      "src": "/photos/macro/2026-02-08-04.webp",
+      "thumb": "/photos/macro/2026-02-08-04-thumb.webp",
+      "width": 1600,
+      "height": 2000,
+      "alt": "2026 02 08 04"
+    },
+    {
+      "src": "/photos/macro/2026-02-08-03.webp",
+      "thumb": "/photos/macro/2026-02-08-03-thumb.webp",
+      "width": 2000,
+      "height": 1600,
+      "alt": "2026 02 08 03"
+    },
+    {
+      "src": "/photos/macro/2026-02-08-02.webp",
+      "thumb": "/photos/macro/2026-02-08-02-thumb.webp",
+      "width": 2000,
+      "height": 2000,
+      "alt": "2026 02 08 02"
+    },
+    {
+      "src": "/photos/macro/2026-02-08-01.webp",
+      "thumb": "/photos/macro/2026-02-08-01-thumb.webp",
+      "width": 2000,
+      "height": 2000,
+      "alt": "2026 02 08 01"
+    },
+    {
+      "src": "/photos/macro/2025-08-27-07.webp",
+      "thumb": "/photos/macro/2025-08-27-07-thumb.webp",
+      "width": 2000,
+      "height": 1334,
+      "alt": "2025 08 27 07"
+    },
+    {
+      "src": "/photos/macro/2025-08-27-06.webp",
+      "thumb": "/photos/macro/2025-08-27-06-thumb.webp",
+      "width": 2000,
+      "height": 1125,
+      "alt": "2025 08 27 06"
+    },
+    {
+      "src": "/photos/macro/2025-08-27-05.webp",
+      "thumb": "/photos/macro/2025-08-27-05-thumb.webp",
+      "width": 1334,
+      "height": 2000,
+      "alt": "2025 08 27 05"
+    },
+    {
+      "src": "/photos/macro/2025-08-27-04.webp",
+      "thumb": "/photos/macro/2025-08-27-04-thumb.webp",
+      "width": 2000,
+      "height": 1125,
+      "alt": "2025 08 27 04"
+    },
+    {
+      "src": "/photos/macro/2025-08-27-03.webp",
+      "thumb": "/photos/macro/2025-08-27-03-thumb.webp",
+      "width": 2000,
+      "height": 1334,
+      "alt": "2025 08 27 03"
+    },
+    {
+      "src": "/photos/macro/2025-08-27-02.webp",
+      "thumb": "/photos/macro/2025-08-27-02-thumb.webp",
+      "width": 2000,
+      "height": 1334,
+      "alt": "2025 08 27 02"
+    },
+    {
+      "src": "/photos/macro/2025-08-27-01.webp",
+      "thumb": "/photos/macro/2025-08-27-01-thumb.webp",
+      "width": 1334,
+      "height": 2000,
+      "alt": "2025 08 27 01"
+    },
+    {
+      "src": "/photos/macro/2021-04-18-home-02.webp",
+      "thumb": "/photos/macro/2021-04-18-home-02-thumb.webp",
+      "width": 2000,
+      "height": 1084,
+      "alt": "2021 04 18 Home 02"
+    },
+    {
+      "src": "/photos/macro/2021-04-18-home-01.webp",
+      "thumb": "/photos/macro/2021-04-18-home-01-thumb.webp",
+      "width": 2000,
+      "height": 1335,
+      "alt": "2021 04 18 Home 01"
+    },
+    {
+      "src": "/photos/macro/2021-04-04-01.webp",
+      "thumb": "/photos/macro/2021-04-04-01-thumb.webp",
+      "width": 2000,
+      "height": 1335,
+      "alt": "2021 04 04 01"
+    },
+    {
+      "src": "/photos/macro/2021-03-29-home-01.webp",
+      "thumb": "/photos/macro/2021-03-29-home-01-thumb.webp",
+      "width": 1388,
+      "height": 2000,
+      "alt": "2021 03 29 Home 01"
+    },
+    {
+      "src": "/photos/macro/2021-01-01-droplet-03.webp",
+      "thumb": "/photos/macro/2021-01-01-droplet-03-thumb.webp",
+      "width": 1620,
+      "height": 1080,
+      "alt": "2021 01 01 Droplet 03"
+    },
+    {
+      "src": "/photos/macro/2021-01-01-droplet-02.webp",
+      "thumb": "/photos/macro/2021-01-01-droplet-02-thumb.webp",
+      "width": 1620,
+      "height": 1080,
+      "alt": "2021 01 01 Droplet 02"
+    },
+    {
+      "src": "/photos/macro/2021-01-01-droplet-01.webp",
+      "thumb": "/photos/macro/2021-01-01-droplet-01-thumb.webp",
+      "width": 2000,
+      "height": 1335,
+      "alt": "2021 01 01 Droplet 01"
+    },
+    {
+      "src": "/photos/macro/2017-08-27-home-01.webp",
+      "thumb": "/photos/macro/2017-08-27-home-01-thumb.webp",
+      "width": 2000,
+      "height": 1333,
+      "alt": "2017 08 27 Home 01"
+    }
+  ],
+  "nightscape": [
+    {
+      "src": "/photos/nightscape/2026-11-07-06.webp",
+      "thumb": "/photos/nightscape/2026-11-07-06-thumb.webp",
+      "width": 2000,
+      "height": 1219,
+      "alt": "2026 11 07 06"
+    },
+    {
+      "src": "/photos/nightscape/2026-11-07-05.webp",
+      "thumb": "/photos/nightscape/2026-11-07-05-thumb.webp",
+      "width": 1275,
+      "height": 2000,
+      "alt": "2026 11 07 05"
+    },
+    {
+      "src": "/photos/nightscape/2026-11-07-04.webp",
+      "thumb": "/photos/nightscape/2026-11-07-04-thumb.webp",
+      "width": 1374,
+      "height": 2000,
+      "alt": "2026 11 07 04"
+    },
+    {
+      "src": "/photos/nightscape/2026-11-07-03.webp",
+      "thumb": "/photos/nightscape/2026-11-07-03-thumb.webp",
+      "width": 2000,
+      "height": 804,
+      "alt": "2026 11 07 03"
+    },
+    {
+      "src": "/photos/nightscape/2026-11-07-02.webp",
+      "thumb": "/photos/nightscape/2026-11-07-02-thumb.webp",
+      "width": 1347,
+      "height": 2000,
+      "alt": "2026 11 07 02"
+    },
+    {
+      "src": "/photos/nightscape/2026-11-07-01.webp",
+      "thumb": "/photos/nightscape/2026-11-07-01-thumb.webp",
+      "width": 2000,
+      "height": 922,
+      "alt": "2026 11 07 01"
+    },
+    {
+      "src": "/photos/nightscape/2026-07-04-06.webp",
+      "thumb": "/photos/nightscape/2026-07-04-06-thumb.webp",
+      "width": 1621,
+      "height": 2000,
+      "alt": "2026 07 04 06"
+    },
+    {
+      "src": "/photos/nightscape/2026-07-04-05.webp",
+      "thumb": "/photos/nightscape/2026-07-04-05-thumb.webp",
+      "width": 1474,
+      "height": 2000,
+      "alt": "2026 07 04 05"
+    },
+    {
+      "src": "/photos/nightscape/2026-07-04-04.webp",
+      "thumb": "/photos/nightscape/2026-07-04-04-thumb.webp",
+      "width": 2000,
+      "height": 1213,
+      "alt": "2026 07 04 04"
+    },
+    {
+      "src": "/photos/nightscape/2026-07-04-03.webp",
+      "thumb": "/photos/nightscape/2026-07-04-03-thumb.webp",
+      "width": 1333,
+      "height": 2000,
+      "alt": "2026 07 04 03"
+    },
+    {
+      "src": "/photos/nightscape/2026-07-04-02.webp",
+      "thumb": "/photos/nightscape/2026-07-04-02-thumb.webp",
+      "width": 1333,
+      "height": 2000,
+      "alt": "2026 07 04 02"
+    },
+    {
+      "src": "/photos/nightscape/2026-07-04-01.webp",
+      "thumb": "/photos/nightscape/2026-07-04-01-thumb.webp",
+      "width": 2000,
+      "height": 1164,
+      "alt": "2026 07 04 01"
+    },
+    {
+      "src": "/photos/nightscape/2025-09-08-02.webp",
+      "thumb": "/photos/nightscape/2025-09-08-02-thumb.webp",
+      "width": 1186,
+      "height": 2000,
+      "alt": "2025 09 08 02"
+    },
+    {
+      "src": "/photos/nightscape/2025-09-08-01.webp",
+      "thumb": "/photos/nightscape/2025-09-08-01-thumb.webp",
+      "width": 2000,
+      "height": 1125,
+      "alt": "2025 09 08 01"
+    },
+    {
+      "src": "/photos/nightscape/2025-09-06-01.webp",
+      "thumb": "/photos/nightscape/2025-09-06-01-thumb.webp",
+      "width": 1334,
+      "height": 2000,
+      "alt": "2025 09 06 01"
+    },
+    {
+      "src": "/photos/nightscape/2025-08-31-03.webp",
+      "thumb": "/photos/nightscape/2025-08-31-03-thumb.webp",
+      "width": 2000,
+      "height": 917,
+      "alt": "2025 08 31 03"
+    },
+    {
+      "src": "/photos/nightscape/2025-08-31-02.webp",
+      "thumb": "/photos/nightscape/2025-08-31-02-thumb.webp",
+      "width": 1172,
+      "height": 2000,
+      "alt": "2025 08 31 02"
+    },
+    {
+      "src": "/photos/nightscape/2025-08-31-01.webp",
+      "thumb": "/photos/nightscape/2025-08-31-01-thumb.webp",
+      "width": 2000,
+      "height": 639,
+      "alt": "2025 08 31 01"
+    },
+    {
+      "src": "/photos/nightscape/2025-08-26-milkyway-02.webp",
+      "thumb": "/photos/nightscape/2025-08-26-milkyway-02-thumb.webp",
+      "width": 1334,
+      "height": 2000,
+      "alt": "2025 08 26 MilkyWay 02"
+    },
+    {
+      "src": "/photos/nightscape/2025-08-26-milkyway-01.webp",
+      "thumb": "/photos/nightscape/2025-08-26-milkyway-01-thumb.webp",
+      "width": 1333,
+      "height": 2000,
+      "alt": "2025 08 26 MilkyWay 01"
+    },
+    {
+      "src": "/photos/nightscape/2025-08-24-01.webp",
+      "thumb": "/photos/nightscape/2025-08-24-01-thumb.webp",
+      "width": 1333,
+      "height": 2000,
+      "alt": "2025 08 24 01"
+    },
+    {
+      "src": "/photos/nightscape/2025-08-21-milkyway-04.webp",
+      "thumb": "/photos/nightscape/2025-08-21-milkyway-04-thumb.webp",
+      "width": 1429,
+      "height": 2000,
+      "alt": "2025 08 21 MilkyWay 04"
+    },
+    {
+      "src": "/photos/nightscape/2025-08-21-milkyway-03.webp",
+      "thumb": "/photos/nightscape/2025-08-21-milkyway-03-thumb.webp",
+      "width": 1429,
+      "height": 2000,
+      "alt": "2025 08 21 MilkyWay 03"
+    },
+    {
+      "src": "/photos/nightscape/2025-08-21-milkyway-02.webp",
+      "thumb": "/photos/nightscape/2025-08-21-milkyway-02-thumb.webp",
+      "width": 2000,
+      "height": 1334,
+      "alt": "2025 08 21 MilkyWay 02"
+    },
+    {
+      "src": "/photos/nightscape/2025-08-21-milkyway-01.webp",
+      "thumb": "/photos/nightscape/2025-08-21-milkyway-01-thumb.webp",
+      "width": 2000,
+      "height": 1333,
+      "alt": "2025 08 21 MilkyWay 01"
+    },
+    {
+      "src": "/photos/nightscape/2025-08-14-01.webp",
+      "thumb": "/photos/nightscape/2025-08-14-01-thumb.webp",
+      "width": 1333,
+      "height": 2000,
+      "alt": "2025 08 14 01"
+    },
+    {
+      "src": "/photos/nightscape/2024-07-23-01.webp",
+      "thumb": "/photos/nightscape/2024-07-23-01-thumb.webp",
+      "width": 1706,
+      "height": 2000,
+      "alt": "2024 07 23 01"
+    },
+    {
+      "src": "/photos/nightscape/2023-07-07-01.webp",
+      "thumb": "/photos/nightscape/2023-07-07-01-thumb.webp",
+      "width": 2000,
+      "height": 1125,
+      "alt": "2023 07 07 01"
+    },
+    {
+      "src": "/photos/nightscape/2023-06-18-01.webp",
+      "thumb": "/photos/nightscape/2023-06-18-01-thumb.webp",
+      "width": 2000,
+      "height": 1335,
+      "alt": "2023 06 18 01"
+    },
+    {
+      "src": "/photos/nightscape/2022-03-27-01.webp",
+      "thumb": "/photos/nightscape/2022-03-27-01-thumb.webp",
+      "width": 2000,
+      "height": 1118,
+      "alt": "2022 03 27 01"
+    },
+    {
+      "src": "/photos/nightscape/2022-03-05-underwater-07.webp",
+      "thumb": "/photos/nightscape/2022-03-05-underwater-07-thumb.webp",
+      "width": 2000,
+      "height": 1335,
+      "alt": "2022 03 05 Underwater 07"
+    },
+    {
+      "src": "/photos/nightscape/2022-03-05-underwater-06.webp",
+      "thumb": "/photos/nightscape/2022-03-05-underwater-06-thumb.webp",
+      "width": 2000,
+      "height": 1335,
+      "alt": "2022 03 05 Underwater 06"
+    },
+    {
+      "src": "/photos/nightscape/2022-03-05-underwater-05.webp",
+      "thumb": "/photos/nightscape/2022-03-05-underwater-05-thumb.webp",
+      "width": 2000,
+      "height": 1975,
+      "alt": "2022 03 05 Underwater 05"
+    },
+    {
+      "src": "/photos/nightscape/2022-03-05-underwater-04.webp",
+      "thumb": "/photos/nightscape/2022-03-05-underwater-04-thumb.webp",
+      "width": 2000,
+      "height": 1230,
+      "alt": "2022 03 05 Underwater 04"
+    },
+    {
+      "src": "/photos/nightscape/2022-03-05-underwater-03.webp",
+      "thumb": "/photos/nightscape/2022-03-05-underwater-03-thumb.webp",
+      "width": 2000,
+      "height": 1335,
+      "alt": "2022 03 05 Underwater 03"
+    },
+    {
+      "src": "/photos/nightscape/2022-03-05-underwater-02.webp",
+      "thumb": "/photos/nightscape/2022-03-05-underwater-02-thumb.webp",
+      "width": 2000,
+      "height": 1335,
+      "alt": "2022 03 05 Underwater 02"
+    },
+    {
+      "src": "/photos/nightscape/2022-03-05-underwater-01.webp",
+      "thumb": "/photos/nightscape/2022-03-05-underwater-01-thumb.webp",
+      "width": 2000,
+      "height": 1335,
+      "alt": "2022 03 05 Underwater 01"
+    },
+    {
+      "src": "/photos/nightscape/2022-02-20-02.webp",
+      "thumb": "/photos/nightscape/2022-02-20-02-thumb.webp",
+      "width": 2000,
+      "height": 1335,
+      "alt": "2022 02 20 02"
+    },
+    {
+      "src": "/photos/nightscape/2022-02-20-01.webp",
+      "thumb": "/photos/nightscape/2022-02-20-01-thumb.webp",
+      "width": 2000,
+      "height": 1335,
+      "alt": "2022 02 20 01"
+    },
+    {
+      "src": "/photos/nightscape/2021-04-03-01.webp",
+      "thumb": "/photos/nightscape/2021-04-03-01-thumb.webp",
+      "width": 1335,
+      "height": 2000,
+      "alt": "2021 04 03 01"
+    },
+    {
+      "src": "/photos/nightscape/2020-07-11-01.webp",
+      "thumb": "/photos/nightscape/2020-07-11-01-thumb.webp",
+      "width": 2000,
+      "height": 1262,
+      "alt": "2020 07 11 01"
+    },
+    {
+      "src": "/photos/nightscape/2020-02-13-other-02.webp",
+      "thumb": "/photos/nightscape/2020-02-13-other-02-thumb.webp",
+      "width": 2000,
+      "height": 851,
+      "alt": "2020 02 13 Other 02"
+    },
+    {
+      "src": "/photos/nightscape/2020-02-13-other-01.webp",
+      "thumb": "/photos/nightscape/2020-02-13-other-01-thumb.webp",
+      "width": 2000,
+      "height": 1335,
+      "alt": "2020 02 13 Other 01"
+    }
+  ],
+  "street": [
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-60.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-60-thumb.webp",
+      "width": 2000,
+      "height": 1333,
+      "alt": "2025 09 09 BWDocumentary 60"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-59.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-59-thumb.webp",
+      "width": 2000,
+      "height": 1636,
+      "alt": "2025 09 09 BWDocumentary 59"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-58.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-58-thumb.webp",
+      "width": 1430,
+      "height": 2000,
+      "alt": "2025 09 09 BWDocumentary 58"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-57.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-57-thumb.webp",
+      "width": 1190,
+      "height": 2000,
+      "alt": "2025 09 09 BWDocumentary 57"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-56.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-56-thumb.webp",
+      "width": 1326,
+      "height": 2000,
+      "alt": "2025 09 09 BWDocumentary 56"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-55.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-55-thumb.webp",
+      "width": 1294,
+      "height": 2000,
+      "alt": "2025 09 09 BWDocumentary 55"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-54.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-54-thumb.webp",
+      "width": 2000,
+      "height": 1391,
+      "alt": "2025 09 09 BWDocumentary 54"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-53.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-53-thumb.webp",
+      "width": 1396,
+      "height": 2000,
+      "alt": "2025 09 09 BWDocumentary 53"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-52.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-52-thumb.webp",
+      "width": 1129,
+      "height": 2000,
+      "alt": "2025 09 09 BWDocumentary 52"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-51.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-51-thumb.webp",
+      "width": 1263,
+      "height": 2000,
+      "alt": "2025 09 09 BWDocumentary 51"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-50.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-50-thumb.webp",
+      "width": 2000,
+      "height": 1913,
+      "alt": "2025 09 09 BWDocumentary 50"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-49.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-49-thumb.webp",
+      "width": 2000,
+      "height": 1410,
+      "alt": "2025 09 09 BWDocumentary 49"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-48.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-48-thumb.webp",
+      "width": 2000,
+      "height": 1500,
+      "alt": "2025 09 09 BWDocumentary 48"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-47.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-47-thumb.webp",
+      "width": 1243,
+      "height": 2000,
+      "alt": "2025 09 09 BWDocumentary 47"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-46.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-46-thumb.webp",
+      "width": 1245,
+      "height": 2000,
+      "alt": "2025 09 09 BWDocumentary 46"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-45.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-45-thumb.webp",
+      "width": 1500,
+      "height": 2000,
+      "alt": "2025 09 09 BWDocumentary 45"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-44.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-44-thumb.webp",
+      "width": 1500,
+      "height": 2000,
+      "alt": "2025 09 09 BWDocumentary 44"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-43.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-43-thumb.webp",
+      "width": 2000,
+      "height": 1428,
+      "alt": "2025 09 09 BWDocumentary 43"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-42.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-42-thumb.webp",
+      "width": 2000,
+      "height": 1495,
+      "alt": "2025 09 09 BWDocumentary 42"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-41.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-41-thumb.webp",
+      "width": 2000,
+      "height": 1500,
+      "alt": "2025 09 09 BWDocumentary 41"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-40.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-40-thumb.webp",
+      "width": 2000,
+      "height": 1301,
+      "alt": "2025 09 09 BWDocumentary 40"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-39.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-39-thumb.webp",
+      "width": 2000,
+      "height": 1333,
+      "alt": "2025 09 09 BWDocumentary 39"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-38.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-38-thumb.webp",
+      "width": 1333,
+      "height": 2000,
+      "alt": "2025 09 09 BWDocumentary 38"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-37.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-37-thumb.webp",
+      "width": 1161,
+      "height": 2000,
+      "alt": "2025 09 09 BWDocumentary 37"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-36.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-36-thumb.webp",
+      "width": 1500,
+      "height": 2000,
+      "alt": "2025 09 09 BWDocumentary 36"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-35.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-35-thumb.webp",
+      "width": 2000,
+      "height": 1503,
+      "alt": "2025 09 09 BWDocumentary 35"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-34.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-34-thumb.webp",
+      "width": 2000,
+      "height": 1333,
+      "alt": "2025 09 09 BWDocumentary 34"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-33.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-33-thumb.webp",
+      "width": 2000,
+      "height": 1415,
+      "alt": "2025 09 09 BWDocumentary 33"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-32.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-32-thumb.webp",
+      "width": 2000,
+      "height": 1450,
+      "alt": "2025 09 09 BWDocumentary 32"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-31.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-31-thumb.webp",
+      "width": 1347,
+      "height": 2000,
+      "alt": "2025 09 09 BWDocumentary 31"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-30.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-30-thumb.webp",
+      "width": 1347,
+      "height": 2000,
+      "alt": "2025 09 09 BWDocumentary 30"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-29.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-29-thumb.webp",
+      "width": 2000,
+      "height": 1522,
+      "alt": "2025 09 09 BWDocumentary 29"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-28.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-28-thumb.webp",
+      "width": 2000,
+      "height": 1566,
+      "alt": "2025 09 09 BWDocumentary 28"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-27.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-27-thumb.webp",
+      "width": 2000,
+      "height": 1332,
+      "alt": "2025 09 09 BWDocumentary 27"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-26.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-26-thumb.webp",
+      "width": 1285,
+      "height": 2000,
+      "alt": "2025 09 09 BWDocumentary 26"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-25.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-25-thumb.webp",
+      "width": 1499,
+      "height": 2000,
+      "alt": "2025 09 09 BWDocumentary 25"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-24.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-24-thumb.webp",
+      "width": 2000,
+      "height": 1333,
+      "alt": "2025 09 09 BWDocumentary 24"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-23.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-23-thumb.webp",
+      "width": 2000,
+      "height": 1617,
+      "alt": "2025 09 09 BWDocumentary 23"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-22.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-22-thumb.webp",
+      "width": 1115,
+      "height": 2000,
+      "alt": "2025 09 09 BWDocumentary 22"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-21.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-21-thumb.webp",
+      "width": 2000,
+      "height": 1839,
+      "alt": "2025 09 09 BWDocumentary 21"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-20.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-20-thumb.webp",
+      "width": 2000,
+      "height": 1333,
+      "alt": "2025 09 09 BWDocumentary 20"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-19.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-19-thumb.webp",
+      "width": 1288,
+      "height": 2000,
+      "alt": "2025 09 09 BWDocumentary 19"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-18.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-18-thumb.webp",
+      "width": 2000,
+      "height": 1071,
+      "alt": "2025 09 09 BWDocumentary 18"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-17.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-17-thumb.webp",
+      "width": 2000,
+      "height": 1812,
+      "alt": "2025 09 09 BWDocumentary 17"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-16.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-16-thumb.webp",
+      "width": 1520,
+      "height": 2000,
+      "alt": "2025 09 09 BWDocumentary 16"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-15.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-15-thumb.webp",
+      "width": 2000,
+      "height": 1333,
+      "alt": "2025 09 09 BWDocumentary 15"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-14.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-14-thumb.webp",
+      "width": 2000,
+      "height": 996,
+      "alt": "2025 09 09 BWDocumentary 14"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-13.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-13-thumb.webp",
+      "width": 2000,
+      "height": 1333,
+      "alt": "2025 09 09 BWDocumentary 13"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-12.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-12-thumb.webp",
+      "width": 1157,
+      "height": 2000,
+      "alt": "2025 09 09 BWDocumentary 12"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-11.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-11-thumb.webp",
+      "width": 1790,
+      "height": 2000,
+      "alt": "2025 09 09 BWDocumentary 11"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-10.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-10-thumb.webp",
+      "width": 2000,
+      "height": 1437,
+      "alt": "2025 09 09 BWDocumentary 10"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-09.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-09-thumb.webp",
+      "width": 2000,
+      "height": 1292,
+      "alt": "2025 09 09 BWDocumentary 09"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-08.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-08-thumb.webp",
+      "width": 2000,
+      "height": 1333,
+      "alt": "2025 09 09 BWDocumentary 08"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-07.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-07-thumb.webp",
+      "width": 2000,
+      "height": 1333,
+      "alt": "2025 09 09 BWDocumentary 07"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-06.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-06-thumb.webp",
+      "width": 1947,
+      "height": 1951,
+      "alt": "2025 09 09 BWDocumentary 06"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-05.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-05-thumb.webp",
+      "width": 1333,
+      "height": 2000,
+      "alt": "2025 09 09 BWDocumentary 05"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-04.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-04-thumb.webp",
+      "width": 2000,
+      "height": 1192,
+      "alt": "2025 09 09 BWDocumentary 04"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-03.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-03-thumb.webp",
+      "width": 2000,
+      "height": 1139,
+      "alt": "2025 09 09 BWDocumentary 03"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-02.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-02-thumb.webp",
+      "width": 2000,
+      "height": 1500,
+      "alt": "2025 09 09 BWDocumentary 02"
+    },
+    {
+      "src": "/photos/street/2025-09-09-bwdocumentary-01.webp",
+      "thumb": "/photos/street/2025-09-09-bwdocumentary-01-thumb.webp",
+      "width": 2000,
+      "height": 1171,
+      "alt": "2025 09 09 BWDocumentary 01"
+    },
+    {
+      "src": "/photos/street/2025-08-30-26.webp",
+      "thumb": "/photos/street/2025-08-30-26-thumb.webp",
+      "width": 1205,
+      "height": 2000,
+      "alt": "2025 08 30 26"
+    },
+    {
+      "src": "/photos/street/2025-08-30-25.webp",
+      "thumb": "/photos/street/2025-08-30-25-thumb.webp",
+      "width": 2000,
+      "height": 1443,
+      "alt": "2025 08 30 25"
+    },
+    {
+      "src": "/photos/street/2025-08-30-24.webp",
+      "thumb": "/photos/street/2025-08-30-24-thumb.webp",
+      "width": 1333,
+      "height": 2000,
+      "alt": "2025 08 30 24"
+    },
+    {
+      "src": "/photos/street/2025-08-30-23.webp",
+      "thumb": "/photos/street/2025-08-30-23-thumb.webp",
+      "width": 2000,
+      "height": 1333,
+      "alt": "2025 08 30 23"
+    },
+    {
+      "src": "/photos/street/2025-08-30-22.webp",
+      "thumb": "/photos/street/2025-08-30-22-thumb.webp",
+      "width": 2000,
+      "height": 1500,
+      "alt": "2025 08 30 22"
+    },
+    {
+      "src": "/photos/street/2025-08-30-21.webp",
+      "thumb": "/photos/street/2025-08-30-21-thumb.webp",
+      "width": 1333,
+      "height": 2000,
+      "alt": "2025 08 30 21"
+    },
+    {
+      "src": "/photos/street/2025-08-30-20.webp",
+      "thumb": "/photos/street/2025-08-30-20-thumb.webp",
+      "width": 1333,
+      "height": 2000,
+      "alt": "2025 08 30 20"
+    },
+    {
+      "src": "/photos/street/2025-08-30-19.webp",
+      "thumb": "/photos/street/2025-08-30-19-thumb.webp",
+      "width": 2000,
+      "height": 1450,
+      "alt": "2025 08 30 19"
+    },
+    {
+      "src": "/photos/street/2025-08-30-18.webp",
+      "thumb": "/photos/street/2025-08-30-18-thumb.webp",
+      "width": 2000,
+      "height": 1333,
+      "alt": "2025 08 30 18"
+    },
+    {
+      "src": "/photos/street/2025-08-30-17.webp",
+      "thumb": "/photos/street/2025-08-30-17-thumb.webp",
+      "width": 2000,
+      "height": 1526,
+      "alt": "2025 08 30 17"
+    },
+    {
+      "src": "/photos/street/2025-08-30-16.webp",
+      "thumb": "/photos/street/2025-08-30-16-thumb.webp",
+      "width": 2000,
+      "height": 1333,
+      "alt": "2025 08 30 16"
+    },
+    {
+      "src": "/photos/street/2025-08-30-15.webp",
+      "thumb": "/photos/street/2025-08-30-15-thumb.webp",
+      "width": 2000,
+      "height": 1499,
+      "alt": "2025 08 30 15"
+    },
+    {
+      "src": "/photos/street/2025-08-30-14.webp",
+      "thumb": "/photos/street/2025-08-30-14-thumb.webp",
+      "width": 2000,
+      "height": 1769,
+      "alt": "2025 08 30 14"
+    },
+    {
+      "src": "/photos/street/2025-08-30-13.webp",
+      "thumb": "/photos/street/2025-08-30-13-thumb.webp",
+      "width": 2000,
+      "height": 1473,
+      "alt": "2025 08 30 13"
+    },
+    {
+      "src": "/photos/street/2025-08-30-12.webp",
+      "thumb": "/photos/street/2025-08-30-12-thumb.webp",
+      "width": 2000,
+      "height": 1383,
+      "alt": "2025 08 30 12"
+    },
+    {
+      "src": "/photos/street/2025-08-30-11.webp",
+      "thumb": "/photos/street/2025-08-30-11-thumb.webp",
+      "width": 2000,
+      "height": 985,
+      "alt": "2025 08 30 11"
+    },
+    {
+      "src": "/photos/street/2025-08-30-10.webp",
+      "thumb": "/photos/street/2025-08-30-10-thumb.webp",
+      "width": 1605,
+      "height": 2000,
+      "alt": "2025 08 30 10"
+    },
+    {
+      "src": "/photos/street/2025-08-30-09.webp",
+      "thumb": "/photos/street/2025-08-30-09-thumb.webp",
+      "width": 2000,
+      "height": 1269,
+      "alt": "2025 08 30 09"
+    },
+    {
+      "src": "/photos/street/2025-08-30-08.webp",
+      "thumb": "/photos/street/2025-08-30-08-thumb.webp",
+      "width": 1333,
+      "height": 2000,
+      "alt": "2025 08 30 08"
+    },
+    {
+      "src": "/photos/street/2025-08-30-07.webp",
+      "thumb": "/photos/street/2025-08-30-07-thumb.webp",
+      "width": 2000,
+      "height": 1333,
+      "alt": "2025 08 30 07"
+    },
+    {
+      "src": "/photos/street/2025-08-30-06.webp",
+      "thumb": "/photos/street/2025-08-30-06-thumb.webp",
+      "width": 2000,
+      "height": 1333,
+      "alt": "2025 08 30 06"
+    },
+    {
+      "src": "/photos/street/2025-08-30-05.webp",
+      "thumb": "/photos/street/2025-08-30-05-thumb.webp",
+      "width": 2000,
+      "height": 1333,
+      "alt": "2025 08 30 05"
+    },
+    {
+      "src": "/photos/street/2025-08-30-04.webp",
+      "thumb": "/photos/street/2025-08-30-04-thumb.webp",
+      "width": 2000,
+      "height": 1125,
+      "alt": "2025 08 30 04"
+    },
+    {
+      "src": "/photos/street/2025-08-30-03.webp",
+      "thumb": "/photos/street/2025-08-30-03-thumb.webp",
+      "width": 1333,
+      "height": 2000,
+      "alt": "2025 08 30 03"
+    },
+    {
+      "src": "/photos/street/2025-08-30-02.webp",
+      "thumb": "/photos/street/2025-08-30-02-thumb.webp",
+      "width": 2000,
+      "height": 1333,
+      "alt": "2025 08 30 02"
+    },
+    {
+      "src": "/photos/street/2025-08-30-01.webp",
+      "thumb": "/photos/street/2025-08-30-01-thumb.webp",
+      "width": 2000,
+      "height": 1333,
+      "alt": "2025 08 30 01"
+    }
+  ]
 }

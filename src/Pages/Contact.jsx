@@ -54,7 +54,7 @@ export default function Contact() {
     return (
       <div
         style={{ backgroundColor: theme.background }}
-        className="min-h-screen flex items-center justify-center py-20 transition-colors duration-500"
+        className="min-h-screen flex items-center justify-center py-12 md:py-10 md:py-12 transition-colors duration-500"
       >
         <div className="max-w-md mx-auto px-6 text-center">
           <div
@@ -98,9 +98,9 @@ export default function Contact() {
       style={{ backgroundColor: theme.background }}
       className="min-h-screen font-sans transition-colors duration-500"
     >
-      <section className="py-20 px-4 md:px-6">
+      <section className="py-12 md:py-10 md:py-12 px-4 md:px-6">
         <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-16">
+          <div className="text-center mb-8 md:mb-10">
             <Reveal>
               <h1 style={{ backgroundImage: theme.gradientH }} className="text-5xl md:text-7xl font-light mb-6 pb-2 bg-clip-text text-transparent">
                 Get in Touch
@@ -121,7 +121,7 @@ export default function Contact() {
               backgroundColor: theme.light,
               borderColor: theme.border
             }}
-            className="border p-8 md:p-12 rounded-xl mb-12 transition-colors duration-500"
+            className="border p-8 md:p-12 rounded-xl mb-6 md:mb-8 transition-colors duration-500"
           >
             <div className="grid md:grid-cols-2 gap-6 mb-6">
               <div>
@@ -227,7 +227,7 @@ export default function Contact() {
           </Reveal>
 
           {/* Contact Info + PayPal QR */}
-          <div className="grid md:grid-cols-4 gap-8 mb-12">
+          <div className="grid md:grid-cols-4 gap-8 mb-6 md:mb-8">
             <div
               style={{
                 backgroundColor: theme.light,

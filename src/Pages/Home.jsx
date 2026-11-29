@@ -50,7 +50,7 @@ export default function Home() {
       className="min-h-screen font-sans transition-colors duration-500"
     >
       {/* Hero Section */}
-      <section ref={heroRef} className="relative min-h-screen flex items-center pt-24 pb-20 px-4 md:px-6 overflow-hidden">
+      <section ref={heroRef} className="relative min-h-screen flex items-center pt-24 pb-12 px-4 md:px-6 overflow-hidden">
         {/* Animated background gradient */}
         <div ref={heroBlobsRef} className="absolute inset-0 opacity-20 will-change-transform">
           <div
@@ -103,7 +103,7 @@ export default function Home() {
 
           <p
             style={{ color: theme.textMuted }}
-            className="text-xl md:text-2xl mb-12 leading-relaxed max-w-3xl mx-auto transition-colors duration-500"
+            className="text-xl md:text-2xl mb-6 md:mb-8 leading-relaxed max-w-3xl mx-auto transition-colors duration-500"
           >
             Professional photography across five distinct styles. From sprawling landscapes to intimate portraits, macro mysteries to cosmic nightscapes, and the decisive moments of street life.
           </p>
@@ -152,7 +152,7 @@ export default function Home() {
 
       {/* Photography Styles - stacking full-screen panels */}
       <section style={{ backgroundColor: theme.background }}>
-        <Reveal className="text-center px-4 pt-24 pb-16">
+        <Reveal className="text-center px-4 pt-16 pb-8">
           <h2
             style={{ color: theme.text }}
             className="text-4xl md:text-6xl font-light mb-6 transition-colors duration-500"
@@ -216,10 +216,10 @@ export default function Home() {
       {/* Stats Section */}
       <section
         style={{ backgroundColor: theme.background }}
-        className="py-20 md:py-32 px-4 md:px-6 transition-colors duration-500"
+        className="py-12 md:py-12 md:py-10 md:py-12 px-4 md:px-6 transition-colors duration-500"
       >
         <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-8">
             <Reveal delay={0} className="text-center">
               <div
                 style={{
@@ -285,10 +285,10 @@ export default function Home() {
         style={{
           backgroundImage: `linear-gradient(to right, ${theme.primary}11, ${theme.secondary}11)`
         }}
-        className="py-20 md:py-32 px-4 md:px-6 transition-colors duration-500"
+        className="py-12 md:py-12 md:py-10 md:py-12 px-4 md:px-6 transition-colors duration-500"
       >
         <div className="max-w-6xl mx-auto">
-          <Reveal className="mb-16 text-center">
+          <Reveal className="mb-8 md:mb-10 text-center">
             <h2 style={{ color: theme.text }} className="text-4xl md:text-5xl font-light mb-6 transition-colors duration-500">
               Why SenPicta
             </h2>
@@ -382,7 +382,7 @@ export default function Home() {
       {/* CTA Section */}
       <section
         style={{ backgroundColor: theme.background }}
-        className="py-20 md:py-32 px-4 md:px-6 transition-colors duration-500"
+        className="py-12 md:py-12 md:py-10 md:py-12 px-4 md:px-6 transition-colors duration-500"
       >
         <Reveal className="max-w-4xl mx-auto text-center">
           <h2 style={{ color: theme.text }} className="text-4xl md:text-6xl font-light mb-6 transition-colors duration-500">
@@ -390,7 +390,7 @@ export default function Home() {
           </h2>
           <p
             style={{ color: theme.textMuted }}
-            className="text-xl mb-12 transition-colors duration-500"
+            className="text-xl mb-6 md:mb-8 transition-colors duration-500"
           >
             Whether you're looking for a portfolio session, event coverage, or licensing opportunities, let's create something extraordinary together.
           </p>

@@ -170,15 +170,15 @@ export default function Layout({ children, currentPageName }) {
           backgroundColor: theme.light,
           borderTopColor: theme.border
         }}
-        className="border-t py-16 md:py-24 mt-20 transition-colors duration-500"
+        className="border-t py-10 md:py-14 mt-0 transition-colors duration-500"
       >
         <div className="max-w-7xl mx-auto px-4 md:px-6">
           {/* Footer Content Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+          <div className="grid grid-cols-2 md:grid-cols-[1.8fr_1fr_1fr_1fr] gap-x-6 gap-y-8 mb-6 md:mb-8">
             {/* Brand Story */}
-            <div className="md:col-span-1">
-              <div className="flex items-center space-x-3 mb-6">
-                <GradientLogo className="w-20 h-20" hover={false} />
+            <div className="col-span-2 md:col-span-1">
+              <div className="flex items-center space-x-3 mb-3">
+                <GradientLogo className="w-14 h-14" hover={false} />
                 <BrandName />
               </div>
               <p style={{ color: theme.textMuted }} className="text-sm leading-relaxed">
@@ -188,10 +188,10 @@ export default function Layout({ children, currentPageName }) {
 
             {/* Photography Styles */}
             <div>
-              <h3 style={{ color: theme.text }} className="text-sm font-semibold mb-6 uppercase tracking-wider">
+              <h3 style={{ color: theme.text }} className="text-sm font-semibold mb-3 uppercase tracking-wider">
                 Our Styles
               </h3>
-              <ul className="space-y-3 text-sm">
+              <ul className="space-y-1.5 text-sm">
                 <li>
                   <Link to={`/portfolio?style=landscape`} style={{ color: theme.textMuted }} className="hover:opacity-70 transition-opacity">
                     Landscape
@@ -222,10 +222,10 @@ export default function Layout({ children, currentPageName }) {
 
             {/* Quick Links */}
             <div>
-              <h3 style={{ color: theme.text }} className="text-sm font-semibold mb-6 uppercase tracking-wider">
+              <h3 style={{ color: theme.text }} className="text-sm font-semibold mb-3 uppercase tracking-wider">
                 Navigate
               </h3>
-              <ul className="space-y-3 text-sm">
+              <ul className="space-y-1.5 text-sm">
                 <li>
                   <Link to={createPageUrl("Home")} style={{ color: theme.textMuted }} className="inline-flex items-center group hover:opacity-70 transition-opacity">
                     Home
@@ -255,10 +255,10 @@ export default function Layout({ children, currentPageName }) {
 
             {/* Connect */}
             <div>
-              <h3 style={{ color: theme.text }} className="text-sm font-semibold mb-6 uppercase tracking-wider">
+              <h3 style={{ color: theme.text }} className="text-sm font-semibold mb-3 uppercase tracking-wider">
                 Connect
               </h3>
-              <div className="flex flex-col space-y-3 text-sm">
+              <div className="flex flex-col space-y-1.5 text-sm">
                 <a href="https://www.instagram.com/senpicta.visuals/" target="_blank" rel="noopener noreferrer" style={{ color: theme.textMuted }} className="inline-flex items-center group hover:opacity-70 transition-opacity">
                   Instagram
                   <ArrowUpRight className="w-3 h-3 ml-1 opacity-0 group-hover:opacity-100 transition-opacity" />
