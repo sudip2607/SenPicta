@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Mail, CheckCircle, Phone, MapPin, Coffee, QrCode } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
+import { Reveal } from "../components/ScrollFX";
 
 export default function Contact() {
   const { theme } = useTheme();
@@ -100,15 +101,20 @@ export default function Contact() {
       <section className="py-20 px-4 md:px-6">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-16">
-            <h1 style={{ color: theme.text }} className="text-5xl md:text-6xl font-light mb-6 transition-colors duration-500">
-              Get in Touch
-            </h1>
-            <p style={{ color: theme.textMuted }} className="text-lg transition-colors duration-500">
-              Let's discuss your project and create something amazing together.
-            </p>
+            <Reveal>
+              <h1 style={{ backgroundImage: theme.gradientH }} className="text-5xl md:text-7xl font-light mb-6 pb-2 bg-clip-text text-transparent">
+                Get in Touch
+              </h1>
+            </Reveal>
+            <Reveal delay={150}>
+              <p style={{ color: theme.textMuted }} className="text-lg transition-colors duration-500">
+                Let's discuss your project and create something amazing together.
+              </p>
+            </Reveal>
           </div>
 
           {/* Contact Form */}
+          <Reveal delay={200}>
           <form
             onSubmit={handleSubmit}
             style={{
@@ -218,6 +224,7 @@ export default function Contact() {
               {isSubmitting ? "Sending..." : "Send Message"}
             </button>
           </form>
+          </Reveal>
 
           {/* Contact Info + PayPal QR */}
           <div className="grid md:grid-cols-4 gap-8 mb-12">

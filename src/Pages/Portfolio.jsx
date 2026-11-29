@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { ChevronRight, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useTheme } from "../contexts/ThemeContext";
+import { Reveal } from "../components/ScrollFX";
 
 export default function Portfolio() {
   const { theme } = useTheme();
@@ -67,7 +68,7 @@ export default function Portfolio() {
         className="relative py-16 md:py-24 px-4 md:px-6 overflow-hidden border-b transition-colors duration-500"
       >
         <div className="max-w-6xl mx-auto">
-          <div className="mb-12">
+          <Reveal className="mb-12">
             <div
               style={{
                 backgroundColor: `${theme.primary}11`,
@@ -81,8 +82,8 @@ export default function Portfolio() {
               </span>
             </div>
             <h1
-              style={{ color: theme.text }}
-              className="text-5xl md:text-7xl font-light mb-6 leading-tight transition-colors duration-500"
+              style={{ backgroundImage: theme.gradientH }}
+              className="text-5xl md:text-7xl font-light mb-6 pb-2 leading-tight bg-clip-text text-transparent"
             >
               Photography Styles
             </h1>
@@ -92,7 +93,7 @@ export default function Portfolio() {
             >
               Each lens tells a different story. Explore five distinct photographic styles, each capturing a unique perspective on the world around us.
             </p>
-          </div>
+          </Reveal>
 
           {/* Total Stats */}
           <div className="grid grid-cols-2 md:grid-cols-3 gap-6 md:gap-8">
@@ -101,8 +102,8 @@ export default function Portfolio() {
               { value: "5", label: "Distinct Styles" },
               { value: "2024", label: "Year Founded" }
             ].map((stat, i) => (
+              <Reveal key={i} delay={i * 150}>
               <div
-                key={i}
                 style={{
                   backgroundColor: theme.background,
                   borderColor: theme.border
@@ -116,6 +117,7 @@ export default function Portfolio() {
                   {stat.label}
                 </p>
               </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -163,7 +165,7 @@ export default function Portfolio() {
       >
         <div className="max-w-6xl mx-auto">
           {/* Style Header */}
-          <div className="mb-16">
+          <Reveal key={activeStyle} className="mb-16">
             <div className="flex items-center space-x-4 mb-6">
               <div
                 style={{
@@ -269,10 +271,10 @@ export default function Portfolio() {
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Gallery Placeholder */}
-          <div className="mb-16">
+          <Reveal key={`g-${activeStyle}`} className="mb-16">
             <h3 style={{ color: theme.text }} className="text-2xl font-light mb-8 transition-colors duration-500">
               Featured Works
             </h3>
@@ -304,7 +306,7 @@ export default function Portfolio() {
                 Your collection of {selectedStyle.images} {selectedStyle.name.toLowerCase()} photographs will appear here.
               </p>
             </div>
-          </div>
+          </Reveal>
 
           {/* Call to Action */}
           <div
@@ -345,12 +347,14 @@ export default function Portfolio() {
         className="py-16 md:py-24 px-4 md:px-6 transition-colors duration-500"
       >
         <div className="max-w-6xl mx-auto">
+          <Reveal>
           <h2
             style={{ color: theme.text }}
             className="text-3xl font-light mb-12 text-center transition-colors duration-500"
           >
             Explore Other Styles
           </h2>
+          </Reveal>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {allStyles
               .filter(([key]) => key !== activeStyle)

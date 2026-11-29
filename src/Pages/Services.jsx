@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Camera, Users, Compass, Sparkles } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
+import { Reveal } from "../components/ScrollFX";
 
 export default function Services() {
   const { theme } = useTheme();
@@ -43,15 +44,19 @@ export default function Services() {
         className="border-b py-20 transition-colors duration-500"
       >
         <div className="max-w-4xl mx-auto px-4 md:px-6">
-          <h1
-            style={{ color: theme.text }}
-            className="text-5xl md:text-6xl font-light mb-6 transition-colors duration-500"
-          >
-            Services
-          </h1>
-          <p style={{ color: theme.textMuted }} className="text-lg transition-colors duration-500">
-            Professional photography tailored to your needs and vision
-          </p>
+          <Reveal>
+            <h1
+              style={{ backgroundImage: theme.gradientH }}
+              className="text-5xl md:text-7xl font-light mb-6 pb-2 bg-clip-text text-transparent"
+            >
+              Services
+            </h1>
+          </Reveal>
+          <Reveal delay={150}>
+            <p style={{ color: theme.textMuted }} className="text-lg transition-colors duration-500">
+              Professional photography tailored to your needs and vision
+            </p>
+          </Reveal>
         </div>
       </section>
 
@@ -63,13 +68,13 @@ export default function Services() {
         <div className="max-w-6xl mx-auto px-4 md:px-6">
           <div className="grid md:grid-cols-2 gap-8">
             {services.map((service, index) => (
+              <Reveal key={index} delay={(index % 2) * 150}>
               <div
-                key={index}
                 style={{
                   backgroundColor: theme.light,
                   borderColor: theme.border
                 }}
-                className="border p-8 rounded-xl hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
+                className="h-full border p-8 rounded-xl hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
               >
                 <div
                   style={{
@@ -90,6 +95,7 @@ export default function Services() {
                   {service.description}
                 </p>
               </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -103,7 +109,7 @@ export default function Services() {
         }}
         className="border-t py-20 transition-colors duration-500"
       >
-        <div className="max-w-4xl mx-auto px-4 md:px-6 text-center">
+        <Reveal className="max-w-4xl mx-auto px-4 md:px-6 text-center">
           <h2
             style={{ color: theme.text }}
             className="text-3xl font-light mb-6 transition-colors duration-500"
@@ -124,7 +130,7 @@ export default function Services() {
               <ArrowRight className="w-5 h-5" />
             </button>
           </Link>
-        </div>
+        </Reveal>
       </section>
     </div>
   );
