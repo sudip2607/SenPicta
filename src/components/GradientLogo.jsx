@@ -22,13 +22,51 @@ export default function GradientLogo({ className = 'w-10 h-10', hover = false })
         </linearGradient>
       </defs>
 
-      {/* Artistic brush stroke circle - irregular path for hand-drawn feel */}
+      {/* Artistic brush stroke outline - irregular wavy edges */}
       <path
-        d="M 100,20 Q 160,15 165,65 Q 170,100 165,135 Q 160,185 100,180 Q 40,185 35,135 Q 30,100 35,65 Q 40,15 100,20"
+        d="M 50,30 Q 55,25 65,22 Q 80,18 100,15 Q 120,18 135,22 Q 145,25 150,30 
+           Q 160,45 165,65 Q 168,85 170,100 Q 168,115 165,135 
+           Q 160,155 150,170 Q 145,175 135,178 Q 120,182 100,185 Q 80,182 65,178 
+           Q 55,175 50,170 Q 40,155 35,135 Q 32,115 30,100 Q 32,85 35,65 Q 40,45 50,30 Z"
         fill={`url(#logo-grad-${theme.name})`}
         stroke={`url(#logo-grad-${theme.name})`}
-        strokeWidth="2"
-        opacity="1"
+        strokeWidth="1"
+      />
+
+      {/* Rough brush stroke edges for top-left */}
+      <path
+        d="M 55,28 Q 52,32 54,36 Q 56,32 60,30"
+        fill="none"
+        stroke={`url(#logo-grad-${theme.name})`}
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+
+      {/* Rough brush stroke edges for top-right */}
+      <path
+        d="M 145,28 Q 148,32 146,36 Q 144,32 140,30"
+        fill="none"
+        stroke={`url(#logo-grad-${theme.name})`}
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+
+      {/* Rough brush stroke edges for bottom-left */}
+      <path
+        d="M 45,170 Q 42,165 44,160 Q 46,165 50,168"
+        fill="none"
+        stroke={`url(#logo-grad-${theme.name})`}
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+
+      {/* Rough brush stroke edges for bottom-right */}
+      <path
+        d="M 155,170 Q 158,165 156,160 Q 154,165 150,168"
+        fill="none"
+        stroke={`url(#logo-grad-${theme.name})`}
+        strokeWidth="1.5"
+        strokeLinecap="round"
       />
 
       {/* Camera icon - aperture */}
