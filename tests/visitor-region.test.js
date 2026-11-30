@@ -15,8 +15,11 @@ function request(method, country) {
 
 test("selects India only for visitors in India", () => {
   assert.equal(request("GET", "IN").body.region, "india");
+  assert.equal(request("GET", "IN").body.country, "IN");
   assert.equal(request("GET", "US").body.region, "us");
+  assert.equal(request("GET", "US").body.country, "US");
   assert.equal(request("GET", undefined).body.region, "us");
+  assert.equal(request("GET", undefined).body.country, null);
   assert.equal(request("GET", "IN").headers["Cache-Control"], "no-store");
 });
 
