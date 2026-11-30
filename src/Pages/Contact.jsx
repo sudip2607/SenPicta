@@ -221,7 +221,7 @@ export default function Contact() {
             <div className="mb-6 flex justify-center">
               <HCaptcha
                 ref={captchaRef}
-                sitekey={import.meta.env.VITE_HCAPTCHA_SITE_KEY}
+                sitekey={import.meta.env.VITE_HCAPTCHA_SITE_KEY || "7038b8b2-ad82-43ac-b780-6ee0ceeeb244"}
                 onVerify={setCaptchaToken}
                 onExpire={() => setCaptchaToken("")}
               />
