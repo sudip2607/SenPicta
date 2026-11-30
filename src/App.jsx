@@ -9,6 +9,7 @@ import Services from "./Pages/Services";
 import Contact from "./Pages/Contact";
 import ScrollToTop from "./Pages/ScrollToTop";
 import { ContactProvider } from "./contexts/ContactContext";
+import PhotoOfferProvider from "./components/PhotoOfferProvider";
 
 const pageNames = {
   Home: "Home",
@@ -22,6 +23,7 @@ function App() {
   return (
     <ContactProvider>
     <BrowserRouter>
+      <PhotoOfferProvider>
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<Layout currentPageName={pageNames.Home}><Home /></Layout>} />
@@ -30,6 +32,7 @@ function App() {
         <Route path="/services" element={<Layout currentPageName={pageNames.Services}><Services /></Layout>} />
         <Route path="/contact" element={<Layout currentPageName={pageNames.Contact}><Contact /></Layout>} />
       </Routes>
+      </PhotoOfferProvider>
     </BrowserRouter>
     </ContactProvider>
   );

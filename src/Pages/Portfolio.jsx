@@ -304,7 +304,7 @@ export default function Portfolio() {
               </h3>
             </Reveal>
             {photos.length > 0 ? (
-              <PhotoGallery photos={photos} />
+              <PhotoGallery photos={photos} allowOffers={activeStyle !== "portrait"} />
             ) : (
               <div
                 style={{

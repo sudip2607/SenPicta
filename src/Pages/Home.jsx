@@ -5,9 +5,11 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Sparkles, Camera, Zap, Eye } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
 import { Reveal, CountUp, useScrollProgress } from "../components/ScrollFX";
+import { usePhotoOffer } from "../contexts/photoOffer";
 
 export default function Home() {
   const { theme } = useTheme();
+  const openOffer = usePhotoOffer();
   const heroRef = useRef(null);
   const heroContentRef = useRef(null);
   const heroBlobsRef = useRef(null);
@@ -167,6 +169,13 @@ export default function Home() {
                   onFocus={(e) => {
                     if (e.currentTarget.matches(":focus-visible")) setActiveIdx(index);
                   }}
+                  onContextMenu={(e) => {
+                    if (cover) {
+                      e.preventDefault();
+                      if (style.slug !== "portrait") openOffer(cover);
+                    }
+                  }}
+                  onDragStart={(e) => e.preventDefault()}
                   onClick={(e) => {
                     if (!active && window.matchMedia("(hover: none)").matches) {
                       e.preventDefault();
@@ -185,6 +194,7 @@ export default function Home() {
                       src={cover.src}
                       alt={cover.alt}
                       loading="lazy"
+                      draggable="false"
                       className={`absolute inset-0 w-full h-full object-cover transition-all duration-[1400ms] ease-out ${
                         active ? "scale-110 opacity-100" : "scale-100 opacity-70 grayscale"
                       }`}

@@ -4,10 +4,14 @@ import { Mail, CheckCircle, Phone, MapPin, Coffee, QrCode } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
 import { Reveal } from "../components/ScrollFX";
 import { useContact } from "../contexts/contact";
+import { useLocation, useNavigate } from "react-router-dom";
 
 export default function Contact() {
   const { theme } = useTheme();
   const contact = useContact();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const photoOffer = location.state?.photoOffer;
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -38,13 +42,17 @@ export default function Contact() {
     }
 
     try {
+      const message = photoOffer
+        ? `Paid download offer\nPhoto: https://www.senpicta.in${photoOffer.src}\nPhoto name: ${photoOffer.alt}\nOffer: ${photoOffer.currency} ${photoOffer.amount}${formData.message.trim() ? `\n\nAdditional details:\n${formData.message.trim()}` : ""}`
+        : formData.message;
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...formData, website, captchaToken }),
+        body: JSON.stringify({ ...formData, message, website, captchaToken }),
       });
 
       if (response.ok) {
+        setCaptchaToken("");
         setIsSubmitted(true);
       } else {
         const data = await response.json().catch(() => ({}));
@@ -86,6 +94,7 @@ export default function Contact() {
           <button
             onClick={() => {
               setIsSubmitted(false);
+              if (photoOffer) navigate("/contact", { replace: true, state: null });
               setFormData({
                 name: "",
                 email: "",
@@ -115,12 +124,12 @@ export default function Contact() {
           <div className="text-center mb-8 md:mb-10">
             <Reveal>
               <h1 style={{ backgroundImage: theme.gradientH }} className="text-5xl md:text-7xl font-light mb-6 pb-2 bg-clip-text text-transparent">
-                Get in Touch
+                {photoOffer ? "Send Your Offer" : "Get in Touch"}
               </h1>
             </Reveal>
             <Reveal delay={150}>
               <p style={{ color: theme.textMuted }} className="text-lg transition-colors duration-500">
-                Let's discuss your project and create something amazing together.
+                {photoOffer ? "Share your contact details and I’ll review your offer personally." : "Let's discuss your project and create something amazing together."}
               </p>
             </Reveal>
           </div>
@@ -135,6 +144,14 @@ export default function Contact() {
             }}
             className="border p-8 md:p-12 rounded-xl mb-6 md:mb-8 transition-colors duration-500"
           >
+            {photoOffer && (
+              <div style={{ backgroundColor: theme.background, borderColor: theme.border }} className="border rounded-xl p-4 mb-6">
+                <p style={{ color: theme.primary }} className="text-xs font-semibold uppercase tracking-widest mb-2">Paid download request</p>
+                <p style={{ color: theme.text }} className="font-medium break-words">{photoOffer.alt}</p>
+                <p style={{ color: theme.textMuted }} className="text-sm mt-1">Your offer: {photoOffer.currency} {photoOffer.amount}</p>
+                <p style={{ color: theme.textMuted }} className="text-sm mt-2">No payment is taken now. I’ll contact you after reviewing your request.</p>
+              </div>
+            )}
             <div className="grid md:grid-cols-2 gap-6 mb-6">
               <div>
                 <label style={{ color: theme.text }} className="block font-medium mb-2 transition-colors duration-500">
@@ -194,19 +211,19 @@ export default function Contact() {
 
             <div className="mb-8">
               <label style={{ color: theme.text }} className="block font-medium mb-2 transition-colors duration-500">
-                Message
+                {photoOffer ? "Additional details (Optional)" : "Message"}
               </label>
               <textarea
                 value={formData.message}
                 onChange={(e) => handleInputChange("message", e.target.value)}
-                required
+                required={!photoOffer}
                 style={{
                   borderColor: theme.border,
                   color: theme.text,
                   backgroundColor: theme.background
                 }}
                 className="w-full px-4 py-2 border rounded focus:outline-none transition-colors duration-500"
-                placeholder="Tell me about your project..."
+                placeholder={photoOffer ? "Tell me about your intended print or use..." : "Tell me about your project..."}
                 rows={6}
               />
             </div>
@@ -253,7 +270,7 @@ export default function Contact() {
               }}
               className="w-full text-white hover:shadow-lg disabled:opacity-50 py-3 font-medium rounded-lg transition-all duration-300 cursor-pointer"
             >
-              {isSubmitting ? "Sending..." : "Send Message"}
+              {isSubmitting ? "Sending..." : photoOffer ? "Send Offer" : "Send Message"}
             </button>
           </form>
           </Reveal>
