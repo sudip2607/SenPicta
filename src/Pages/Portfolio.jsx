@@ -100,7 +100,7 @@ export default function Portfolio() {
             >
               <Sparkles className="w-4 h-4" style={{ color: theme.primary }} />
               <span style={{ color: theme.primary }} className="text-sm font-medium">
-                Our Visual Journey
+                My Visual Journey
               </span>
             </div>
             <h1

@@ -1,5 +1,15 @@
 # 🚀 VERCEL DEPLOYMENT GUIDE - Launch Your Website
 
+## Contact details by visitor country
+
+The `/api/visitor-region` function uses Vercel's IP country header to select
+Kolkata and the India phone number for visitors in India, and New Jersey and
+the US number for other visitors. If the country cannot be determined, the US
+details are shown. IP location is approximate and can be affected by VPNs.
+The response is not cached. Contact details are configured in
+`src/contexts/contact.js`; the form's notification recipient is configured
+separately in Formspree.
+
 **Status:** Ready for deployment  
 **Timeline:** 15-30 minutes to go live  
 **Difficulty:** Very easy - mostly automated!

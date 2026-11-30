@@ -3,9 +3,11 @@ import HCaptcha from "@hcaptcha/react-hcaptcha";
 import { Mail, CheckCircle, Phone, MapPin, Coffee, QrCode } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
 import { Reveal } from "../components/ScrollFX";
+import { useContact } from "../contexts/contact";
 
 export default function Contact() {
   const { theme } = useTheme();
+  const contact = useContact();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -276,11 +278,11 @@ export default function Contact() {
                 Email
               </p>
               <a
-                href="mailto:sudip2607@icloud.com"
+                href="mailto:sudip@senpicta.in"
                 style={{ color: theme.textMuted }}
                 className="hover:opacity-70 transition-opacity text-sm md:text-base break-all"
               >
-                sudip2607@icloud.com
+                sudip@senpicta.in
               </a>
             </div>
 
@@ -304,11 +306,11 @@ export default function Contact() {
                 Phone
               </p>
               <a
-                href="tel:+17322733347"
+                href={contact.phoneHref}
                 style={{ color: theme.textMuted }}
                 className="hover:opacity-70 transition-opacity"
               >
-                (732) 273-3347
+                {contact.phone}
               </a>
             </div>
 
@@ -332,7 +334,7 @@ export default function Contact() {
                 Location
               </p>
               <p style={{ color: theme.textMuted }} className="transition-colors duration-500">
-                Maryland, USA
+                {contact.location}
               </p>
             </div>
 

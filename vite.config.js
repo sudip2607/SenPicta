@@ -18,6 +18,12 @@ function localApi() {
         const { default: handler } = await server.ssrLoadModule('/api/contact.js');
         await handler(req, res);
       });
+      server.middlewares.use('/api/visitor-region', async (req, res) => {
+        res.status = (code) => { res.statusCode = code; return res; };
+        res.json = (obj) => { res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(obj)); };
+        const { default: handler } = await server.ssrLoadModule('/api/visitor-region.js');
+        await handler(req, res);
+      });
     }
   };
 }

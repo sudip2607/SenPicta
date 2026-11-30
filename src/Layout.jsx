@@ -7,11 +7,13 @@ import ThemeSwitcher from "./components/ThemeSwitcher";
 import GradientLogo from "./components/GradientLogo";
 import BrandName from "./components/BrandName";
 import { useTheme } from "./contexts/ThemeContext";
+import { useContact } from "./contexts/contact";
 
 export default function Layout({ children, currentPageName }) {
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const { theme } = useTheme();
+  const contact = useContact();
 
   const navigationItems = [
     { name: "Home", path: createPageUrl("Home") },
@@ -90,7 +92,7 @@ export default function Layout({ children, currentPageName }) {
                   <Facebook className="w-5 h-5" />
                 </a>
                 <a
-                  href="mailto:sudip2607@icloud.com"
+                  href="mailto:sudip@senpicta.in"
                   style={{ color: theme.textMuted }}
                   className="hover:opacity-70 transition-opacity"
                 >
@@ -146,7 +148,7 @@ export default function Layout({ children, currentPageName }) {
                   <a href="https://www.facebook.com/ctrl.o" target="_blank" rel="noopener noreferrer" style={{ color: theme.textMuted }} className="hover:opacity-70 transition-opacity">
                     <Facebook className="w-6 h-6" />
                   </a>
-                  <a href="mailto:sudip2607@icloud.com" style={{ color: theme.textMuted }} className="hover:opacity-70 transition-opacity">
+                  <a href="mailto:sudip@senpicta.in" style={{ color: theme.textMuted }} className="hover:opacity-70 transition-opacity">
                     <Mail className="w-6 h-6" />
                   </a>
                 </div>
@@ -189,7 +191,7 @@ export default function Layout({ children, currentPageName }) {
             {/* Photography Styles */}
             <div>
               <h3 style={{ color: theme.text }} className="text-sm font-semibold mb-3 uppercase tracking-wider">
-                Our Styles
+                My Styles
               </h3>
               <ul className="space-y-1.5 text-sm">
                 <li>
@@ -263,11 +265,11 @@ export default function Layout({ children, currentPageName }) {
                   Instagram
                   <ArrowUpRight className="w-3 h-3 ml-1 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </a>
-                <a href="mailto:sudip2607@icloud.com" style={{ color: theme.textMuted }} className="inline-flex items-center group hover:opacity-70 transition-opacity">
+                <a href="mailto:sudip@senpicta.in" style={{ color: theme.textMuted }} className="inline-flex items-center group hover:opacity-70 transition-opacity">
                   Email
                   <ArrowUpRight className="w-3 h-3 ml-1 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </a>
-                <a href="tel:+17322733347" style={{ color: theme.textMuted }} className="inline-flex items-center group hover:opacity-70 transition-opacity">
+                <a href={contact.phoneHref} style={{ color: theme.textMuted }} className="inline-flex items-center group hover:opacity-70 transition-opacity">
                   Call
                   <ArrowUpRight className="w-3 h-3 ml-1 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </a>
@@ -288,10 +290,10 @@ export default function Layout({ children, currentPageName }) {
                 <a href="https://www.facebook.com/ctrl.o" target="_blank" rel="noopener noreferrer" style={{ color: theme.textMuted }} className="hover:opacity-70 transition-opacity">
                   <Facebook className="w-4 h-4" />
                 </a>
-                <a href="mailto:sudip2607@icloud.com" style={{ color: theme.textMuted }} className="hover:opacity-70 transition-opacity">
+                <a href="mailto:sudip@senpicta.in" style={{ color: theme.textMuted }} className="hover:opacity-70 transition-opacity">
                   <Mail className="w-4 h-4" />
                 </a>
-                <a href="tel:+17322733347" style={{ color: theme.textMuted }} className="hover:opacity-70 transition-opacity">
+                <a href={contact.phoneHref} style={{ color: theme.textMuted }} className="hover:opacity-70 transition-opacity">
                   <Phone className="w-4 h-4" />
                 </a>
               </div>
