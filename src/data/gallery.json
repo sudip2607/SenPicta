@@ -64,6 +64,20 @@
       "alt": "2025 08 31 01"
     },
     {
+      "src": "/photos/landscape/2025-08-30-victoria1.webp",
+      "thumb": "/photos/landscape/2025-08-30-victoria1-thumb.webp",
+      "width": 1333,
+      "height": 2000,
+      "alt": "2025 08 30 Victoria1"
+    },
+    {
+      "src": "/photos/landscape/2025-08-30-victoria.webp",
+      "thumb": "/photos/landscape/2025-08-30-victoria-thumb.webp",
+      "width": 2000,
+      "height": 1333,
+      "alt": "2025 08 30 Victoria"
+    },
+    {
       "src": "/photos/landscape/2024-06-13-05.webp",
       "thumb": "/photos/landscape/2024-06-13-05-thumb.webp",
       "width": 2000,
@@ -393,6 +407,34 @@
       "alt": "2020 02 13 Nature 01"
     },
     {
+      "src": "/photos/landscape/2017-08-15-spiti.webp",
+      "thumb": "/photos/landscape/2017-08-15-spiti-thumb.webp",
+      "width": 2000,
+      "height": 749,
+      "alt": "2017 08 15 Spiti"
+    },
+    {
+      "src": "/photos/landscape/2017-08-13-spiti2.webp",
+      "thumb": "/photos/landscape/2017-08-13-spiti2-thumb.webp",
+      "width": 2000,
+      "height": 1333,
+      "alt": "2017 08 13 Spiti2"
+    },
+    {
+      "src": "/photos/landscape/2017-08-13-spiti1.webp",
+      "thumb": "/photos/landscape/2017-08-13-spiti1-thumb.webp",
+      "width": 1383,
+      "height": 2000,
+      "alt": "2017 08 13 Spiti1"
+    },
+    {
+      "src": "/photos/landscape/2017-08-13-spiti.webp",
+      "thumb": "/photos/landscape/2017-08-13-spiti-thumb.webp",
+      "width": 2000,
+      "height": 1333,
+      "alt": "2017 08 13 Spiti"
+    },
+    {
       "src": "/photos/landscape/2017-08-12-spiti-09.webp",
       "thumb": "/photos/landscape/2017-08-12-spiti-09-thumb.webp",
       "width": 1333,
@@ -519,6 +561,13 @@
       "width": 1335,
       "height": 2000,
       "alt": "2021 10 23 01"
+    },
+    {
+      "src": "/photos/portrait/2021-10-16-shea.webp",
+      "thumb": "/photos/portrait/2021-10-16-shea-thumb.webp",
+      "width": 2000,
+      "height": 1293,
+      "alt": "2021 10 16 Shea"
     },
     {
       "src": "/photos/portrait/2021-10-10-shea-01.webp",
