@@ -40,7 +40,7 @@ export default function Home() {
       className="min-h-screen font-sans transition-colors duration-500"
     >
       {/* Hero Section */}
-      <section ref={heroRef} className="relative min-h-screen flex items-center pt-24 pb-20 sm:pb-16 px-4 md:px-6 overflow-hidden">
+      <section ref={heroRef} className="relative min-h-screen flex items-center pt-20 pb-20 sm:pb-16 px-3 sm:px-6 overflow-hidden">
         {/* Animated background gradient */}
         <div ref={heroBlobsRef} className="absolute inset-0 opacity-20 will-change-transform">
           <div
@@ -57,17 +57,17 @@ export default function Home() {
           ></div>
         </div>
 
-        <div ref={heroContentRef} className="relative max-w-5xl mx-auto text-center will-change-transform">
+        <div ref={heroContentRef} className="relative max-w-[980px] mx-auto text-center will-change-transform px-1 sm:px-0">
           <Reveal delay={0} y={20}>
           <div
             style={{
               backgroundColor: `${theme.primary}11`,
               borderColor: theme.primary
             }}
-            className="inline-flex items-center space-x-2 mb-6 px-4 py-2 border rounded-full"
+            className="inline-flex items-center space-x-2 mb-4 sm:mb-6 px-3 sm:px-4 py-2 border rounded-full"
           >
             <Sparkles className="w-4 h-4" style={{ color: theme.primary }} />
-            <span style={{ color: theme.primary }} className="text-sm font-medium">
+            <span style={{ color: theme.primary }} className="text-xs sm:text-sm font-medium">
               Welcome to SenPicta
             </span>
           </div>
@@ -76,16 +76,19 @@ export default function Home() {
           <Reveal delay={150} y={50}>
           <h1
             style={{ color: theme.text }}
-            className="text-6xl md:text-7xl lg:text-8xl font-light mb-6 leading-tight tracking-tight transition-colors duration-500"
+            className="text-[3.1rem] leading-[0.92] sm:text-6xl md:text-7xl lg:text-[8rem] font-light mb-4 sm:mb-6 tracking-tight transition-colors duration-500"
           >
-            Where Every Moment Becomes
-            <span
-              style={{
-                backgroundImage: theme.gradientH
-              }}
-              className="bg-clip-text text-transparent ml-3"
-            >
-              A Story
+            <span className="block">Where Every Moment</span>
+            <span className="block">
+              <span className="mr-2 sm:mr-3">Becomes</span>
+              <span
+                style={{
+                  backgroundImage: theme.gradientH
+                }}
+                className="bg-clip-text text-transparent"
+              >
+                A Story
+              </span>
             </span>
           </h1>
           </Reveal>
@@ -93,35 +96,35 @@ export default function Home() {
 
           <p
             style={{ color: theme.textMuted }}
-            className="text-xl md:text-2xl mb-6 md:mb-8 leading-relaxed max-w-3xl mx-auto transition-colors duration-500"
+            className="text-lg sm:text-xl md:text-2xl mb-6 md:mb-8 leading-[1.3] sm:leading-relaxed max-w-3xl mx-auto transition-colors duration-500"
           >
             Professional photography across five distinct styles. From sprawling landscapes to intimate portraits, macro mysteries to cosmic nightscapes, and the decisive moments of street life.
           </p>
           </Reveal>
 
           <Reveal delay={500} y={30}>
-          <div className="flex flex-row flex-wrap gap-3 justify-center items-stretch sm:items-center">
-            <Link to="/portfolio" className="w-full max-w-[260px] sm:w-auto sm:max-w-none flex-1 sm:flex-none">
+          <div className="flex flex-row justify-center items-center gap-3 mt-2 sm:gap-4">
+            <Link to="/portfolio" className="w-[45vw] max-w-[260px] sm:w-auto sm:max-w-none shrink-0">
               <button
                 style={{
                   backgroundImage: theme.gradientH
                 }}
-                className="inline-flex w-full items-center justify-center space-x-2 px-6 sm:px-8 py-4 text-white rounded-lg font-medium hover:shadow-2xl hover:scale-110 hover:-translate-y-1 transition-all duration-300 cursor-pointer"
+                className="inline-flex w-full items-center justify-center space-x-2 px-3 sm:px-8 py-3 sm:py-4 text-sm sm:text-base text-white rounded-lg font-medium hover:shadow-2xl hover:scale-105 transition-all duration-300 cursor-pointer"
               >
                 <span>Explore Portfolio</span>
-                <ArrowRight className="w-5 h-5" />
+                <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
               </button>
             </Link>
-            <Link to="/contact" className="w-full max-w-[260px] sm:w-auto sm:max-w-none flex-1 sm:flex-none">
+            <Link to="/contact" className="w-[45vw] max-w-[260px] sm:w-auto sm:max-w-none shrink-0">
               <button
                 style={{
                   borderColor: theme.primary,
                   color: theme.text
                 }}
-                className="inline-flex w-full items-center justify-center space-x-2 px-6 sm:px-8 py-4 border-2 rounded-lg font-medium hover:shadow-lg hover:scale-105 transition-all duration-300"
+                className="inline-flex w-full items-center justify-center space-x-2 px-3 sm:px-8 py-3 sm:py-4 border-2 rounded-lg font-medium hover:shadow-lg hover:scale-105 transition-all duration-300"
               >
                 <span>Get in Touch</span>
-                <ArrowRight className="w-5 h-5" />
+                <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
               </button>
             </Link>
           </div>
@@ -130,7 +133,7 @@ export default function Home() {
 
         <div
           style={{ color: theme.textMuted }}
-          className="absolute bottom-5 sm:bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center text-[10px] sm:text-xs tracking-[0.25em] sm:tracking-[0.3em] uppercase pointer-events-none"
+          className="absolute bottom-5 sm:bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center text-[9px] sm:text-xs tracking-[0.22em] sm:tracking-[0.3em] uppercase pointer-events-none"
         >
           <span>Scroll</span>
           <span
