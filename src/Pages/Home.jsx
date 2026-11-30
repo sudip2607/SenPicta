@@ -161,8 +161,12 @@ export default function Home() {
                 <Link
                   key={style.name}
                   to={`/portfolio?style=${style.slug}`}
-                  onMouseEnter={() => setActiveIdx(index)}
-                  onFocus={() => setActiveIdx(index)}
+                  onMouseEnter={() => {
+                    if (!window.matchMedia("(hover: none)").matches) setActiveIdx(index);
+                  }}
+                  onFocus={(e) => {
+                    if (e.currentTarget.matches(":focus-visible")) setActiveIdx(index);
+                  }}
                   onClick={(e) => {
                     if (!active && window.matchMedia("(hover: none)").matches) {
                       e.preventDefault();
