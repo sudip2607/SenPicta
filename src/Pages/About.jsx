@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Camera, Palette, Sun, Layout } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
 import { Reveal, CountUp } from "../components/ScrollFX";
+import { totalPhotos, styleCount, yearsShooting } from "../data/stats";
 
 const skills = [
   { icon: Camera, title: "Photography", text: "Landscape, portrait, macro, nightscape and street photography" },
@@ -75,9 +76,9 @@ export default function About() {
       >
         <div className="max-w-5xl mx-auto px-4 md:px-6 grid grid-cols-3 gap-6 text-center">
           {[
-            { to: 1153, label: "Photographs" },
-            { to: 5, label: "Styles" },
-            { to: 24, label: "Months" }
+            { to: totalPhotos, label: "Photographs" },
+            { to: styleCount, label: "Styles" },
+            { to: yearsShooting, label: "Years Shooting" }
           ].map((stat, i) => (
             <Reveal key={stat.label} delay={i * 150}>
               <div

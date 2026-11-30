@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { sinceYear } from "../data/stats";
 import { ChevronRight, Sparkles } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useTheme } from "../contexts/ThemeContext";
@@ -248,10 +249,10 @@ export default function Portfolio() {
                 </div>
                 <div>
                   <div style={{ color: theme.text }} className="text-3xl font-light mb-1 transition-colors duration-500">
-                    24
+                    {sinceYear(activeStyle) ?? "—"}
                   </div>
                   <p style={{ color: theme.textMuted }} className="text-sm transition-colors duration-500">
-                    Months of Work
+                    Shooting Since
                   </p>
                 </div>
                 <div>

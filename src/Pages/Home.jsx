@@ -1,5 +1,6 @@
 import React, { useRef, useCallback, useState } from "react";
 import gallery from "../data/gallery.json";
+import { totalPhotos, yearsShooting } from "../data/stats";
 import { Link } from "react-router-dom";
 import { ArrowRight, Sparkles, Camera, Zap, Eye } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
@@ -259,7 +260,7 @@ export default function Home() {
                 }}
                 className="text-5xl md:text-6xl font-light mb-3"
               >
-                <CountUp to={1153} />
+                <CountUp to={totalPhotos} />
               </div>
               <p style={{ color: theme.textMuted }} className="text-lg transition-colors duration-500">
                 Photographs Captured
@@ -276,10 +277,10 @@ export default function Home() {
                 style={{ color: theme.text }}
                 className="text-5xl md:text-6xl font-light mb-3 transition-colors duration-500"
               >
-                <CountUp to={24} duration={1400} />
+                <CountUp to={yearsShooting} duration={1400} />
               </div>
               <p style={{ color: theme.textMuted }} className="text-lg transition-colors duration-500">
-                Months of Dedication
+                Years of Shooting
               </p>
               <div
                 style={{
