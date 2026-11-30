@@ -26,6 +26,13 @@ and the API cannot guarantee verification. Test a real submission and confirm
 delivery after changing either setting. Never expose the hCaptcha secret in
 frontend variables or commit it to Git.
 
+## Search discovery
+
+The site provides `robots.txt` and `sitemap.xml` for search engines. Update
+`public/sitemap.xml` when public page routes change, and update the sitemap URL
+in `public/robots.txt` if the canonical domain changes. Search engines decide
+when to crawl and index pages.
+
 **Status:** Ready for deployment  
 **Timeline:** 15-30 minutes to go live  
 **Difficulty:** Very easy - mostly automated!
