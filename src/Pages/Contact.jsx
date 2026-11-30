@@ -368,14 +368,18 @@ export default function Contact() {
           {showPayPalQR && (
             <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
               <div
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="paypal-heading"
                 style={{
                   backgroundColor: theme.background,
                   borderColor: theme.border
                 }}
-                className="bg-white rounded-2xl border p-8 max-w-sm w-full text-center transition-colors duration-500"
+                className="relative bg-white rounded-2xl border p-6 max-w-sm w-full max-h-full overflow-y-auto text-center transition-colors duration-500"
               >
                 <button
                   onClick={() => setShowPayPalQR(false)}
+                  aria-label="Close PayPal QR code"
                   style={{ color: theme.textMuted }}
                   className="absolute top-4 right-4 text-2xl hover:opacity-70 transition-opacity"
                 >
@@ -392,7 +396,7 @@ export default function Contact() {
                   <QrCode className="w-6 h-6" />
                 </div>
 
-                <h3 style={{ color: theme.text }} className="text-2xl font-semibold mb-4 transition-colors duration-500">
+                <h3 id="paypal-heading" style={{ color: theme.text }} className="text-2xl font-semibold mb-4 transition-colors duration-500">
                   Buy Me a Coffee ☕
                 </h3>
 
@@ -400,22 +404,14 @@ export default function Contact() {
                   Support my photography work. Any amount is appreciated!
                 </p>
 
-                {/* PayPal QR Placeholder */}
-                <div
-                  style={{
-                    backgroundColor: theme.light,
-                    borderColor: theme.border
-                  }}
-                  className="border-2 border-dashed p-8 rounded-lg mb-6 transition-colors duration-500"
-                >
-                  <div className="text-6xl mb-4">🤖</div>
-                  <p style={{ color: theme.textMuted }} className="text-sm transition-colors duration-500">
-                    PayPal QR Code will be displayed here
-                  </p>
-                  <p style={{ color: theme.textMuted }} className="text-xs mt-2 transition-colors duration-500">
-                    Contact admin to add PayPal details
-                  </p>
-                </div>
+                <img
+                  src="/paypal-qr.png"
+                  alt="PayPal QR code to support SenPicta"
+                  className="w-full max-w-[240px] mx-auto rounded-lg mb-6"
+                />
+                <p style={{ color: theme.textMuted }} className="text-sm mb-6">
+                  Scan this code with PayPal.
+                </p>
 
                 <button
                   onClick={() => setShowPayPalQR(false)}
