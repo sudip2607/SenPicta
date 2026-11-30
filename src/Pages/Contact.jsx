@@ -55,6 +55,8 @@ export default function Contact() {
     } catch (error) {
       setErrorMsg("There was an error sending your message. Please try again or contact directly.");
       console.error("Error:", error);
+      captchaRef.current?.resetCaptcha();
+      setCaptchaToken("");
     } finally {
       setIsSubmitting(false);
     }

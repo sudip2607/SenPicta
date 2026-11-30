@@ -10,6 +10,22 @@ The response is not cached. Contact details are configured in
 `src/contexts/contact.js`; the form's notification recipient is configured
 separately in Formspree.
 
+## Contact form spam protection
+
+The default `CAPTCHA_VERIFIER=server` mode verifies hCaptcha in the API, but
+does not protect the Formspree endpoint from direct submissions. To protect
+that endpoint, configure the same hCaptcha account secret in the Formspree
+form's CAPTCHA settings and enable hCaptcha there. Verify that direct
+submissions without a token are rejected. Then set `CAPTCHA_VERIFIER` to
+`formspree` in Vercel and redeploy. The form may temporarily reject messages
+between enabling Formspree CAPTCHA and completing that redeployment.
+
+In Formspree mode the API forwards the unspent token for Formspree to verify.
+Keep CAPTCHA enabled in Formspree; otherwise direct submissions can bypass it
+and the API cannot guarantee verification. Test a real submission and confirm
+delivery after changing either setting. Never expose the hCaptcha secret in
+frontend variables or commit it to Git.
+
 **Status:** Ready for deployment  
 **Timeline:** 15-30 minutes to go live  
 **Difficulty:** Very easy - mostly automated!

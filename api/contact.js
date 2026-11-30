@@ -1,5 +1,5 @@
-// Vercel serverless function: verifies hCaptcha, then forwards the message to Formspree.
-// Secrets (HCAPTCHA_SECRET) live only in Vercel environment variables, never in the browser.
+// In Formspree mode, Formspree verifies the single-use hCaptcha token.
+import process from "node:process";
 
 const clean = (v, max) => String(v ?? "").trim().slice(0, max);
 
@@ -25,16 +25,27 @@ export default async function handler(req, res) {
   }
   if (!token) return res.status(400).json({ error: "Please complete the captcha." });
 
-  const secret = process.env.HCAPTCHA_SECRET || process.env.VITE_HCAPTCHA_SECRET;
-  if (!secret) return res.status(500).json({ error: "Server is not configured." });
+  const verifier = process.env.CAPTCHA_VERIFIER || "server";
+  if (verifier !== "server" && verifier !== "formspree") {
+    console.error("Invalid CAPTCHA_VERIFIER configuration.");
+    return res.status(500).json({ error: "Server is not configured." });
+  }
 
-  const verify = await fetch("https://api.hcaptcha.com/siteverify", {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({ secret, response: token })
-  }).then((r) => r.json()).catch(() => null);
+  if (verifier === "server") {
+    const secret = process.env.HCAPTCHA_SECRET || process.env.VITE_HCAPTCHA_SECRET;
+    if (!secret) return res.status(500).json({ error: "Server is not configured." });
 
-  if (!verify?.success) return res.status(400).json({ error: "Captcha check failed. Please try again." });
+    const verify = await fetch("https://api.hcaptcha.com/siteverify", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ secret, response: token })
+    }).then((r) => r.json()).catch((error) => {
+      console.error("hCaptcha verification failed:", error.message);
+      return null;
+    });
+
+    if (!verify?.success) return res.status(400).json({ error: "Captcha check failed. Please try again." });
+  }
 
   const formId = process.env.FORMSPREE_FORM_ID || process.env.VITE_FORMSPREE_FORM_ID;
   if (!formId) return res.status(500).json({ error: "Server is not configured." });
@@ -42,9 +53,18 @@ export default async function handler(req, res) {
   const sent = await fetch(`https://formspree.io/f/${formId}`, {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({ name, email, phone, message, _replyto: email })
-  }).catch(() => null);
+    body: JSON.stringify({
+      name, email, phone, message, _replyto: email,
+      ...(verifier === "formspree" ? { "h-captcha-response": token } : {})
+    })
+  }).catch((error) => {
+    console.error("Formspree request failed:", error.message);
+    return null;
+  });
 
-  if (!sent?.ok) return res.status(502).json({ error: "Could not send your message. Please email me directly." });
+  if (!sent?.ok) {
+    if (sent) console.error("Formspree rejected the submission:", sent.status);
+    return res.status(502).json({ error: "Could not send your message. Please email me directly." });
+  }
   return res.status(200).json({ ok: true });
 }
