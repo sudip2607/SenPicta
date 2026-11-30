@@ -46,7 +46,10 @@ test("Formspree mode forwards the unspent captcha token for verification", async
 
 test("Formspree mode rejects missing tokens and upstream failures", async (t) => {
   configure(t, { CAPTCHA_VERIFIER: "formspree", FORMSPREE_FORM_ID: "test-form" });
-  const fetchMock = t.mock.method(globalThis, "fetch", async () => ({ ok: false, status: 403 }));
+  const fetchMock = t.mock.method(globalThis, "fetch", async () => ({
+    ok: false, status: 403, json: async () => ({ error: "hCaptcha failed. error_codes=[invalid-input-response]" })
+  }));
+  const log = t.mock.method(console, "error", () => {});
   const missing = response();
   await handler({ ...request, body: { ...request.body, captchaToken: "" } }, missing);
   assert.equal(missing.statusCode, 400);
@@ -54,6 +57,10 @@ test("Formspree mode rejects missing tokens and upstream failures", async (t) =>
   const rejected = response();
   await handler(request, rejected);
   assert.equal(rejected.statusCode, 502);
+  assert.ok(log.mock.calls.some((call) =>
+    call.arguments[0] === "Formspree CAPTCHA error codes:" &&
+    call.arguments[1] === "invalid-input-response"
+  ));
 });
 
 test("server mode verifies first and does not forward a spent token", async (t) => {

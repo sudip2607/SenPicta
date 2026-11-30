@@ -2,6 +2,11 @@
 import process from "node:process";
 
 const clean = (v, max) => String(v ?? "").trim().slice(0, max);
+const captchaErrorCodes = new Set([
+  "missing-input-secret", "invalid-input-secret", "missing-input-response",
+  "invalid-input-response", "bad-request", "already-seen-response",
+  "sitekey-secret-mismatch", "not-using-dummy-passcode"
+]);
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -63,7 +68,18 @@ export default async function handler(req, res) {
   });
 
   if (!sent?.ok) {
-    if (sent) console.error("Formspree rejected the submission:", sent.status);
+    if (sent) {
+      console.error("Formspree rejected the submission:", sent.status);
+      try {
+        const details = await sent.json();
+        const codes = typeof details?.error === "string"
+          ? details.error.match(/error_codes=\[([a-z,-]+)\]/)?.[1].split(",").filter((code) => captchaErrorCodes.has(code))
+          : [];
+        if (codes?.length) console.error("Formspree CAPTCHA error codes:", codes.join(","));
+      } catch {
+        console.error("Could not read Formspree error response.");
+      }
+    }
     return res.status(502).json({ error: "Could not send your message. Please email me directly." });
   }
   return res.status(200).json({ ok: true });
