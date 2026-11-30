@@ -1,4 +1,5 @@
-import React, { useRef, useCallback } from "react";
+import React, { useRef, useCallback, useState } from "react";
+import gallery from "../data/gallery.json";
 import { Link } from "react-router-dom";
 import { ArrowRight, Sparkles, Camera, Zap, Eye } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
@@ -9,7 +10,7 @@ export default function Home() {
   const heroRef = useRef(null);
   const heroContentRef = useRef(null);
   const heroBlobsRef = useRef(null);
-  const stackRef = useRef(null);
+  const [activeIdx, setActiveIdx] = useState(0);
 
   const onHeroScroll = useCallback((p) => {
     if (heroContentRef.current) {
@@ -22,26 +23,12 @@ export default function Home() {
   }, []);
   useScrollProgress(heroRef, onHeroScroll, "leave");
 
-  // Each panel shrinks and dims as the next one slides over it.
-  const onStackScroll = useCallback(() => {
-    const panels = stackRef.current?.children;
-    if (!panels) return;
-    const vh = window.innerHeight;
-    for (let i = 0; i < panels.length - 1; i++) {
-      const inner = panels[i].firstElementChild;
-      const covered = Math.min(1, Math.max(0, 1 - panels[i + 1].getBoundingClientRect().top / vh));
-      inner.style.transform = `scale(${1 - covered * 0.09})`;
-      inner.style.opacity = String(1 - covered * 0.55);
-    }
-  }, []);
-  useScrollProgress(stackRef, onStackScroll, "enter");
-
   const styles = [
-    { name: "Landscape", slug: "landscape", icon: "🏔️", description: "Nature's grandeur in golden light" },
-    { name: "Portrait", slug: "portrait", icon: "👤", description: "Stories written in human eyes" },
-    { name: "Macro", slug: "macro", icon: "🔍", description: "Infinite beauty in the smallest details" },
-    { name: "NightScape", slug: "nightscape", icon: "🌌", description: "Dancing with stars and darkness" },
-    { name: "Street", slug: "street", icon: "📸", description: "Unscripted moments of life" }
+    { name: "Landscape", slug: "landscape", tips: ["Wide angle", "Golden hour", "Tripod"], icon: "🏔️", description: "Nature's grandeur in golden light" },
+    { name: "Portrait", slug: "portrait", tips: ["85mm", "Soft window light", "Shallow depth"], icon: "👤", description: "Stories written in human eyes" },
+    { name: "Macro", slug: "macro", tips: ["1:1 magnification", "Focus stacking", "Patience"], icon: "🔍", description: "Infinite beauty in the smallest details" },
+    { name: "NightScape", slug: "nightscape", tips: ["Long exposure", "Dark skies", "High ISO"], icon: "🌌", description: "Dancing with stars and darkness" },
+    { name: "Street", slug: "street", tips: ["Candid", "35mm", "Decisive moment"], icon: "📸", description: "Unscripted moments of life" }
   ];
 
   return (
@@ -150,76 +137,118 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Photography Styles - stacking full-screen panels */}
-      <section style={{ backgroundColor: theme.background }}>
-        <Reveal className="text-center px-4 pt-16 pb-8">
-          <h2
-            style={{ color: theme.text }}
-            className="text-4xl md:text-6xl font-light mb-6 transition-colors duration-500"
-          >
-            Five Perspectives, Infinite Stories
-          </h2>
-          <p
-            style={{ color: theme.textMuted }}
-            className="text-xl max-w-2xl mx-auto transition-colors duration-500"
-          >
-            Each photography style captures a unique vision of the world around us.
-          </p>
-        </Reveal>
+      {/* Photography Styles - interactive explorer */}
+      <section style={{ backgroundColor: theme.background }} className="py-10 md:py-14 px-4 md:px-6">
+        <div className="max-w-6xl mx-auto">
+          <Reveal className="text-center mb-6 md:mb-8">
+            <h2
+              style={{ color: theme.text }}
+              className="text-3xl md:text-5xl font-light mb-3 transition-colors duration-500"
+            >
+              Five Perspectives, Infinite Stories
+            </h2>
+            <p style={{ color: theme.textMuted }} className="text-base md:text-lg transition-colors duration-500">
+              Hover or tap a style to explore it.
+            </p>
+          </Reveal>
 
-        <div ref={stackRef}>
-          {styles.map((style, index) => (
-            <div key={style.name} className="sticky top-0 h-screen">
-              <div
-                style={{
-                  backgroundColor: theme.light,
-                  backgroundImage: `linear-gradient(${150 + index * 35}deg, ${theme.primary}${["18", "26", "1c", "2e", "20"][index]}, ${theme.secondary}${["26", "16", "2c", "1a", "30"][index]})`,
-                  borderColor: theme.border
-                }}
-                className="h-full w-full pt-24 rounded-t-[2.5rem] border-t shadow-[0_-24px_60px_rgba(0,0,0,0.08)] flex items-center justify-center overflow-hidden will-change-transform"
-              >
-                <Link to={`/portfolio?style=${style.slug}`} className="group text-center px-6 max-w-4xl">
+          <div className="flex flex-col md:flex-row gap-2 md:gap-3 h-[560px] md:h-[440px]">
+            {styles.map((style, index) => {
+              const active = index === activeIdx;
+              const cover = gallery[style.slug]?.[0];
+              return (
+                <Link
+                  key={style.name}
+                  to={`/portfolio?style=${style.slug}`}
+                  onMouseEnter={() => setActiveIdx(index)}
+                  onFocus={() => setActiveIdx(index)}
+                  onClick={(e) => {
+                    if (!active && window.matchMedia("(hover: none)").matches) {
+                      e.preventDefault();
+                      setActiveIdx(index);
+                    }
+                  }}
+                  style={{
+                    flexGrow: active ? 5 : 1,
+                    backgroundImage: `linear-gradient(150deg, ${theme.primary}, ${theme.secondary})`,
+                    borderColor: theme.border
+                  }}
+                  className="relative flex-1 basis-0 min-h-0 min-w-0 rounded-2xl overflow-hidden border shadow-sm transition-[flex-grow] duration-700 ease-[cubic-bezier(.2,.8,.2,1)] group"
+                >
+                  {cover && (
+                    <img
+                      src={cover.src}
+                      alt={cover.alt}
+                      loading="lazy"
+                      className={`absolute inset-0 w-full h-full object-cover transition-all duration-[1400ms] ease-out ${
+                        active ? "scale-110 opacity-100" : "scale-100 opacity-70 grayscale"
+                      }`}
+                    />
+                  )}
                   <div
-                    style={{ color: theme.textMuted }}
-                    className="text-sm tracking-[0.4em] uppercase mb-6"
+                    className={`absolute inset-0 transition-opacity duration-700 ${active ? "opacity-100" : "opacity-60"}`}
+                    style={{ background: "linear-gradient(to top, rgba(0,0,0,0.75), rgba(0,0,0,0.05) 60%)" }}
+                  />
+
+                  {/* collapsed label */}
+                  <div
+                    className={`absolute inset-0 flex md:flex-col items-center justify-center gap-3 text-white transition-opacity duration-500 ${
+                      active ? "opacity-0 pointer-events-none" : "opacity-100 delay-200"
+                    }`}
                   >
-                    {String(index + 1).padStart(2, "0")} / {String(styles.length).padStart(2, "0")}
+                    <span className="text-2xl">{style.icon}</span>
+                    <span className="md:[writing-mode:vertical-rl] md:rotate-180 tracking-[0.25em] uppercase text-sm font-medium">
+                      {style.name}
+                    </span>
                   </div>
-                  <div className="text-7xl md:text-8xl mb-6 group-hover:scale-110 transition-transform duration-500">
-                    {style.icon}
+
+                  {/* expanded details */}
+                  <div
+                    className={`absolute inset-x-0 bottom-0 p-5 md:p-7 text-white transition-all duration-700 ${
+                      active ? "opacity-100 translate-y-0 delay-300" : "opacity-0 translate-y-6 pointer-events-none"
+                    }`}
+                  >
+                    <div className="text-xs tracking-[0.35em] uppercase opacity-80 mb-2">
+                      {style.icon} {String(index + 1).padStart(2, "0")} / {String(styles.length).padStart(2, "0")}
+                    </div>
+                    <h3 style={{ color: "#fff" }} className="text-3xl md:text-5xl font-light mb-2">{style.name}</h3>
+                    <p className="text-sm md:text-lg opacity-90 mb-4">{style.description}</p>
+                    <div className="flex flex-wrap items-center gap-2 mb-4">
+                      {style.tips.map((t, i) => (
+                        <span
+                          key={t}
+                          style={{ transitionDelay: active ? `${500 + i * 120}ms` : "0ms" }}
+                          className={`px-3 py-1 rounded-full text-xs md:text-sm bg-white/15 backdrop-blur border border-white/25 transition-all duration-500 ${
+                            active ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
+                          }`}
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                    <div className="flex items-center justify-between text-sm md:text-base">
+                      <span className="opacity-90">
+                        {active ? <CountUp to={gallery[style.slug]?.length || 0} duration={1200} /> : 0} photographs
+                      </span>
+                      <span className="inline-flex items-center font-medium">
+                        View Collection <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                      </span>
+                    </div>
                   </div>
-                  <h3
-                    style={{ backgroundImage: theme.gradientH }}
-                    className="text-6xl md:text-8xl lg:text-9xl font-light tracking-tight bg-clip-text text-transparent mb-6 pb-2"
-                  >
-                    {style.name}
-                  </h3>
-                  <p
-                    style={{ color: theme.textMuted }}
-                    className="text-xl md:text-2xl mb-8 transition-colors duration-500"
-                  >
-                    {style.description}
-                  </p>
-                  <span
-                    style={{ color: theme.primary }}
-                    className="inline-flex items-center font-medium opacity-70 group-hover:opacity-100 transition-opacity"
-                  >
-                    View Collection <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-2 transition-transform" />
-                  </span>
                 </Link>
-              </div>
-            </div>
-          ))}
+              );
+            })}
+          </div>
         </div>
       </section>
 
       {/* Stats Section */}
       <section
         style={{ backgroundColor: theme.background }}
-        className="py-12 md:py-12 md:py-10 md:py-12 px-4 md:px-6 transition-colors duration-500"
+        className="py-10 md:py-12 px-4 md:px-6 transition-colors duration-500"
       >
         <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <Reveal delay={0} className="text-center">
               <div
                 style={{
@@ -285,7 +314,7 @@ export default function Home() {
         style={{
           backgroundImage: `linear-gradient(to right, ${theme.primary}11, ${theme.secondary}11)`
         }}
-        className="py-12 md:py-12 md:py-10 md:py-12 px-4 md:px-6 transition-colors duration-500"
+        className="py-10 md:py-12 px-4 md:px-6 transition-colors duration-500"
       >
         <div className="max-w-6xl mx-auto">
           <Reveal className="mb-8 md:mb-10 text-center">
@@ -382,7 +411,7 @@ export default function Home() {
       {/* CTA Section */}
       <section
         style={{ backgroundColor: theme.background }}
-        className="py-12 md:py-12 md:py-10 md:py-12 px-4 md:px-6 transition-colors duration-500"
+        className="py-10 md:py-12 px-4 md:px-6 transition-colors duration-500"
       >
         <Reveal className="max-w-4xl mx-auto text-center">
           <h2 style={{ color: theme.text }} className="text-4xl md:text-6xl font-light mb-6 transition-colors duration-500">
