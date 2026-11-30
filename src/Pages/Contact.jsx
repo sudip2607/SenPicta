@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
+import HCaptcha from "@hcaptcha/react-hcaptcha";
 import { Mail, CheckCircle, Phone, MapPin, Coffee, QrCode } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
 import { Reveal } from "../components/ScrollFX";
@@ -14,6 +15,9 @@ export default function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+  const captchaRef = useRef(null);
+  const [captchaToken, setCaptchaToken] = useState("");
+  const [website, setWebsite] = useState("");
   const [showPayPalQR, setShowPayPalQR] = useState(false);
 
   const handleInputChange = (field, value) => {
@@ -25,22 +29,26 @@ export default function Contact() {
     setIsSubmitting(true);
     setErrorMsg("");
 
+    if (!captchaToken) {
+      setErrorMsg("Please tick the captcha box before sending.");
+      setIsSubmitting(false);
+      return;
+    }
+
     try {
-      const response = await fetch("https://formspree.io/f/myewaryw", {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          phone: formData.phone,
-          message: formData.message,
-        }),
+        body: JSON.stringify({ ...formData, website, captchaToken }),
       });
 
       if (response.ok) {
         setIsSubmitted(true);
       } else {
-        setErrorMsg("There was an error sending your message. Please try again.");
+        const data = await response.json().catch(() => ({}));
+        setErrorMsg(data.error || "There was an error sending your message. Please try again.");
+        captchaRef.current?.resetCaptcha();
+        setCaptchaToken("");
       }
     } catch (error) {
       setErrorMsg("There was an error sending your message. Please try again or contact directly.");
@@ -199,6 +207,26 @@ export default function Contact() {
               />
             </div>
 
+            <input
+              type="text"
+              name="website"
+              value={website}
+              onChange={(e) => setWebsite(e.target.value)}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="absolute -left-[9999px] w-px h-px opacity-0"
+            />
+
+            <div className="mb-6 flex justify-center">
+              <HCaptcha
+                ref={captchaRef}
+                sitekey={import.meta.env.VITE_HCAPTCHA_SITE_KEY}
+                onVerify={setCaptchaToken}
+                onExpire={() => setCaptchaToken("")}
+              />
+            </div>
+
             {errorMsg && (
               <div
                 style={{
@@ -250,7 +278,7 @@ export default function Contact() {
               <a
                 href="mailto:sudip2607@icloud.com"
                 style={{ color: theme.textMuted }}
-                className="hover:opacity-70 transition-opacity"
+                className="hover:opacity-70 transition-opacity text-sm md:text-base break-all"
               >
                 sudip2607@icloud.com
               </a>
