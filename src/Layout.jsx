@@ -14,6 +14,8 @@ export default function Layout({ children, currentPageName }) {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const { theme } = useTheme();
   const contact = useContact();
+  const currentYear = new Date().getFullYear();
+  const copyrightYears = currentYear === 2026 ? "2026" : `2026–${currentYear}`;
 
   const navigationItems = [
     { name: "Home", path: createPageUrl("Home") },
@@ -281,7 +283,7 @@ export default function Layout({ children, currentPageName }) {
           <div style={{ borderTopColor: theme.border }} className="border-t pt-8">
             <div className="flex flex-col md:flex-row justify-between items-center">
               <p style={{ color: theme.textMuted }} className="text-sm">
-                © 2025 SenPicta. Handcrafted with passion and pixels.
+                © {copyrightYears} SenPicta. Handcrafted with passion and pixels.
               </p>
               <div className="flex items-center space-x-4 mt-4 md:mt-0">
                 <a href="https://www.instagram.com/senpicta.visuals/" target="_blank" rel="noopener noreferrer" style={{ color: theme.textMuted }} className="hover:opacity-70 transition-opacity">
