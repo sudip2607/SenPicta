@@ -40,7 +40,7 @@ export default function Home() {
       className="min-h-screen font-sans transition-colors duration-500"
     >
       {/* Hero Section */}
-      <section ref={heroRef} className="relative min-h-screen flex items-center pt-16 pb-24 sm:pt-20 sm:pb-20 px-3 sm:px-6 overflow-hidden">
+      <section ref={heroRef} className="relative min-h-screen flex items-center pt-16 pb-24 sm:pt-20 sm:pb-20 px-3 sm:px-6 overflow-x-hidden">
         {/* Animated background gradient */}
         <div ref={heroBlobsRef} className="absolute inset-0 opacity-20 will-change-transform">
           <div
@@ -76,16 +76,16 @@ export default function Home() {
           <Reveal delay={150} y={50}>
           <h1
             style={{ color: theme.text }}
-            className="max-w-[880px] mx-auto text-[clamp(2.4rem,5vw,4.6rem)] leading-[0.82] sm:text-[3.1rem] md:text-[4.2rem] lg:text-[5.6rem] font-light mb-4 sm:mb-6 tracking-[-0.04em] transition-colors duration-500"
+            className="max-w-[880px] mx-auto text-[clamp(2.4rem,5vw,4.6rem)] leading-[0.9] sm:text-[3.1rem] md:text-[4.2rem] lg:text-[5.6rem] font-light mb-4 sm:mb-6 tracking-[-0.04em] transition-colors duration-500"
           >
-            <span className="block">Where Every Moment</span>
-            <span className="mt-1 block sm:mt-0">
-              <span className="inline-block mr-2 align-baseline sm:mr-3">Becomes</span>
+            <span className="block leading-none">Where Every Moment</span>
+            <span className="mt-1 flex items-end justify-center gap-2 sm:gap-3 leading-none">
+              <span className="inline-block">Becomes</span>
               <span
                 style={{
                   backgroundImage: theme.gradientH
                 }}
-                className="inline-block align-baseline bg-clip-text text-transparent pr-[0.06em] pb-0"
+                className="inline-block bg-clip-text text-transparent pb-[0.06em]"
               >
                 A Story
               </span>
