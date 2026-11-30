@@ -76,16 +76,16 @@ export default function Home() {
           <Reveal delay={150} y={50}>
           <h1
             style={{ color: theme.text }}
-            className="text-[clamp(2.4rem,5vw,4.6rem)] leading-[0.9] sm:text-[3.1rem] md:text-[4.2rem] lg:text-[5.6rem] font-light mb-4 sm:mb-6 tracking-[-0.04em] transition-colors duration-500"
+            className="max-w-[880px] mx-auto text-[clamp(2.4rem,5vw,4.6rem)] leading-[0.9] sm:text-[3.1rem] md:text-[4.2rem] lg:text-[5.6rem] font-light mb-4 sm:mb-6 tracking-[-0.04em] transition-colors duration-500"
           >
             <span className="block">Where Every Moment</span>
             <span className="mt-1 block sm:mt-0">
-              <span className="inline-block mr-2 sm:mr-3">Becomes</span>
+              <span className="inline-block mr-2 align-bottom sm:mr-3">Becomes</span>
               <span
                 style={{
                   backgroundImage: theme.gradientH
                 }}
-                className="inline-block bg-clip-text text-transparent"
+                className="inline-block align-bottom bg-clip-text text-transparent pr-[0.04em] pb-[2px]"
               >
                 A Story
               </span>
