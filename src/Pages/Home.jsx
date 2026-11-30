@@ -40,7 +40,7 @@ export default function Home() {
       className="min-h-screen font-sans transition-colors duration-500"
     >
       {/* Hero Section */}
-      <section ref={heroRef} className="relative min-h-screen flex items-center pt-20 pb-20 sm:pb-16 px-3 sm:px-6 overflow-hidden">
+      <section ref={heroRef} className="relative min-h-screen flex items-center pt-16 pb-24 sm:pt-20 sm:pb-20 px-3 sm:px-6 overflow-hidden">
         {/* Animated background gradient */}
         <div ref={heroBlobsRef} className="absolute inset-0 opacity-20 will-change-transform">
           <div
@@ -57,14 +57,14 @@ export default function Home() {
           ></div>
         </div>
 
-        <div ref={heroContentRef} className="relative max-w-[980px] mx-auto text-center will-change-transform px-1 sm:px-0">
+        <div ref={heroContentRef} className="relative max-w-[980px] mx-auto text-center will-change-transform px-1 sm:px-0 pb-14 sm:pb-12">
           <Reveal delay={0} y={20}>
           <div
             style={{
               backgroundColor: `${theme.primary}11`,
               borderColor: theme.primary
             }}
-            className="inline-flex items-center space-x-2 mb-4 sm:mb-6 px-3 sm:px-4 py-2 border rounded-full"
+            className="inline-flex items-center space-x-2 mb-3 sm:mb-6 px-3 sm:px-4 py-2 border rounded-full"
           >
             <Sparkles className="w-4 h-4" style={{ color: theme.primary }} />
             <span style={{ color: theme.primary }} className="text-xs sm:text-sm font-medium">
@@ -76,16 +76,16 @@ export default function Home() {
           <Reveal delay={150} y={50}>
           <h1
             style={{ color: theme.text }}
-            className="text-[3.1rem] leading-[0.92] sm:text-6xl md:text-7xl lg:text-[8rem] font-light mb-4 sm:mb-6 tracking-tight transition-colors duration-500"
+            className="text-[clamp(2.3rem,8vw,5.3rem)] leading-[0.88] sm:text-5xl md:text-7xl lg:text-[8rem] font-light mb-4 sm:mb-6 tracking-[-0.04em] transition-colors duration-500"
           >
             <span className="block">Where Every Moment</span>
-            <span className="block">
-              <span className="mr-2 sm:mr-3">Becomes</span>
+            <span className="mt-1 block sm:mt-0">
+              <span className="inline-block mr-2 sm:mr-3">Becomes</span>
               <span
                 style={{
                   backgroundImage: theme.gradientH
                 }}
-                className="bg-clip-text text-transparent"
+                className="inline-block bg-clip-text text-transparent"
               >
                 A Story
               </span>
@@ -96,35 +96,39 @@ export default function Home() {
 
           <p
             style={{ color: theme.textMuted }}
-            className="text-lg sm:text-xl md:text-2xl mb-6 md:mb-8 leading-[1.3] sm:leading-relaxed max-w-3xl mx-auto transition-colors duration-500"
+            className="text-base sm:text-xl md:text-2xl mb-5 md:mb-8 leading-[1.3] sm:leading-relaxed max-w-3xl mx-auto transition-colors duration-500"
           >
             Professional photography across five distinct styles. From sprawling landscapes to intimate portraits, macro mysteries to cosmic nightscapes, and the decisive moments of street life.
           </p>
           </Reveal>
 
           <Reveal delay={500} y={30}>
-          <div className="flex flex-row justify-center items-center gap-3 mt-2 sm:gap-4">
-            <Link to="/portfolio" className="w-[45vw] max-w-[260px] sm:w-auto sm:max-w-none shrink-0">
+          <div className="grid grid-cols-2 gap-2.5 mx-auto mt-2 max-w-[320px] sm:max-w-[560px] sm:gap-4">
+            <Link to="/portfolio" className="block min-w-0">
               <button
+                type="button"
                 style={{
-                  backgroundImage: theme.gradientH
+                  backgroundImage: theme.gradientH,
+                  backgroundColor: "transparent"
                 }}
-                className="inline-flex w-full items-center justify-center space-x-2 px-3 sm:px-8 py-3 sm:py-4 text-sm sm:text-base text-white rounded-lg font-medium hover:shadow-2xl hover:scale-105 transition-all duration-300 cursor-pointer"
+                className="inline-flex w-full items-center justify-center gap-1.5 px-2.5 py-3 text-[0.68rem] sm:px-8 sm:gap-2 sm:text-base text-white rounded-lg font-medium hover:shadow-2xl hover:scale-[1.02] transition-all duration-300 cursor-pointer"
               >
-                <span>Explore Portfolio</span>
-                <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
+                <span className="whitespace-nowrap">Explore Portfolio</span>
+                <ArrowRight className="w-3.5 h-3.5 sm:w-5 sm:h-5 shrink-0" />
               </button>
             </Link>
-            <Link to="/contact" className="w-[45vw] max-w-[260px] sm:w-auto sm:max-w-none shrink-0">
+            <Link to="/contact" className="block min-w-0">
               <button
+                type="button"
                 style={{
+                  backgroundColor: "transparent",
                   borderColor: theme.primary,
                   color: theme.text
                 }}
-                className="inline-flex w-full items-center justify-center space-x-2 px-3 sm:px-8 py-3 sm:py-4 border-2 rounded-lg font-medium hover:shadow-lg hover:scale-105 transition-all duration-300"
+                className="inline-flex w-full items-center justify-center gap-1.5 px-2.5 py-3 text-[0.68rem] sm:px-8 sm:gap-2 sm:text-base border-2 rounded-lg font-medium hover:shadow-lg hover:scale-[1.01] transition-all duration-300"
               >
-                <span>Get in Touch</span>
-                <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
+                <span className="whitespace-nowrap">Get in Touch</span>
+                <ArrowRight className="w-3.5 h-3.5 sm:w-5 sm:h-5 shrink-0" />
               </button>
             </Link>
           </div>
@@ -133,12 +137,12 @@ export default function Home() {
 
         <div
           style={{ color: theme.textMuted }}
-          className="absolute bottom-5 sm:bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center text-[9px] sm:text-xs tracking-[0.22em] sm:tracking-[0.3em] uppercase pointer-events-none"
+          className="absolute bottom-4 sm:bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center text-[9px] sm:text-xs tracking-[0.22em] sm:tracking-[0.3em] uppercase pointer-events-none"
         >
           <span>Scroll</span>
           <span
             style={{ backgroundImage: theme.gradientH }}
-            className="mt-3 block w-px h-10 animate-pulse"
+            className="mt-2 sm:mt-3 block w-px h-8 sm:h-10 animate-pulse"
           ></span>
         </div>
       </section>
