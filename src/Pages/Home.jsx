@@ -76,7 +76,7 @@ export default function Home() {
           <Reveal delay={150} y={50}>
           <h1
             style={{ color: theme.text }}
-            className="text-[clamp(2.3rem,8vw,5.3rem)] leading-[0.88] sm:text-5xl md:text-7xl lg:text-[8rem] font-light mb-4 sm:mb-6 tracking-[-0.04em] transition-colors duration-500"
+            className="text-[clamp(2.4rem,5vw,4.6rem)] leading-[0.9] sm:text-[3.1rem] md:text-[4.2rem] lg:text-[5.6rem] font-light mb-4 sm:mb-6 tracking-[-0.04em] transition-colors duration-500"
           >
             <span className="block">Where Every Moment</span>
             <span className="mt-1 block sm:mt-0">
