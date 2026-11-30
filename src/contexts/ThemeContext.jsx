@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { LOGO_PATHS } from '../assets/logoPath';
 
 const ThemeContext = createContext();
 
@@ -113,6 +114,40 @@ export function ThemeProvider({ children }) {
   };
 
   const theme = themes[currentTheme];
+
+  useEffect(() => {
+    let cancelled = false;
+    const [from, mid, to] = theme.logoGradient;
+    const paths = LOGO_PATHS.map((path) => `<path d="${path}"/>`).join('');
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2932 2872">
+      <defs><linearGradient id="gradient" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="${from}"/>
+        <stop offset="0.55" stop-color="${mid}"/>
+        <stop offset="1" stop-color="${to}"/>
+      </linearGradient></defs>
+      <g transform="translate(0,2872) scale(0.1,-0.1)" fill="url(#gradient)" fill-rule="evenodd">${paths}</g>
+    </svg>`;
+    const image = new Image();
+    image.onload = () => {
+      if (cancelled) return;
+      const canvas = document.createElement('canvas');
+      canvas.width = 128;
+      canvas.height = 128;
+      const context = canvas.getContext('2d');
+      if (!context) {
+        console.error('Unable to create the theme favicon.');
+        return;
+      }
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      const favicon = document.querySelector('link[rel="icon"]');
+      if (favicon) favicon.href = canvas.toDataURL('image/png');
+    };
+    image.onerror = () => {
+      if (!cancelled) console.error('Unable to load the theme favicon.');
+    };
+    image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    return () => { cancelled = true; };
+  }, [theme]);
 
   return (
     <ThemeContext.Provider value={{ theme, currentTheme, switchTheme, themes }}>
