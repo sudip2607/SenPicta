@@ -79,13 +79,13 @@ export default function Home() {
             className="max-w-[880px] mx-auto text-[clamp(2.4rem,5vw,4.6rem)] leading-[0.9] sm:text-[3.1rem] md:text-[4.2rem] lg:text-[5.6rem] font-light mb-4 sm:mb-6 tracking-[-0.04em] transition-colors duration-500"
           >
             <span className="block leading-none">Where Every Moment</span>
-            <span className="mt-1 flex items-end justify-center gap-2 sm:gap-3 leading-none">
-              <span className="inline-block">Becomes</span>
+            <span className="mt-1 flex items-end justify-center gap-2 sm:gap-3 leading-none whitespace-nowrap">
+              <span className="inline-block leading-none align-bottom">Becomes</span>
               <span
                 style={{
                   backgroundImage: theme.gradientH
                 }}
-                className="inline-block bg-clip-text text-transparent pb-[0.06em]"
+                className="inline-block leading-none align-bottom bg-clip-text text-transparent pr-[0.05em] whitespace-nowrap"
               >
                 A Story
               </span>
